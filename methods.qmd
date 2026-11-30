@@ -1,0 +1,128 @@
+---
+title: "methods"
+format: html
+editor: visual
+embed-resources: true
+---
+
+NFL play-by-play data for the 2015 - 2025 seasons were obtained from the ["nflverse" repository](https://github.com/nflverse) using R. The "nfl4th" package provides estimated win probabilities for going for it on fourth down, attempting a field goal, and punting. For each eligible fourth down play, the option with the highest estimated win probability was classified as the model-recommended decision and compared to the teams' actual choices. The analysis covers 11 completed seasons, excluding the ongoing 2026 season. Per the ["nfl4th" repository](https://github.com/nflverse/nfl4th), the model does not account for kickers, injuries, or short-yardage strength. As of 2020, the model predicts late 4th & 8-10 attempts to convert more often. A blocked field goal returned for a touchdown is treated as the other team takes over at the spot of the kick.
+
+```{r}
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+```
+
+```{r}
+# Make NFL_Raw with 2015 - 2025 Seasons
+NFL_Raw <- load_4th_pbp(seasons = 2015:2025)
+# Make Fourth_Down with 4th Down Scenarios for 2015 - 2025 Seasons
+Fourth_Down <- NFL_Raw |> filter(down == 4)
+
+# Number of 4th Down records by season and game type
+Fourth_Down |> count(season, season_type)
+
+# Types of 4th Down records
+Fourth_Down |> count(play_type, sort = TRUE)
+
+# Missing model estimates
+Fourth_Down |> 
+  summarise(Records = n(), 
+  Missing_Go = sum(is.na(go_wp)),
+  Missing_Field_Goal = sum(is.na(fg_wp)),
+  Missing_Punt = sum(is.na(punt_wp)))
+
+Fourth_Down <- Fourth_Down |> 
+  mutate(Actual_Decision = case_when(play_type %in% c("pass","run") ~ "going for it", play_type == "field_goal" ~ "field goal attempt", play_type == "punt" ~ "punt", TRUE ~ "other"))
+
+Fourth_Down |> 
+  count(Actual_Decision, sort = TRUE)
+
+Fourth_Down |>
+  count(Actual_Decision, play_type, sort = TRUE)
+```
+
+```{r}
+Fourth_Down <- Fourth_Down |>
+  mutate(
+    Actual_Decision = case_when(
+      play_type %in% c("pass", "run") ~ "going for it",
+      play_type == "field_goal" ~ "field goal attempt",
+      play_type == "punt" ~ "punt",
+      TRUE ~ "other"
+    ),
+
+    Best_WP = pmax(go_wp, fg_wp, punt_wp),
+
+    Number_Best = rowSums(
+      cbind(
+        near(go_wp, Best_WP),
+        near(fg_wp, Best_WP),
+        near(punt_wp, Best_WP)
+      ),
+      na.rm = TRUE
+    ),
+
+    Model_Decision = case_when(
+      is.na(Best_WP) ~ "incomplete estimates",
+      Number_Best > 1 ~ "tie",
+      near(go_wp, Best_WP) ~ "going for it",
+      near(fg_wp, Best_WP) ~ "field goal attempt",
+      near(punt_wp, Best_WP) ~ "punt",
+      TRUE ~ NA_character_
+    ),
+
+    Actual_WP = case_when(
+      Actual_Decision == "going for it" ~ go_wp,
+      Actual_Decision == "field goal attempt" ~ fg_wp,
+      Actual_Decision == "punt" ~ punt_wp,
+      TRUE ~ NA_real_
+    ),
+
+    Agreement = case_when(
+      Actual_Decision == "other" ~ NA,
+      is.na(Best_WP) | is.na(Actual_WP) ~ NA,
+      TRUE ~ near(Actual_WP, Best_WP)
+    )
+  )
+```
+
+All records identified as fourth down were retained. Plays were classified as "going for it" if the recorded play type was a pass or run, as a "field goal attempt," or as a "punt." All other records were classified as "other."
+
+Agreement was defined as choosing an option with the highest model-estimated win probability. Choices tied for the highest estimate counted as agreement. Records with incomplete model estimates or unclassified actual decisions were excluded from the agreement calculation.
+
+```{r}
+# Check which estimates are missing
+Fourth_Down |>
+  count(
+    Missing_Go = is.na(go_wp),
+    Missing_Field_Goal = is.na(fg_wp),
+    Missing_Punt = is.na(punt_wp),
+    sort = TRUE
+  ) |>
+  knitr::kable(
+    col.names = c("Missing Go", "Missing Field Goal", "Missing Punt", "Records"),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Missing Model Estimates"
+  )
+
+# Check missing play types
+Fourth_Down |>
+  filter(Model_Decision == "incomplete estimates") |>
+  count(Actual_Decision, play_type, sort = TRUE) |>
+  knitr::kable(
+    col.names = c("Actual Decision", "Play Type", "Records"),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Fourth-Down Records with Incomplete Model Estimates"
+  )
+```
+
+Fourth-down records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 records, 11,759 were missing only the punt estimate, and 648 were missing all three estimates. These 12,407 records were excluded. An additional 1,946 records had complete estimates but an actual play that could not be classified into the three decision categories. The final analysis included 31,625 eligible decisions. Agreement was defined as selecting an option with the highest estimated win probability, with tied best options counted as agreement.
+
+

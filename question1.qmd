@@ -1,0 +1,81 @@
+---
+title: "question1"
+format: html
+editor: visual
+embed-resources: true
+---
+
+# How frequently do teams' fourth down decisions agreed with model recommendations, how has agreement changed over time, and which situations were associated with teams choosing another option?
+
+```{r}
+# How frequently do teams' fourth down decisions agreed with model recommendations
+Fourth_Down |>
+  summarise(
+    Total_Records = n(),
+    Eligible_Decisions = sum(!is.na(Agreement)),
+    Agreements = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = 100 * mean(Agreement, na.rm = TRUE)
+  ) |>
+knitr::kable(
+  col.names = c(
+      "Total Records", "Eligible Decisions", "Agreements",
+      "Agreement Percentage"),
+  digits =1,
+  format.args = list(big.mark = ","),
+  align = "c",
+  caption = "Overall Fourth-Down Agreement with Model Recommendations (2015 - 2025)"
+)
+```
+
+Across the 2015–2025 seasons, teams agreed with a model-recommended option on 21,556 of 31,625 eligible fourth-down decisions (68.2%). They chose another option on 31.8% of eligible decisions.
+
+Of the 45,978 total fourth-down records, 14,353 were excluded because they had incomplete model estimates or an unclassified actual decision.
+
+```{r}
+# How has agreement changed over time?
+Season_Agreement <- Fourth_Down |>
+  group_by(season) |>
+  summarise(
+    Total_Records = n(),
+    Evaluated = sum(!is.na(Agreement)),
+    Excluded = sum(is.na(Agreement)),
+    Agreed = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = 100 * Agreed / Evaluated,
+    .groups = "drop"
+  )
+
+Season_Agreement |>
+  mutate(season = as.character(season)) |>
+  knitr::kable(
+    col.names = c(
+      "Season", "Total Records", "Evaluated",
+      "Excluded", "Agreed", "Agreement (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Fourth-Down Agreement with Model Recommendations by Season"
+  )
+
+Agreement_Plot <- ggplot(
+  Season_Agreement,
+  aes(x = season, y = Agreement_Percent)
+) +
+  geom_line(color = "RED", linewidth = 1) +
+  geom_point(color = "RED", size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "NFL Fourth-Down Agreement with Model Recommendations",
+    subtitle = "Among Decisions with Evaluable Actual Choices",
+    x = "Season",
+    y = "Decisions Agreeing with the Model",
+    caption = "Source: nflverse and nfl4th"
+  ) 
+
+plotly::ggplotly(Agreement_Plot)
+```
+
