@@ -1,5 +1,6 @@
 ---
-title: "question1"
+title: "Question 1: How frequently do teams' fourth down decisions agreed with model recommendations, how has agreement changed over time, and which situations were associated with teams choosing another option?
+"
 format: html
 editor: visual
 embed-resources: true
@@ -15,8 +16,6 @@ library(gt)
 library(knitr)
 Fourth_Down <- readRDS("Fourth_Down.rds")
 ```
-
-# How frequently do teams' fourth down decisions agreed with model recommendations, how has agreement changed over time, and which situations were associated with teams choosing another option?
 
 ```{r}
 # How frequently do teams' fourth down decisions agreed with model recommendations
