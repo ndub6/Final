@@ -8,7 +8,11 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: methods.qmd
+        text: Methods
+      - href: question1.qmd
+        text: "Question 1"
+        
 
 format:
   html:
