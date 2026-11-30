@@ -29,27 +29,75 @@ if (file.exists("Fourth_Down.rds")) {
   saveRDS(Fourth_Down, "Fourth_Down.rds")
 }
 
-# Number of 4th Down records by season and game type
-Fourth_Down |> count(season, season_type)
+# Number of fourth-down records by season and game type
+Fourth_Down |>
+  count(season, season_type) |>
+  mutate(season = as.character(season)) |>
+  knitr::kable(
+    col.names = c("Season", "Game Type", "Records"),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Fourth-Down Records by Season and Game Type"
+  )
 
-# Types of 4th Down records
-Fourth_Down |> count(play_type, sort = TRUE)
+# Types of fourth-down records
+Fourth_Down |>
+  count(play_type, sort = TRUE) |>
+  knitr::kable(
+    col.names = c("Play Type", "Records"),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Fourth-Down Records by Play Type"
+  )
 
 # Missing model estimates
-Fourth_Down |> 
-  summarise(Records = n(), 
-  Missing_Go = sum(is.na(go_wp)),
-  Missing_Field_Goal = sum(is.na(fg_wp)),
-  Missing_Punt = sum(is.na(punt_wp)))
-
-Fourth_Down <- Fourth_Down |> 
-  mutate(Actual_Decision = case_when(play_type %in% c("pass","run") ~ "going for it", play_type == "field_goal" ~ "field goal attempt", play_type == "punt" ~ "punt", TRUE ~ "other"))
-
-Fourth_Down |> 
-  count(Actual_Decision, sort = TRUE)
-
 Fourth_Down |>
-  count(Actual_Decision, play_type, sort = TRUE)
+  summarise(
+    Records = n(),
+    Missing_Go = sum(is.na(go_wp)),
+    Missing_Field_Goal = sum(is.na(fg_wp)),
+    Missing_Punt = sum(is.na(punt_wp))
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Total Records", "Missing Go",
+      "Missing Field Goal", "Missing Punt"
+    ),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Missing Model Estimates"
+  )
+
+# Classify actual decisions
+Fourth_Down <- Fourth_Down |>
+  mutate(
+    Actual_Decision = case_when(
+      play_type %in% c("pass", "run") ~ "going for it",
+      play_type == "field_goal" ~ "field goal attempt",
+      play_type == "punt" ~ "punt",
+      TRUE ~ "other"
+    )
+  )
+
+# Actual decision counts
+Fourth_Down |>
+  count(Actual_Decision, sort = TRUE) |>
+  knitr::kable(
+    col.names = c("Actual Decision", "Records"),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Fourth-Down Records by Actual Decision"
+  )
+
+# Actual decisions by play type
+Fourth_Down |>
+  count(Actual_Decision, play_type, sort = TRUE) |>
+  knitr::kable(
+    col.names = c("Actual Decision", "Play Type", "Records"),
+    align = "c",
+    format.args = list(big.mark = ","),
+    caption = "Actual Decisions by Play Type"
+  )
 ```
 
 ```{r}
