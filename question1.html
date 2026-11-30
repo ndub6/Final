@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Question 1: How frequently do teams’ fourth down decisions agreed with model recommendations, how has agreement changed over time, and which situations were associated with teams choosing another option? – Final</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-3e57ae07b11779876b6e527dbad703bd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Final</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./methods.html"> 
+<span class="menu-text">Methods</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./question1.html" aria-current="page"> 
+<span class="menu-text">Question 1</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Question 1: How frequently do teams’ fourth down decisions agreed with model recommendations, how has agreement changed over time, and which situations were associated with teams choosing another option?</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How frequently do teams' fourth down decisions agreed with model recommendations</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Total_Records =</span> <span class="fu">n</span>(),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Eligible_Decisions =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(Agreement)),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreements =</span> <span class="fu">sum</span>(Agreement, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreement_Percent =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(Agreement, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Total Records"</span>, <span class="st">"Eligible Decisions"</span>, <span class="st">"Agreements"</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Agreement Percentage"</span>),</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">digits =</span><span class="dv">1</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="st">"c"</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">"Overall Fourth-Down Agreement with Model Recommendations (2015 - 2025)"</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Overall Fourth-Down Agreement with Model Recommendations (2015 - 2025)</caption>
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 17%">
+<col style="width: 31%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Total Records</th>
+<th style="text-align: center;">Eligible Decisions</th>
+<th style="text-align: center;">Agreements</th>
+<th style="text-align: center;">Agreement Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">45,978</td>
+<td style="text-align: center;">31,625</td>
+<td style="text-align: center;">21,556</td>
+<td style="text-align: center;">68.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Across the 2015–2025 seasons, teams agreed with a model-recommended option on 21,556 of 31,625 eligible fourth-down decisions (68.2%). They chose another option on 31.8% of eligible decisions.</p>
+<p>Of the 45,978 total fourth-down records, 14,353 were excluded because they had incomplete model estimates or an unclassified actual decision.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Recommendation_Agreement <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Agreement),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    Model_Decision <span class="sc">%in%</span> <span class="fu">c</span>(</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"going for it"</span>, <span class="st">"field goal attempt"</span>, <span class="st">"punt"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season, Model_Decision) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Evaluated =</span> <span class="fu">n</span>(),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreed =</span> <span class="fu">sum</span>(Agreement),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreement_Percent =</span> <span class="dv">100</span> <span class="sc">*</span> Agreed <span class="sc">/</span> Evaluated,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>Recommendation_Plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  Recommendation_Agreement,</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> season,</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> Agreement_Percent,</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> Model_Decision</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">+</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>),</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"%"</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Did Teams Follow Fourth-Down Recommendations?"</span>,</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Season"</span>,</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Decisions Agreeing with the Model"</span>,</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"Model recommendation"</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>plotly<span class="sc">::</span><span class="fu">ggplotly</span>(Recommendation_Plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-c1ada53db6721bafef32" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-c1ada53db6721bafef32">{"x":{"data":[{"x":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[52.046783625730995,60.8187134502924,55.897435897435898,46.341463414634148,57.386363636363633,54.430379746835442,52.226720647773277,60.227272727272727,60.489510489510486,67.449664429530202,66.107382550335572],"text":["season: 2015<br />Agreement_Percent: 52.04678<br />Model_Decision: field goal attempt","season: 2016<br />Agreement_Percent: 60.81871<br />Model_Decision: field goal attempt","season: 2017<br />Agreement_Percent: 55.89744<br />Model_Decision: field goal attempt","season: 2018<br />Agreement_Percent: 46.34146<br />Model_Decision: field goal attempt","season: 2019<br />Agreement_Percent: 57.38636<br />Model_Decision: field goal attempt","season: 2020<br />Agreement_Percent: 54.43038<br />Model_Decision: field goal attempt","season: 2021<br />Agreement_Percent: 52.22672<br />Model_Decision: field goal attempt","season: 2022<br />Agreement_Percent: 60.22727<br />Model_Decision: field goal attempt","season: 2023<br />Agreement_Percent: 60.48951<br />Model_Decision: field goal attempt","season: 2024<br />Agreement_Percent: 67.44966<br />Model_Decision: field goal attempt","season: 2025<br />Agreement_Percent: 66.10738<br />Model_Decision: field goal attempt"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(248,118,109,1)","dash":"solid"},"hoveron":"points","name":"field goal attempt","legendgroup":"field goal attempt","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(248,118,109,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(248,118,109,1)"}},"frame":null},{"x":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[22.042139384116695,21.727972626176218,22.43861134631668,25.46093064091308,32.442396313364057,33.602875112309071,34.966777408637874,33.727810650887577,39.430543572044868,38.918918918918919,41.808873720136518],"text":["season: 2015<br />Agreement_Percent: 22.04214<br />Model_Decision: going for it","season: 2016<br />Agreement_Percent: 21.72797<br />Model_Decision: going for it","season: 2017<br />Agreement_Percent: 22.43861<br />Model_Decision: going for it","season: 2018<br />Agreement_Percent: 25.46093<br />Model_Decision: going for it","season: 2019<br />Agreement_Percent: 32.44240<br />Model_Decision: going for it","season: 2020<br />Agreement_Percent: 33.60288<br />Model_Decision: going for it","season: 2021<br />Agreement_Percent: 34.96678<br />Model_Decision: going for it","season: 2022<br />Agreement_Percent: 33.72781<br />Model_Decision: going for it","season: 2023<br />Agreement_Percent: 39.43054<br />Model_Decision: going for it","season: 2024<br />Agreement_Percent: 38.91892<br />Model_Decision: going for it","season: 2025<br />Agreement_Percent: 41.80887<br />Model_Decision: going for it"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(0,186,56,1)","dash":"solid"},"hoveron":"points","name":"going for it","legendgroup":"going for it","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(0,186,56,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(0,186,56,1)"}},"frame":null},{"x":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[99.05541561712846,98.684210526315795,98.275862068965523,98.169491525423723,98.35309617918314,98.214285714285708,97.989949748743712,98.400000000000006,97.528631705846891,97.83637592968222,98.541210795040115],"text":["season: 2015<br />Agreement_Percent: 99.05542<br />Model_Decision: punt","season: 2016<br />Agreement_Percent: 98.68421<br />Model_Decision: punt","season: 2017<br />Agreement_Percent: 98.27586<br />Model_Decision: punt","season: 2018<br />Agreement_Percent: 98.16949<br />Model_Decision: punt","season: 2019<br />Agreement_Percent: 98.35310<br />Model_Decision: punt","season: 2020<br />Agreement_Percent: 98.21429<br />Model_Decision: punt","season: 2021<br />Agreement_Percent: 97.98995<br />Model_Decision: punt","season: 2022<br />Agreement_Percent: 98.40000<br />Model_Decision: punt","season: 2023<br />Agreement_Percent: 97.52863<br />Model_Decision: punt","season: 2024<br />Agreement_Percent: 97.83638<br />Model_Decision: punt","season: 2025<br />Agreement_Percent: 98.54121<br />Model_Decision: punt"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(97,156,255,1)","dash":"solid"},"hoveron":"points","name":"punt","legendgroup":"punt","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(97,156,255,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(97,156,255,1)"}},"frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":48.949771689497723},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Did Teams Follow Fourth-Down Recommendations?","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[2014.5,2025.5],"tickmode":"array","ticktext":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"tickvals":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"categoryorder":"array","categoryarray":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Season","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,24.999999999999996,50,75,100],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Decisions Agreeing with the Model","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Model recommendation","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bba0315620b4":{"x":{},"y":{},"colour":{},"type":"scatter"},"bba06c0772fb":{"x":{},"y":{},"colour":{}}},"cur_data":"bba0315620b4","visdat":{"bba0315620b4":["function (y) ","x"],"bba06c0772fb":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Agreement differed substantially by the model-recommended option. Teams almost always punted when the model recommended punting and usually attempted a field goal when it recommended one. In contrast, teams went for it on approximately 25% of evaluated plays where the model recommended doing so in 2015, increasing to approximately 47% in 2025. Despite this increase, teams still chose another option on more than half of such plays in 2025.</p>
+<p>Agreement differed substantially by the model-recommended option. Teams followed punt recommendations approximately 97–99% of the time and field goal recommendations approximately 78–87% of the time. Agreement with go-for-it recommendations increased from approximately 25% in 2015 to 47% in 2025, a rise of about 22 percentage points. Despite this increase, teams still chose another option on more than half of evaluated go-for-it recommendations in 2025.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># How has agreement changed over time?</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Season_Agreement <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(season) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Total_Records =</span> <span class="fu">n</span>(),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Evaluated =</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(Agreement)),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Excluded =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(Agreement)),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreed =</span> <span class="fu">sum</span>(Agreement, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreement_Percent =</span> <span class="dv">100</span> <span class="sc">*</span> Agreed <span class="sc">/</span> Evaluated,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>Season_Agreement <span class="sc">|&gt;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">as.character</span>(season)) <span class="sc">|&gt;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Season"</span>, <span class="st">"Total Records"</span>, <span class="st">"Evaluated"</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Excluded"</span>, <span class="st">"Agreed"</span>, <span class="st">"Agreement (%)"</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"c"</span>,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Fourth-Down Agreement with Model Recommendations by Season"</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Fourth-Down Agreement with Model Recommendations by Season</caption>
+<colgroup>
+<col style="width: 11%">
+<col style="width: 22%">
+<col style="width: 16%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Season</th>
+<th style="text-align: center;">Total Records</th>
+<th style="text-align: center;">Evaluated</th>
+<th style="text-align: center;">Excluded</th>
+<th style="text-align: center;">Agreed</th>
+<th style="text-align: center;">Agreement (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">2015</td>
+<td style="text-align: center;">4,199</td>
+<td style="text-align: center;">2,994</td>
+<td style="text-align: center;">1,205</td>
+<td style="text-align: center;">1,934</td>
+<td style="text-align: center;">64.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2016</td>
+<td style="text-align: center;">4,082</td>
+<td style="text-align: center;">2,861</td>
+<td style="text-align: center;">1,221</td>
+<td style="text-align: center;">1,858</td>
+<td style="text-align: center;">64.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2017</td>
+<td style="text-align: center;">4,233</td>
+<td style="text-align: center;">3,001</td>
+<td style="text-align: center;">1,232</td>
+<td style="text-align: center;">1,971</td>
+<td style="text-align: center;">65.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2018</td>
+<td style="text-align: center;">3,977</td>
+<td style="text-align: center;">2,779</td>
+<td style="text-align: center;">1,198</td>
+<td style="text-align: center;">1,814</td>
+<td style="text-align: center;">65.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2019</td>
+<td style="text-align: center;">4,042</td>
+<td style="text-align: center;">2,779</td>
+<td style="text-align: center;">1,263</td>
+<td style="text-align: center;">1,946</td>
+<td style="text-align: center;">70.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2020</td>
+<td style="text-align: center;">3,832</td>
+<td style="text-align: center;">2,584</td>
+<td style="text-align: center;">1,248</td>
+<td style="text-align: center;">1,714</td>
+<td style="text-align: center;">66.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2021</td>
+<td style="text-align: center;">4,254</td>
+<td style="text-align: center;">2,845</td>
+<td style="text-align: center;">1,409</td>
+<td style="text-align: center;">1,916</td>
+<td style="text-align: center;">67.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2022</td>
+<td style="text-align: center;">4,300</td>
+<td style="text-align: center;">2,948</td>
+<td style="text-align: center;">1,352</td>
+<td style="text-align: center;">2,035</td>
+<td style="text-align: center;">69.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2023</td>
+<td style="text-align: center;">4,490</td>
+<td style="text-align: center;">3,104</td>
+<td style="text-align: center;">1,386</td>
+<td style="text-align: center;">2,248</td>
+<td style="text-align: center;">72.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2024</td>
+<td style="text-align: center;">4,279</td>
+<td style="text-align: center;">2,889</td>
+<td style="text-align: center;">1,390</td>
+<td style="text-align: center;">2,082</td>
+<td style="text-align: center;">72.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2025</td>
+<td style="text-align: center;">4,290</td>
+<td style="text-align: center;">2,841</td>
+<td style="text-align: center;">1,449</td>
+<td style="text-align: center;">2,038</td>
+<td style="text-align: center;">71.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>Agreement_Plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  Season_Agreement,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> Agreement_Percent)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">color =</span> <span class="st">"RED"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"RED"</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">paste0</span>(x, <span class="st">"%"</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"NFL Fourth-Down Agreement with Model Recommendations"</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Among Decisions with Evaluable Actual Choices"</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Season"</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Decisions Agreeing with the Model"</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: nflverse and nfl4th"</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  ) </span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>plotly<span class="sc">::</span><span class="fu">ggplotly</span>(Agreement_Plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-51b8fe407a2e25468d79" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-51b8fe407a2e25468d79">{"x":{"data":[{"x":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"y":[64.595858383433537,64.942327857392513,65.678107297567479,65.275278877293985,70.025188916876573,66.331269349845201,67.346221441124783,69.02985074626865,72.422680412371136,72.06645898234683,71.735304470256949],"text":["season: 2015<br />Agreement_Percent: 64.59586","season: 2016<br />Agreement_Percent: 64.94233","season: 2017<br />Agreement_Percent: 65.67811","season: 2018<br />Agreement_Percent: 65.27528","season: 2019<br />Agreement_Percent: 70.02519","season: 2020<br />Agreement_Percent: 66.33127","season: 2021<br />Agreement_Percent: 67.34622","season: 2022<br />Agreement_Percent: 69.02985","season: 2023<br />Agreement_Percent: 72.42268","season: 2024<br />Agreement_Percent: 72.06646","season: 2025<br />Agreement_Percent: 71.73530"],"type":"scatter","mode":"lines+markers","line":{"width":3.7795275590551185,"color":"rgba(255,0,0,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","marker":{"autocolorscale":false,"color":"rgba(255,0,0,1)","opacity":1,"size":7.559055118110237,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(255,0,0,1)"}},"frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":48.949771689497723},"plot_bgcolor":"rgba(235,235,235,1)","paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"NFL Fourth-Down Agreement with Model Recommendations","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[2014.5,2025.5],"tickmode":"array","ticktext":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"tickvals":[2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],"categoryorder":"array","categoryarray":["2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Season","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,24.999999999999996,50,75,100],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"outside","tickcolor":"rgba(51,51,51,1)","ticklen":3.6529680365296811,"tickwidth":0.66417600664176002,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(255,255,255,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Decisions Agreeing with the Model","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":"rgba(255,255,255,1)","bordercolor":"transparent","borderwidth":1.8897637795275593,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bba0730c6377":{"x":{},"y":{},"type":"scatter"},"bba0c6f568b":{"x":{},"y":{}}},"cur_data":"bba0730c6377","visdat":{"bba0730c6377":["function (y) ","x"],"bba0c6f568b":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Among evaluated fourth-down decisions, agreement with model recommendations increased from 65.6% in 2015 to 73.5% in 2025, a increase of 7.9 percentage points. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>Go_Recommendations <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    Model_Decision <span class="sc">==</span> <span class="st">"going for it"</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Agreement)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Declined =</span> Actual_Decision <span class="sc">!=</span> <span class="st">"going for it"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">Yards_Needed =</span> <span class="fu">cut</span>(</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>      ydstogo,</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="cn">Inf</span>),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2–3"</span>, <span class="st">"4–5"</span>, <span class="st">"6–10"</span>, <span class="st">"11+"</span>),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">include.lowest =</span> <span class="cn">TRUE</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">Field_Position =</span> <span class="fu">case_when</span>(</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">between</span>(yardline_100, <span class="dv">0</span>, <span class="dv">20</span>) <span class="sc">~</span> <span class="st">"Opponent 1–20"</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  yardline_100 <span class="sc">&lt;=</span> <span class="dv">50</span> <span class="sc">~</span> <span class="st">"Opponent 21–50"</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  yardline_100 <span class="sc">&lt;=</span> <span class="dv">80</span> <span class="sc">~</span> <span class="st">"Own 20–49"</span>,</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  yardline_100 <span class="sc">&lt;=</span> <span class="dv">99</span> <span class="sc">~</span> <span class="st">"Own 1–19"</span>,</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_character_</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>),</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="at">Field_Position =</span> <span class="fu">factor</span>(</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  Field_Position,</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Opponent 1–20"</span>,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Opponent 21–50"</span>,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Own 20–49"</span>,</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Own 1–19"</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>Go_Declined_Summary <span class="ot">&lt;-</span> Go_Recommendations <span class="sc">|&gt;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Yards_Needed),</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(Field_Position)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Field_Position, Yards_Needed) <span class="sc">|&gt;</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">Recommendations =</span> <span class="fu">n</span>(),</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">Went_For_It =</span> <span class="fu">sum</span>(Actual_Decision <span class="sc">==</span> <span class="st">"going for it"</span>),</span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">Field_Goals =</span> <span class="fu">sum</span>(Actual_Decision <span class="sc">==</span> <span class="st">"field goal attempt"</span>),</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">Punts =</span> <span class="fu">sum</span>(Actual_Decision <span class="sc">==</span> <span class="st">"punt"</span>),</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">Declined =</span> <span class="fu">sum</span>(Declined),</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">Declined_Percent =</span> <span class="dv">100</span> <span class="sc">*</span> Declined <span class="sc">/</span> Recommendations,</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>Go_Declined_Summary <span class="sc">|&gt;</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Field Position"</span>, <span class="st">"Yards Needed"</span>, <span class="st">"Recommendations"</span>,</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Went for It"</span>, <span class="st">"Field Goals"</span>, <span class="st">"Punts"</span>,</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Declined"</span>, <span class="st">"Declined (%)"</span></span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">"c"</span>,</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="dv">1</span>,</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">","</span>),</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Go-for-It Recommendations Declined by Field Position and Yards Needed"</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Go-for-It Recommendations Declined by Field Position and Yards Needed</caption>
+<colgroup>
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 16%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 6%">
+<col style="width: 9%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Field Position</th>
+<th style="text-align: center;">Yards Needed</th>
+<th style="text-align: center;">Recommendations</th>
+<th style="text-align: center;">Went for It</th>
+<th style="text-align: center;">Field Goals</th>
+<th style="text-align: center;">Punts</th>
+<th style="text-align: center;">Declined</th>
+<th style="text-align: center;">Declined (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Opponent 21–50</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,016</td>
+<td style="text-align: center;">893</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">83</td>
+<td style="text-align: center;">123</td>
+<td style="text-align: center;">12.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Opponent 21–50</td>
+<td style="text-align: center;">2–3</td>
+<td style="text-align: center;">1,132</td>
+<td style="text-align: center;">607</td>
+<td style="text-align: center;">166</td>
+<td style="text-align: center;">359</td>
+<td style="text-align: center;">525</td>
+<td style="text-align: center;">46.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Opponent 21–50</td>
+<td style="text-align: center;">4–5</td>
+<td style="text-align: center;">953</td>
+<td style="text-align: center;">328</td>
+<td style="text-align: center;">160</td>
+<td style="text-align: center;">465</td>
+<td style="text-align: center;">625</td>
+<td style="text-align: center;">65.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Opponent 21–50</td>
+<td style="text-align: center;">6–10</td>
+<td style="text-align: center;">1,262</td>
+<td style="text-align: center;">299</td>
+<td style="text-align: center;">167</td>
+<td style="text-align: center;">796</td>
+<td style="text-align: center;">963</td>
+<td style="text-align: center;">76.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Opponent 21–50</td>
+<td style="text-align: center;">11+</td>
+<td style="text-align: center;">161</td>
+<td style="text-align: center;">79</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">69</td>
+<td style="text-align: center;">82</td>
+<td style="text-align: center;">50.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Own 20–49</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1,861</td>
+<td style="text-align: center;">697</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1,164</td>
+<td style="text-align: center;">1,164</td>
+<td style="text-align: center;">62.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Own 20–49</td>
+<td style="text-align: center;">2–3</td>
+<td style="text-align: center;">2,058</td>
+<td style="text-align: center;">291</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1,767</td>
+<td style="text-align: center;">1,767</td>
+<td style="text-align: center;">85.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Own 20–49</td>
+<td style="text-align: center;">4–5</td>
+<td style="text-align: center;">1,481</td>
+<td style="text-align: center;">231</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1,250</td>
+<td style="text-align: center;">1,250</td>
+<td style="text-align: center;">84.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Own 20–49</td>
+<td style="text-align: center;">6–10</td>
+<td style="text-align: center;">1,622</td>
+<td style="text-align: center;">326</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1,296</td>
+<td style="text-align: center;">1,296</td>
+<td style="text-align: center;">79.9</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Own 20–49</td>
+<td style="text-align: center;">11+</td>
+<td style="text-align: center;">335</td>
+<td style="text-align: center;">146</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">189</td>
+<td style="text-align: center;">189</td>
+<td style="text-align: center;">56.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Own 1–19</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">176</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">157</td>
+<td style="text-align: center;">157</td>
+<td style="text-align: center;">89.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Own 1–19</td>
+<td style="text-align: center;">2–3</td>
+<td style="text-align: center;">229</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">212</td>
+<td style="text-align: center;">212</td>
+<td style="text-align: center;">92.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Own 1–19</td>
+<td style="text-align: center;">4–5</td>
+<td style="text-align: center;">181</td>
+<td style="text-align: center;">17</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">164</td>
+<td style="text-align: center;">164</td>
+<td style="text-align: center;">90.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Own 1–19</td>
+<td style="text-align: center;">6–10</td>
+<td style="text-align: center;">193</td>
+<td style="text-align: center;">19</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">174</td>
+<td style="text-align: center;">174</td>
+<td style="text-align: center;">90.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Own 1–19</td>
+<td style="text-align: center;">11+</td>
+<td style="text-align: center;">89</td>
+<td style="text-align: center;">37</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">52</td>
+<td style="text-align: center;">58.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Teams were more likely to decline go-for-it recommendations when backed up in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, the decline rate was 12.1% between the opponent’s 21- and 50-yard lines, compared with 62.5% between their own 20 and 49 and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%, before falling for 11+ yards. All declined recommendations in teams’ own territory resulted in punts. The opponent’s 1–20-yard section is absent because no records in that area met the analysis criteria for an eligible go-for-it recommendation. Missing model estimates may explain this absence, since records without estimates for all three options were excluded.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Declined_Plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  Go_Declined_Summary,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> Yards_Needed,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> Field_Position,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> Declined_Percent,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">text =</span> <span class="fu">paste0</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">"Field position: "</span>, Field_Position,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Yards needed: "</span>, Yards_Needed,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Evaluated recommendations: "</span>, Recommendations,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Declined: "</span>, Declined,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Declined percentage: "</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">round</span>(Declined_Percent, <span class="dv">1</span>), <span class="st">"%"</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Field-goal attempts: "</span>, Field_Goals,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>      <span class="st">"&lt;br&gt;Punts: "</span>, Punts</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient</span>(</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">low =</span> <span class="st">"#fff5f0"</span>,</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">high =</span> <span class="st">"#99000d"</span>,</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>),</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">name =</span> <span class="st">"Declined (%)"</span></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Where Did Teams Decline Go-for-It Recommendations?"</span>,</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Evaluated Decisions Pooled Across 2015–2025"</span>,</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Yards Needed for a First Down"</span>,</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Field Position"</span>,</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: nflverse and nfl4th"</span></span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>plotly<span class="sc">::</span><span class="fu">ggplotly</span>(Declined_Plot, <span class="at">tooltip =</span> <span class="st">"text"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-b02017a824870d63eda8" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-b02017a824870d63eda8">{"x":{"data":[{"x":[1,2,3,4,5],"y":[1,2,3],"z":[[0,0.42589463840251934,0.66454570025544291,0.79782594186211631,0.48248191757849412],[0.62682544177815813,0.91653596509087965,0.89842206742294728,0.84248733736730852,0.5506591916901008],[0.95809781619101964,1,0.97553521223392847,0.96991456208311044,0.57562567420981492]],"text":[["Field position: Opponent 21–50<br>Yards needed: 1<br>Evaluated recommendations: 1016<br>Declined: 123<br>Declined percentage: 12.1%<br>Field-goal attempts: 40<br>Punts: 83","Field position: Opponent 21–50<br>Yards needed: 2–3<br>Evaluated recommendations: 1132<br>Declined: 525<br>Declined percentage: 46.4%<br>Field-goal attempts: 166<br>Punts: 359","Field position: Opponent 21–50<br>Yards needed: 4–5<br>Evaluated recommendations: 953<br>Declined: 625<br>Declined percentage: 65.6%<br>Field-goal attempts: 160<br>Punts: 465","Field position: Opponent 21–50<br>Yards needed: 6–10<br>Evaluated recommendations: 1262<br>Declined: 963<br>Declined percentage: 76.3%<br>Field-goal attempts: 167<br>Punts: 796","Field position: Opponent 21–50<br>Yards needed: 11+<br>Evaluated recommendations: 161<br>Declined: 82<br>Declined percentage: 50.9%<br>Field-goal attempts: 13<br>Punts: 69"],["Field position: Own 20–49<br>Yards needed: 1<br>Evaluated recommendations: 1861<br>Declined: 1164<br>Declined percentage: 62.5%<br>Field-goal attempts: 0<br>Punts: 1164","Field position: Own 20–49<br>Yards needed: 2–3<br>Evaluated recommendations: 2058<br>Declined: 1767<br>Declined percentage: 85.9%<br>Field-goal attempts: 0<br>Punts: 1767","Field position: Own 20–49<br>Yards needed: 4–5<br>Evaluated recommendations: 1481<br>Declined: 1250<br>Declined percentage: 84.4%<br>Field-goal attempts: 0<br>Punts: 1250","Field position: Own 20–49<br>Yards needed: 6–10<br>Evaluated recommendations: 1622<br>Declined: 1296<br>Declined percentage: 79.9%<br>Field-goal attempts: 0<br>Punts: 1296","Field position: Own 20–49<br>Yards needed: 11+<br>Evaluated recommendations: 335<br>Declined: 189<br>Declined percentage: 56.4%<br>Field-goal attempts: 0<br>Punts: 189"],["Field position: Own 1–19<br>Yards needed: 1<br>Evaluated recommendations: 176<br>Declined: 157<br>Declined percentage: 89.2%<br>Field-goal attempts: 0<br>Punts: 157","Field position: Own 1–19<br>Yards needed: 2–3<br>Evaluated recommendations: 229<br>Declined: 212<br>Declined percentage: 92.6%<br>Field-goal attempts: 0<br>Punts: 212","Field position: Own 1–19<br>Yards needed: 4–5<br>Evaluated recommendations: 181<br>Declined: 164<br>Declined percentage: 90.6%<br>Field-goal attempts: 0<br>Punts: 164","Field position: Own 1–19<br>Yards needed: 6–10<br>Evaluated recommendations: 193<br>Declined: 174<br>Declined percentage: 90.2%<br>Field-goal attempts: 0<br>Punts: 174","Field position: Own 1–19<br>Yards needed: 11+<br>Evaluated recommendations: 89<br>Declined: 52<br>Declined percentage: 58.4%<br>Field-goal attempts: 0<br>Punts: 52"]],"colorscale":[[0,"#F7DAD1"],[0.42589463840251934,"#DB8F7F"],[0.48248191757849412,"#D68575"],[0.5506591916901008,"#D07968"],[0.57562567420981492,"#CE7564"],[0.62682544177815813,"#C96C5B"],[0.66454570025544291,"#C66554"],[0.79782594186211631,"#B94D3D"],[0.84248733736730852,"#B44536"],[0.89842206742294728,"#AE3A2D"],[0.91653596509087965,"#AD362A"],[0.95809781619101964,"#A82D23"],[0.96991456208311044,"#A72B21"],[0.97553521223392847,"#A62920"],[1,"#A3231C"]],"type":"heatmap","showscale":false,"autocolorscale":false,"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1],"y":[1],"name":"87efe2416b16baecd9723a2695d0436f","type":"scatter","mode":"markers","opacity":0,"hoverinfo":"skip","showlegend":false,"marker":{"color":[0,1],"colorscale":[[0,"#FFF5F0"],[0.0033444816053511705,"#FFF4EF"],[0.006688963210702341,"#FFF3EE"],[0.010033444816053512,"#FEF3ED"],[0.013377926421404682,"#FEF2ED"],[0.016722408026755852,"#FEF1EC"],[0.020066889632107024,"#FEF0EB"],[0.023411371237458196,"#FEF0EA"],[0.026755852842809364,"#FDEFE9"],[0.030100334448160532,"#FDEEE8"],[0.033444816053511704,"#FDEDE7"],[0.03678929765886288,"#FDEDE7"],[0.040133779264214048,"#FDECE6"],[0.043478260869565216,"#FCEBE5"],[0.046822742474916391,"#FCEAE4"],[0.05016722408026756,"#FCEAE3"],[0.053511705685618728,"#FCE9E2"],[0.056856187290969896,"#FCE8E2"],[0.060200668896321065,"#FBE8E1"],[0.06354515050167224,"#FBE7E0"],[0.066889632107023408,"#FBE6DF"],[0.070234113712374577,"#FBE5DE"],[0.073578595317725759,"#FBE5DD"],[0.076923076923076927,"#FAE4DC"],[0.080267558528428096,"#FAE3DC"],[0.083612040133779264,"#FAE2DB"],[0.086956521739130432,"#FAE2DA"],[0.090301003344481601,"#FAE1D9"],[0.093645484949832783,"#F9E0D8"],[0.096989966555183937,"#F9DFD7"],[0.10033444816053512,"#F9DFD7"],[0.10367892976588627,"#F9DED6"],[0.10702341137123746,"#F8DDD5"],[0.11036789297658864,"#F8DCD4"],[0.11371237458193979,"#F8DCD3"],[0.11705685618729098,"#F8DBD2"],[0.12040133779264213,"#F7DAD2"],[0.12374581939799331,"#F7D9D1"],[0.12709030100334448,"#F7D9D0"],[0.13043478260869565,"#F7D8CF"],[0.13377926421404682,"#F7D7CE"],[0.13712374581939801,"#F6D6CD"],[0.14046822742474915,"#F6D6CC"],[0.14381270903010035,"#F6D5CC"],[0.14715719063545152,"#F6D4CB"],[0.15050167224080269,"#F5D3CA"],[0.15384615384615385,"#F5D3C9"],[0.15719063545150502,"#F5D2C8"],[0.16053511705685619,"#F5D1C8"],[0.16387959866220736,"#F4D0C7"],[0.16722408026755853,"#F4D0C6"],[0.1705685618729097,"#F4CFC5"],[0.17391304347826086,"#F4CEC4"],[0.17725752508361203,"#F3CEC3"],[0.1806020066889632,"#F3CDC3"],[0.1839464882943144,"#F3CCC2"],[0.18729096989966557,"#F3CBC1"],[0.19063545150501671,"#F2CBC0"],[0.19397993311036787,"#F2CABF"],[0.19732441471571907,"#F2C9BE"],[0.20066889632107024,"#F2C8BE"],[0.20401337792642141,"#F1C8BD"],[0.20735785953177255,"#F1C7BC"],[0.21070234113712374,"#F1C6BB"],[0.21404682274247491,"#F1C5BA"],[0.21739130434782608,"#F0C5B9"],[0.22073578595317728,"#F0C4B9"],[0.22408026755852842,"#F0C3B8"],[0.22742474916387959,"#F0C2B7"],[0.23076923076923075,"#EFC2B6"],[0.23411371237458195,"#EFC1B5"],[0.23745819397993312,"#EFC0B5"],[0.24080267558528426,"#EFC0B4"],[0.24414715719063543,"#EEBFB3"],[0.24749163879598662,"#EEBEB2"],[0.25083612040133779,"#EEBDB1"],[0.25418060200668896,"#EEBDB1"],[0.25752508361204013,"#EDBCB0"],[0.2608695652173913,"#EDBBAF"],[0.26421404682274247,"#EDBAAE"],[0.26755852842809363,"#ECBAAD"],[0.2709030100334448,"#ECB9AC"],[0.27424749163879603,"#ECB8AC"],[0.27759197324414714,"#ECB7AB"],[0.28093645484949831,"#EBB7AA"],[0.28428093645484948,"#EBB6A9"],[0.2876254180602007,"#EBB5A8"],[0.29096989966555187,"#EAB5A8"],[0.29431438127090304,"#EAB4A7"],[0.29765886287625415,"#EAB3A6"],[0.30100334448160537,"#EAB2A5"],[0.30434782608695654,"#E9B2A4"],[0.30769230769230771,"#E9B1A4"],[0.31103678929765888,"#E9B0A3"],[0.31438127090301005,"#E8AFA2"],[0.31772575250836121,"#E8AFA1"],[0.32107023411371238,"#E8AEA0"],[0.32441471571906355,"#E8ADA0"],[0.32775919732441472,"#E7AD9F"],[0.33110367892976589,"#E7AC9E"],[0.33444816053511706,"#E7AB9D"],[0.33779264214046828,"#E6AA9C"],[0.34113712374581939,"#E6AA9C"],[0.34448160535117056,"#E6A99B"],[0.34782608695652173,"#E6A89A"],[0.3511705685618729,"#E5A799"],[0.35451505016722407,"#E5A798"],[0.35785953177257523,"#E5A698"],[0.3612040133779264,"#E4A597"],[0.36454849498327763,"#E4A496"],[0.3678929765886288,"#E4A495"],[0.37123745819397996,"#E3A394"],[0.37458193979933113,"#E3A294"],[0.37792642140468224,"#E3A293"],[0.38127090301003341,"#E2A192"],[0.38461538461538458,"#E2A091"],[0.38795986622073575,"#E29F91"],[0.39130434782608697,"#E29F90"],[0.39464882943143814,"#E19E8F"],[0.39799331103678931,"#E19D8E"],[0.40133779264214048,"#E19D8D"],[0.40468227424749165,"#E09C8D"],[0.40802675585284282,"#E09B8C"],[0.41137123745819393,"#E09A8B"],[0.4147157190635451,"#DF9A8A"],[0.41806020066889632,"#DF998A"],[0.42140468227424749,"#DF9889"],[0.42474916387959866,"#DE9788"],[0.42809364548494983,"#DE9787"],[0.43143812709030099,"#DE9686"],[0.43478260869565216,"#DD9586"],[0.43812709030100339,"#DD9585"],[0.44147157190635455,"#DD9484"],[0.44481605351170572,"#DC9383"],[0.44816053511705684,"#DC9283"],[0.451505016722408,"#DC9282"],[0.45484949832775917,"#DB9181"],[0.45819397993311034,"#DB9080"],[0.46153846153846151,"#DB8F7F"],[0.46488294314381273,"#DA8F7F"],[0.4682274247491639,"#DA8E7E"],[0.47157190635451507,"#DA8D7D"],[0.47491638795986624,"#D98D7C"],[0.47826086956521741,"#D98C7C"],[0.48160535117056852,"#D98B7B"],[0.48494983277591969,"#D88A7A"],[0.48829431438127086,"#D88A79"],[0.49163879598662208,"#D88979"],[0.49498327759197325,"#D78878"],[0.49832775919732442,"#D78877"],[0.50167224080267558,"#D78776"],[0.50501672240802675,"#D68676"],[0.50836120401337792,"#D68575"],[0.51170568561872909,"#D68574"],[0.51505016722408026,"#D58473"],[0.51839464882943143,"#D58372"],[0.52173913043478259,"#D58272"],[0.52508361204013376,"#D48271"],[0.52842809364548493,"#D48170"],[0.5317725752508361,"#D4806F"],[0.53511705685618727,"#D3806F"],[0.53846153846153844,"#D37F6E"],[0.5418060200668896,"#D37E6D"],[0.54515050167224077,"#D27D6C"],[0.54849498327759205,"#D27D6C"],[0.55183946488294322,"#D17C6B"],[0.55518394648829428,"#D17B6A"],[0.55852842809364545,"#D17A69"],[0.56187290969899661,"#D07A69"],[0.56521739130434778,"#D07968"],[0.56856187290969895,"#D07867"],[0.57190635451505012,"#CF7866"],[0.5752508361204014,"#CF7766"],[0.57859531772575257,"#CF7665"],[0.58193979933110374,"#CE7564"],[0.5852842809364549,"#CE7563"],[0.58862876254180607,"#CD7463"],[0.59197324414715713,"#CD7362"],[0.5953177257525083,"#CD7261"],[0.59866220735785947,"#CC7261"],[0.60200668896321075,"#CC7160"],[0.60535117056856191,"#CC705F"],[0.60869565217391308,"#CB705E"],[0.61204013377926425,"#CB6F5E"],[0.61538461538461542,"#CA6E5D"],[0.61872909698996659,"#CA6D5C"],[0.62207357859531776,"#CA6D5B"],[0.62541806020066881,"#C96C5B"],[0.62876254180602009,"#C96B5A"],[0.63210702341137126,"#C96A59"],[0.63545150501672243,"#C86A58"],[0.6387959866220736,"#C86958"],[0.64214046822742477,"#C76857"],[0.64548494983277593,"#C76856"],[0.6488294314381271,"#C76756"],[0.65217391304347827,"#C66655"],[0.65551839464882944,"#C66554"],[0.65886287625418061,"#C56553"],[0.66220735785953178,"#C56453"],[0.66555183946488294,"#C56352"],[0.66889632107023411,"#C46251"],[0.67224080267558539,"#C46250"],[0.67558528428093656,"#C36150"],[0.67892976588628751,"#C3604F"],[0.68227424749163879,"#C35F4E"],[0.68561872909698995,"#C25F4E"],[0.68896321070234112,"#C25E4D"],[0.69230769230769229,"#C25D4C"],[0.69565217391304346,"#C15C4B"],[0.69899665551839463,"#C15C4B"],[0.7023411371237458,"#C05B4A"],[0.70568561872909696,"#C05A49"],[0.70903010033444813,"#C05949"],[0.7123745819397993,"#BF5948"],[0.71571906354515047,"#BF5847"],[0.71906354515050164,"#BE5746"],[0.72240802675585281,"#BE5646"],[0.72575250836120409,"#BD5645"],[0.72909698996655525,"#BD5544"],[0.73244147157190642,"#BD5444"],[0.73578595317725759,"#BC5343"],[0.73913043478260876,"#BC5342"],[0.74247491638795993,"#BB5242"],[0.7458193979933111,"#BB5141"],[0.74916387959866226,"#BB5040"],[0.75250836120401332,"#BA503F"],[0.75585284280936449,"#BA4F3F"],[0.75919732441471566,"#B94E3E"],[0.76254180602006683,"#B94D3D"],[0.76588628762541799,"#B94D3D"],[0.76923076923076916,"#B84C3C"],[0.77257525083612033,"#B84B3B"],[0.7759197324414715,"#B74A3B"],[0.77926421404682278,"#B7493A"],[0.78260869565217395,"#B64939"],[0.78595317725752512,"#B64838"],[0.78929765886287628,"#B64738"],[0.79264214046822745,"#B54637"],[0.79598662207357862,"#B54636"],[0.79933110367892979,"#B44536"],[0.80267558528428096,"#B44435"],[0.80602006688963213,"#B34334"],[0.80936454849498329,"#B34234"],[0.81270903010033446,"#B34233"],[0.81605351170568563,"#B24132"],[0.81939799331103691,"#B24032"],[0.82274247491638786,"#B13F31"],[0.82608695652173902,"#B13E30"],[0.82943143812709019,"#B03E30"],[0.83277591973244147,"#B03D2F"],[0.83612040133779264,"#B03C2E"],[0.83946488294314381,"#AF3B2D"],[0.84280936454849498,"#AF3A2D"],[0.84615384615384615,"#AE392C"],[0.84949832775919731,"#AE382B"],[0.85284280936454848,"#AD382B"],[0.85618729096989965,"#AD372A"],[0.85953177257525082,"#AC3629"],[0.86287625418060199,"#AC3529"],[0.86622073578595316,"#AC3428"],[0.86956521739130432,"#AB3327"],[0.8729096989966556,"#AB3227"],[0.87625418060200677,"#AA3226"],[0.87959866220735794,"#AA3125"],[0.88294314381270911,"#A93025"],[0.88628762541806028,"#A92F24"],[0.88963210702341144,"#A82E23"],[0.8929765886287625,"#A82D23"],[0.89632107023411367,"#A72C22"],[0.89966555183946484,"#A72B21"],[0.90301003344481601,"#A72A21"],[0.90635451505016718,"#A62920"],[0.90969899665551834,"#A6281F"],[0.91304347826086951,"#A5271F"],[0.91638795986622068,"#A5261E"],[0.91973244147157185,"#A4251D"],[0.92307692307692302,"#A4241D"],[0.9264214046822743,"#A3231C"],[0.92976588628762546,"#A3221B"],[0.93311036789297663,"#A2211B"],[0.9364548494983278,"#A2201A"],[0.93979933110367897,"#A21E19"],[0.94314381270903014,"#A11D19"],[0.94648829431438131,"#A11C18"],[0.94983277591973247,"#A01B17"],[0.95317725752508364,"#A01A17"],[0.95652173913043481,"#9F1816"],[0.95986622073578598,"#9F1715"],[0.96321070234113704,"#9E1515"],[0.96655518394648821,"#9E1414"],[0.96989966555183937,"#9D1213"],[0.97324414715719054,"#9D1113"],[0.97658862876254171,"#9C0F12"],[0.97993311036789299,"#9C0D11"],[0.98327759197324416,"#9B0B10"],[0.98662207357859533,"#9B0910"],[0.98996655518394649,"#9A070F"],[0.99331103678929766,"#9A040E"],[0.99665551839464883,"#99020E"],[1,"#99000D"]],"colorbar":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"thickness":23.039999999999996,"title":"Declined (%)","titlefont":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"tickmode":"array","ticktext":["0","25","50","75","100"],"tickvals":[0.0016666666666666668,0.2508333333333333,0.49999999999999994,0.74916666666666665,0.99833333333333329],"tickfont":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"ticklen":2,"len":0.5}},"xaxis":"x","yaxis":"y","frame":null}],"layout":{"margin":{"t":40.840182648401829,"r":7.3059360730593621,"b":37.260273972602747,"l":107.39726027397263},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"title":{"text":"Where Did Teams Decline Go-for-It Recommendations?","font":{"color":"rgba(0,0,0,1)","family":"","size":17.534246575342465},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["1","2–3","4–5","6–10","11+"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["1","2–3","4–5","6–10","11+"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Yards Needed for a First Down","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,3.6000000000000001],"tickmode":"array","ticktext":["Opponent 21–50","Own 20–49","Own 1–19"],"tickvals":[1,2,3],"categoryorder":"array","categoryarray":["Opponent 21–50","Own 20–49","Own 1–19"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Field Position","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"Declined (%)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bba014b73866":{"x":{},"y":{},"fill":{},"text":{},"type":"heatmap"}},"cur_data":"bba014b73866","visdat":{"bba014b73866":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Among evaluated plays where the model recommended going for it, teams declined more frequently in their own territory. With one yard needed, decline rates ranged from 12.1% between the opponent’s 21- and 50-yard lines to 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, declining became more common as yards needed increased through 6–10 yards. This distance pattern was less consistent in teams’ own territory. Across all three field-position groups, decline rates were lower for 11+ yards than for 6–10 yards. These are descriptive patterns and do not account for differences in score or time remaining.</p>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
