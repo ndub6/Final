@@ -11,7 +11,7 @@ website:
       - href: methods.qmd
         text: Methods
       - href: question1.qmd
-        text: "Question 1"
+        text: "Main Question"
         
 format:
   html:
