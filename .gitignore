@@ -54,3 +54,5 @@ src/*.dll
 
 /.quarto/
 **/*.quarto_ipynb
+
+Fourth_Down.rds
