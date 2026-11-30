@@ -13,7 +13,6 @@ website:
       - href: question1.qmd
         text: "Question 1"
         
-
 format:
   html:
     theme:
