@@ -5,6 +5,16 @@ editor: visual
 embed-resources: true
 ---
 
+```{r}
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+```
+
 # How frequently do teams' fourth down decisions agreed with model recommendations, how has agreement changed over time, and which situations were associated with teams choosing another option?
 
 ```{r}
