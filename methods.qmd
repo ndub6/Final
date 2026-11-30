@@ -18,10 +18,16 @@ library(knitr)
 ```
 
 ```{r}
-# Make NFL_Raw with 2015 - 2025 Seasons
-NFL_Raw <- load_4th_pbp(seasons = 2015:2025)
-# Make Fourth_Down with 4th Down Scenarios for 2015 - 2025 Seasons
-Fourth_Down <- NFL_Raw |> filter(down == 4)
+if (file.exists("Fourth_Down.rds")) {
+  # Load previously saved fourth-down data
+  Fourth_Down <- readRDS("Fourth_Down.rds")
+} else {
+  # Download and filter only if the saved file does not exist
+  Fourth_Down <- load_4th_pbp(seasons = 2015:2025) |>
+    filter(down == 4)
+
+  saveRDS(Fourth_Down, "Fourth_Down.rds")
+}
 
 # Number of 4th Down records by season and game type
 Fourth_Down |> count(season, season_type)
