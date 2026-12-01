@@ -16,9 +16,17 @@ website:
         text: "Following Recommendations when Trailing"
       - href: question3.qmd
         text: "Change in Agreement by Team"
+      - href: question8.qmd
+        text: "Most Change in Agreement by Team"
       - href: question4.qmd
         text: "Overall Agreement by Team"
-        
+      - href: question5.qmd
+        text: "Model-Estimated Differences between Recommended and Actual Choices"
+      - href: question6.qmd
+        text: "What Teams did after Choosing Not to Go for It"
+      - href: question7.qmd
+        text: "Likeliness to Follow Stronger Recommendations"
+      
 format:
   html:
     theme:

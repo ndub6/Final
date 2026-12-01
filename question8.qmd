@@ -1,0 +1,137 @@
+---
+title: "Which teams changed their agreement the most over time?"
+format: html
+editor: visual
+embed-resources: true
+---
+
+```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
+
+```{r}
+# Which teams changed their agreement the most over time?
+Team_Change <- Fourth_Down |>
+  filter(
+    !is.na(posteam),
+    !is.na(Agreement),
+    season %in% c(2015:2017, 2023:2025)
+  ) |>
+  mutate(
+    Period = if_else(season <= 2017, "Early", "Recent")
+  ) |>
+  group_by(posteam, Period) |>
+  summarise(
+    Evaluated = n(),
+    Agreement_Percent = 100 * mean(Agreement),
+    .groups = "drop"
+  ) |>
+  tidyr::pivot_wider(
+    names_from = Period,
+    values_from = c(Evaluated, Agreement_Percent)
+  ) |>
+  mutate(
+    Change_PP = Agreement_Percent_Recent -
+                Agreement_Percent_Early
+  ) |>
+  arrange(desc(Change_PP))
+
+# Five largest increases
+Team_Change |>
+  slice_max(Change_PP, n = 5, with_ties = TRUE) |>
+  select(
+    posteam, Evaluated_Early, Evaluated_Recent,
+    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
+      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
+      "Change (Percentage Points)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1, 1, 1),
+    format.args = list(big.mark = ","),
+    caption = "Teams with the Largest Increases in Agreement"
+  )
+
+# Five largest decreases, or smallest increases if none declined
+Team_Change |>
+  slice_min(Change_PP, n = 5, with_ties = TRUE) |>
+  select(
+    posteam, Evaluated_Early, Evaluated_Recent,
+    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
+      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
+      "Change (Percentage Points)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1, 1, 1),
+    format.args = list(big.mark = ","),
+    caption = "Teams with the Largest Decreases or Smallest Increases in Agreement"
+  )
+
+# Five largest changes in either direction
+Team_Change |>
+  slice_max(abs(Change_PP), n = 5, with_ties = TRUE) |>
+  select(
+    posteam, Evaluated_Early, Evaluated_Recent,
+    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
+      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
+      "Change (Percentage Points)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1, 1, 1),
+    format.args = list(big.mark = ","),
+    caption = "Teams with the Largest Absolute Changes in Agreement"
+  )
+
+Team_Change_Plot <- Team_Change |>
+  filter(!is.na(Change_PP)) |>
+  ggplot(
+    aes(
+      x = reorder(posteam, Change_PP),
+      y = Change_PP,
+      text = paste0(
+        "Team: ", posteam,
+        "<br>2015–2017 agreement: ",
+        round(Agreement_Percent_Early, 1), "%",
+        "<br>Evaluated: ", Evaluated_Early,
+        "<br>2023–2025 agreement: ",
+        round(Agreement_Percent_Recent, 1), "%",
+        "<br>Evaluated: ", Evaluated_Recent,
+        "<br>Change: ", round(Change_PP, 1),
+        " percentage points"
+      )
+    )
+  ) +
+  geom_col(fill = "#013369") +
+  geom_hline(yintercept = 0, color = "gray40") +
+  coord_flip() +
+  labs(
+    title = "Which Teams Changed Their Agreement Most?",
+    subtitle = "2023–2025 compared with 2015–2017",
+    x = "Team",
+    y = "Change in agreement (percentage points)"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Team_Change_Plot, tooltip = "text")
+```
+
+Agreement with model recommendations increased for 31 of 32 teams between 2015–2017 and 2023–2025. The New York Giants recorded the largest increase, rising from 56.9% to 74.4%, a gain of 17.5 percentage points, followed by Dallas, which increased from 57.7% to 72.1%. The Rams (LA) were the only team with a decrease, falling from 66.6% to 65.4%. Las Vegas had the smallest increase at 2.2 percentage points. These comparisons pool evaluated decisions within each three-season period and do not adjust for differences in game situations.
