@@ -6,6 +6,18 @@ embed-resources: true
 ---
 
 ```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
+
+```{r}
 # Did teams follow go-for-it recommendations more often when trailing late in games?
 Go_Score_Time <- Go_Recommendations |>
   filter(
