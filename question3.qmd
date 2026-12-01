@@ -1,0 +1,71 @@
+---
+title: "How Did Agreement Change Over Time by Team?"
+format: html
+editor: visual
+embed-resources: true
+---
+
+```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
+
+
+```{r}
+# Agreement by Team
+Team_Agreement <- Fourth_Down |>
+  filter(!is.na(posteam)) |>
+  group_by(posteam, season) |>
+  summarise(
+    Evaluated = sum(!is.na(Agreement)),
+    Agreed = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = if_else(
+      Evaluated > 0,
+      100 * Agreed / Evaluated,
+      NA_real_
+    ),
+    .groups = "drop"
+  )
+
+Team_Agreement |>
+  plotly::plot_ly(
+    x = ~season,
+    y = ~Agreement_Percent,
+    color = ~posteam,
+    type = "scatter",
+    mode = "lines+markers",
+    text = ~paste0(
+      "Team: ", posteam,
+      "<br>Season: ", season,
+      "<br>Evaluated decisions: ", Evaluated,
+      "<br>Agreed: ", Agreed,
+      "<br>Agreement: ", round(Agreement_Percent, 1), "%"
+    ),
+    hoverinfo = "text"
+  ) |>
+  plotly::layout(
+    title = list(
+      text = "Fourth-Down Agreement by Team, 2015–2025"
+    ),
+    xaxis = list(
+      title = "Season",
+      tickmode = "linear",
+      dtick = 1
+    ),
+    yaxis = list(
+      title = "Decisions Agreeing with the Model",
+      range = c(0, 100),
+      ticksuffix = "%"
+    ),
+    legend = list(title = list(text = "Team")),
+    hovermode = "closest"
+  )
+```
+Hover over points for details. Click a team in the legend to hide or show it; double-click to isolate it.
