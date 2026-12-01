@@ -69,3 +69,5 @@ Team_Agreement |>
   )
 ```
 Hover over points for details. Click a team in the legend to hide or show it; double-click to isolate it.
+
+Agreement varied across teams and seasons, although the overall pattern shifted upward from 2015 to 2025. Most teams’ agreement percentages clustered around 55–75% in the earlier seasons and 65–80% in the later seasons. Individual teams fluctuated from year to year, showing that improvement was not uniform.
