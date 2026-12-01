@@ -1,0 +1,408 @@
+---
+title: "Game Situations and Alternative Choices"
+format: html
+editor: visual
+embed-resources: true
+---
+
+```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
+
+# Which situations were associated with teams choosing another option?
+
+```{r}
+# Which situations were associated with teams choosing another option?
+Go_Recommendations <- Fourth_Down |>
+  filter(
+    Model_Decision == "going for it",
+    !is.na(Agreement)
+  ) |>
+  mutate(
+    Declined = Actual_Decision != "going for it",
+
+    Yards_Needed = cut(
+      ydstogo,
+      breaks = c(0, 1, 3, 5, 10, Inf),
+      labels = c("1", "2–3", "4–5", "6–10", "11+"),
+      include.lowest = TRUE
+    ),
+
+    Field_Position = case_when(
+  between(yardline_100, 0, 20) ~ "Opponent 1–20",
+  yardline_100 <= 50 ~ "Opponent 21–50",
+  yardline_100 <= 80 ~ "Own 20–49",
+  yardline_100 <= 99 ~ "Own 1–19",
+  TRUE ~ NA_character_
+),
+
+Field_Position = factor(
+  Field_Position,
+  levels = c(
+    "Opponent 1–20",
+    "Opponent 21–50",
+    "Own 20–49",
+    "Own 1–19"
+  )
+)
+)
+
+Go_Declined_Summary <- Go_Recommendations |>
+  filter(
+    !is.na(Yards_Needed),
+    !is.na(Field_Position)
+  ) |>
+  group_by(Field_Position, Yards_Needed) |>
+  summarise(
+    Recommendations = n(),
+    Went_For_It = sum(Actual_Decision == "going for it"),
+    Field_Goals = sum(Actual_Decision == "field goal attempt"),
+    Punts = sum(Actual_Decision == "punt"),
+    Declined = sum(Declined),
+    Declined_Percent = 100 * Declined / Recommendations,
+    .groups = "drop"
+  )
+
+Go_Declined_Summary |>
+  knitr::kable(
+    col.names = c(
+      "Field Position", "Yards Needed", "Recommendations",
+      "Went for It", "Field Goals", "Punts",
+      "Declined", "Declined (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Go-for-It Recommendations Declined by Field Position and Yards Needed"
+  )
+```
+
+## Summary
+
+Teams were more likely to decline go-for-it recommendations when backed up in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, the decline rate was 12.1% between the opponent’s 21- and 50-yard lines, compared with 62.5% between their own 20 and 49 and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%, before falling for 11+ yards. All declined recommendations in teams’ own territory resulted in punts. The opponent’s 1–20-yard section is absent because no records in that area met the analysis criteria for an eligible go-for-it recommendation. Missing model estimates may explain this absence, since records without estimates for all three options were excluded.
+
+```{r}
+Declined_Plot <- ggplot(
+  Go_Declined_Summary,
+  aes(
+    x = Yards_Needed,
+    y = Field_Position,
+    fill = Declined_Percent,
+    text = paste0(
+      "Field position: ", Field_Position,
+      "<br>Yards needed: ", Yards_Needed,
+      "<br>Evaluated recommendations: ", Recommendations,
+      "<br>Declined: ", Declined,
+      "<br>Declined percentage: ",
+      round(Declined_Percent, 1), "%",
+      "<br>Field-goal attempts: ", Field_Goals,
+      "<br>Punts: ", Punts
+    )
+  )
+) +
+  geom_tile(color = "white") +
+  scale_fill_gradient(
+    low = "#fff5f0",
+    high = "#99000d",
+    limits = c(0, 100),
+    name = "Declined (%)"
+  ) +
+  labs(
+    title = "Where Did Teams Decline Go-for-It Recommendations?",
+    subtitle = "Evaluated Decisions Pooled Across 2015–2025",
+    x = "Yards Needed for a First Down",
+    y = "Field Position",
+    caption = "Source: nflverse and nfl4th"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Declined_Plot, tooltip = "text")
+```
+
+## Summary 
+
+Among evaluated plays where the model recommended going for it, teams declined more frequently in their own territory. With one yard needed, decline rates ranged from 12.1% between the opponent’s 21- and 50-yard lines to 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, declining became more common as yards needed increased through 6–10 yards. This distance pattern was less consistent in teams’ own territory. Across all three field-position groups, decline rates were lower for 11+ yards than for 6–10 yards. These are descriptive patterns and do not account for differences in score or time remaining.
+
+# Did teams follow go-for-it recommendations more often when trailing late in games?
+
+```{r}
+# Did teams follow go-for-it recommendations more often when trailing late in games?
+Go_Score_Time <- Go_Recommendations |>
+  filter(
+    qtr %in% 1:4,
+    !is.na(score_differential),
+    !is.na(game_seconds_remaining)
+  ) |>
+  mutate(
+    Score_Status = case_when(
+      score_differential < 0 ~ "Trailing",
+      score_differential == 0 ~ "Tied",
+      score_differential > 0 ~ "Leading"
+    ),
+
+    Score_Status = factor(
+      Score_Status,
+      levels = c("Trailing", "Tied", "Leading")
+    ),
+
+    Time_Remaining = case_when(
+      game_seconds_remaining > 1800 ~ "First half",
+      game_seconds_remaining > 900 ~ "Third quarter",
+      game_seconds_remaining > 300 ~ "Fourth quarter: >5 min",
+      TRUE ~ "Final 5 minutes"
+    ),
+
+    Time_Remaining = factor(
+      Time_Remaining,
+      levels = c(
+        "First half",
+        "Third quarter",
+        "Fourth quarter: >5 min",
+        "Final 5 minutes"
+      )
+    )
+  )
+
+Score_Time_Summary <- Go_Score_Time |>
+  group_by(Score_Status, Time_Remaining) |>
+  summarise(
+    Recommendations = n(),
+    Went_For_It = sum(Actual_Decision == "going for it"),
+    Field_Goals = sum(Actual_Decision == "field goal attempt"),
+    Punts = sum(Actual_Decision == "punt"),
+    Followed_Percent = 100 * Went_For_It / Recommendations,
+    .groups = "drop"
+  )
+
+Score_Time_Summary |>
+  knitr::kable(
+    col.names = c(
+      "Score Status", "Time Remaining", "Recommendations",
+      "Went for It", "Field Goals", "Punts", "Followed (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Following Go-for-It Recommendations by Score Status and Time Remaining"
+  )
+```
+
+## Summary 
+
+Teams followed go-for-it recommendations much more frequently when trailing late in games. Among trailing teams, agreement increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. In comparison, tied and leading teams followed recommendations on 13.5% and 22.2% of eligible plays in the final five minutes, respectively. These descriptive results show that following go-for-it recommendations was especially common when teams were trailing with little time remaining.
+
+```{r}
+Score_Time_Plot <- ggplot(
+  Score_Time_Summary,
+  aes(
+    x = Time_Remaining,
+    y = Followed_Percent,
+    fill = Score_Status,
+    text = paste0(
+      "Score status: ", Score_Status,
+      "<br>Game period: ", Time_Remaining,
+      "<br>Evaluated recommendations: ", Recommendations,
+      "<br>Went for it: ", Went_For_It,
+      "<br>Field-goal attempts: ", Field_Goals,
+      "<br>Punts: ", Punts,
+      "<br>Followed: ", round(Followed_Percent, 1), "%"
+    )
+  )
+) +
+  geom_col(position = "dodge") +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Trailing" = "#D55E00",
+      "Tied" = "#777777",
+      "Leading" = "#0072B2"
+    )
+  ) +
+  labs(
+    title = "When Did Teams Follow Go-for-It Recommendations?",
+    subtitle = "Evaluated Regulation Decisions, 2015–2025",
+    x = NULL,
+    y = "Recommendations Followed (%)",
+    fill = "Score Status"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Score_Time_Plot, tooltip = "text")
+```
+
+## Summary
+
+Teams followed go-for-it recommendations more often when trailing late in games. Among trailing teams, agreement increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, tied and leading teams followed recommendations only 13.5% and 22.2% of the time, respectively. This pattern suggests that score status and time remaining were jointly associated with following go-for-it recommendations among eligible plays.
+
+# When teams declined a go-for-it recommendation, did they punt or attempt a field goal?
+
+```{r}
+# When teams declined a go-for-it recommendation, did they punt or attempt a field goal?
+
+Declined_Go <- Fourth_Down |>
+  filter(
+    Model_Decision == "going for it",
+    !is.na(Agreement),
+    Actual_Decision %in% c("punt", "field goal attempt")
+  )
+
+# Overall distribution of alternative choices
+Alternative_Choices <- Declined_Go |>
+  count(Actual_Decision, name = "Decisions") |>
+  mutate(
+    Percent = 100 * Decisions / sum(Decisions)
+  )
+
+Alternative_Choices |>
+  knitr::kable(
+    col.names = c("Actual Choice", "Decisions", "Percentage (%)"),
+    align = "c",
+    digits = c(0, 0, 1),
+    format.args = list(big.mark = ","),
+    caption = "Alternative Choices When Teams Declined Go-for-It Recommendations"
+  )
+
+Alternatives_By_Season <- Declined_Go |>
+  count(season, Actual_Decision, name = "Decisions") |>
+  group_by(season) |>
+  mutate(
+    Total_Declined = sum(Decisions),
+    Percent = 100 * Decisions / Total_Declined
+  ) |>
+  ungroup()
+
+Alternative_Plot <- ggplot(
+  Alternatives_By_Season,
+  aes(
+    x = factor(season),
+    y = Percent,
+    fill = Actual_Decision,
+    text = paste0(
+      "Season: ", season,
+      "<br>Actual choice: ", Actual_Decision,
+      "<br>Decisions: ", Decisions,
+      "<br>Total evaluated declines: ", Total_Declined,
+      "<br>Percentage: ", round(Percent, 1), "%"
+    )
+  )
+) +
+  geom_col() +
+  scale_fill_manual(
+    values = c(
+      "field goal attempt" = "#D55E00",
+      "punt" = "#0072B2"
+    )
+  ) +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "What Did Teams Choose Instead of Going for It?",
+    subtitle = "Among evaluated plays where teams declined a go-for-it recommendation",
+    x = "Season",
+    y = "Percentage of declined recommendations",
+    fill = "Actual Choice"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Alternative_Plot, tooltip = "text")
+```
+
+## Summary
+
+When teams declined a model recommendation to go for it, they punted on 8,197 of 8,743 evaluated plays (93.8%) and attempted a field goal on 546 plays (6.2%). Punting was the more common alternative in every season from 2015 through 2025, accounting for approximately 91%–95% of declined recommendations annually. The distribution varied modestly from year to year without a clear sustained trend. These results apply to eligible plays with complete model estimates.
+
+# Were teams more likely to follow stronger go-for-it recommendations?
+
+```{r}
+# Were teams more likely to follow stronger go-for-it recommendations?
+Go_Strength <- Fourth_Down |>
+  filter(
+    Model_Decision == "going for it",
+    !is.na(Agreement),
+    is.finite(go_boost),
+    go_boost > 0
+  ) |>
+  mutate(
+    Recommendation_Strength = cut(
+      go_boost,
+      breaks = c(0, 0.5, 1, 2, 3, 5, Inf),
+      labels = c(
+        "0–0.5", ">0.5–1", ">1–2",
+        ">2–3", ">3–5", ">5"
+      )
+    )
+  )
+
+Strength_Summary <- Go_Strength |>
+  group_by(Recommendation_Strength, .drop = FALSE) |>
+  summarise(
+    Recommendations = n(),
+    Followed = sum(Actual_Decision == "going for it"),
+    Followed_Percent = if_else(
+      Recommendations > 0,
+      100 * Followed / Recommendations,
+      NA_real_
+    ),
+    .groups = "drop"
+  )
+
+Strength_Summary |>
+  knitr::kable(
+    col.names = c(
+      "Estimated Advantage (Percentage Points)",
+      "Evaluated Recommendations",
+      "Went for It",
+      "Followed (%)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1),
+    format.args = list(big.mark = ","),
+    caption = "Agreement by Strength of Go-for-It Recommendation"
+  )
+
+Strength_Plot <- ggplot(
+  Strength_Summary,
+  aes(
+    x = Recommendation_Strength,
+    y = Followed_Percent,
+    text = paste0(
+      "Estimated advantage: ", Recommendation_Strength,
+      " percentage points",
+      "<br>Evaluated recommendations: ", Recommendations,
+      "<br>Went for it: ", Followed,
+      "<br>Followed: ", round(Followed_Percent, 1), "%"
+    )
+  )
+) +
+  geom_col(fill = "#013369") +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "Did Teams Follow Stronger Go-for-It Recommendations?",
+    subtitle = "Evaluated decisions pooled across 2015–2025",
+    x = "Estimated advantage of going for it (percentage points)",
+    y = "Recommendations followed"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Strength_Plot, tooltip = "text")
+```
+
+## Summary 
+
+Teams were generally more likely to follow go-for-it recommendations when the model estimated a larger advantage over kicking. Recommendations with an advantage greater than five percentage points were followed on 75.9% of evaluated plays, compared with 28.5% for advantages of 0–0.5 percentage points. The relationship was not strictly increasing: agreement fell to 20.0% for advantages greater than 0.5–1 percentage point before rising across the remaining categories. These results suggest an association between recommendation strength and teams’ choices, although differences in game situations may contribute to the pattern.

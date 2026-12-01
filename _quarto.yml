@@ -10,23 +10,15 @@ website:
         text: Home
       - href: methods.qmd
         text: Methods
-      - href: question1.qmd
-        text: "Main Question"
-      - href: question2.qmd
-        text: "Following Recommendations when Trailing"
-      - href: question3.qmd
-        text: "Change in Agreement by Team"
-      - href: question8.qmd
-        text: "Most Change in Agreement by Team"
-      - href: question4.qmd
-        text: "Overall Agreement by Team"
-      - href: question5.qmd
-        text: "Model-Estimated Differences between Recommended and Actual Choices"
-      - href: question6.qmd
-        text: "What Teams did after Choosing Not to Go for It"
-      - href: question7.qmd
-        text: "Likeliness to Follow Stronger Recommendations"
-      
+      - href: agreement.qmd
+        text: "Overall Agreement and Trends"
+      - href: situations.qmd
+        text: "Game Situations and Alternative Choices"
+      - href: teams.qmd
+        text: "Team Comparisons"
+      - href: wp-gaps.qmd
+        text: "Model-Estimated Win-Probability Gaps"
+
 format:
   html:
     theme:

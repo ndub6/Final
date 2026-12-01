@@ -1,0 +1,212 @@
+---
+title: "Overall Agreement and Trends"
+format: html
+editor: visual
+embed-resources: true
+---
+
+```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
+
+# How frequently do teams' fourth down decisions agree with model recommendations?
+
+```{r}
+# How frequently do teams' fourth down decisions agreed with model recommendations
+Fourth_Down |>
+  summarise(
+    Total_Records = n(),
+    Eligible_Decisions = sum(!is.na(Agreement)),
+    Agreements = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = 100 * mean(Agreement, na.rm = TRUE)
+  ) |>
+knitr::kable(
+  col.names = c(
+      "Total Records", "Eligible Decisions", "Agreements",
+      "Agreement Percentage"),
+  digits =1,
+  format.args = list(big.mark = ","),
+  align = "c",
+  caption = "Overall Fourth-Down Agreement with Model Recommendations (2015 - 2025)"
+)
+```
+
+## Summary
+
+Across the 2015–2025 seasons, teams agreed with a model-recommended option on 21,556 of 31,625 eligible fourth-down decisions (68.2%). They chose another option on 31.8% of eligible decisions.
+
+Of the 45,978 total fourth-down records, 14,353 were excluded because they had incomplete model estimates or an unclassified actual decision.
+
+```{r}
+Recommendation_Agreement <- Fourth_Down |>
+  filter(
+    !is.na(Agreement),
+    Model_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    )
+  ) |>
+  group_by(season, Model_Decision) |>
+  summarise(
+    Evaluated = n(),
+    Agreed = sum(Agreement),
+    Agreement_Percent = 100 * Agreed / Evaluated,
+    .groups = "drop"
+  )
+
+Recommendation_Plot <- ggplot(
+  Recommendation_Agreement,
+  aes(
+    x = season,
+    y = Agreement_Percent,
+    color = Model_Decision
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "Did Teams Follow Fourth-Down Recommendations?",
+    x = "Season",
+    y = "Decisions Agreeing with the Model",
+    color = "Model recommendation"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Recommendation_Plot)
+```
+
+## Summary
+
+Agreement differed substantially by the model-recommended option. Teams almost always punted when the model recommended punting and usually attempted a field goal when it recommended one. In contrast, teams went for it on approximately 25% of evaluated plays where the model recommended doing so in 2015, increasing to approximately 47% in 2025. Despite this increase, teams still chose another option on more than half of such plays in 2025.
+
+Agreement differed substantially by the model-recommended option. Teams followed punt recommendations approximately 97–99% of the time and field goal recommendations approximately 78–87% of the time. Agreement with go-for-it recommendations increased from approximately 25% in 2015 to 47% in 2025, a rise of about 22 percentage points. Despite this increase, teams still chose another option on more than half of evaluated go-for-it recommendations in 2025.
+
+# How has agreement changed over time?
+
+```{r}
+# How has agreement changed over time?
+Season_Agreement <- Fourth_Down |>
+  group_by(season) |>
+  summarise(
+    Total_Records = n(),
+    Evaluated = sum(!is.na(Agreement)),
+    Excluded = sum(is.na(Agreement)),
+    Agreed = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = 100 * Agreed / Evaluated,
+    .groups = "drop"
+  )
+
+Season_Agreement |>
+  mutate(season = as.character(season)) |>
+  knitr::kable(
+    col.names = c(
+      "Season", "Total Records", "Evaluated",
+      "Excluded", "Agreed", "Agreement (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Fourth-Down Agreement with Model Recommendations by Season"
+  )
+
+Agreement_Plot <- ggplot(
+  Season_Agreement,
+  aes(x = season, y = Agreement_Percent)
+) +
+  geom_line(color = "RED", linewidth = 1) +
+  geom_point(color = "RED", size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "NFL Fourth-Down Agreement with Model Recommendations",
+    subtitle = "Among Decisions with Evaluable Actual Choices",
+    x = "Season",
+    y = "Decisions Agreeing with the Model",
+    caption = "Source: nflverse and nfl4th"
+  ) 
+
+plotly::ggplotly(Agreement_Plot)
+```
+
+## Summary
+
+Among evaluated fourth-down decisions, agreement with model recommendations increased from 65.6% in 2015 to 73.5% in 2025, a increase of 7.9 percentage points. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.
+
+# Which model recommendation did coaches follow most often?
+
+```{r}
+# Calculate agreement rates by model recommendation
+Recommendation_Agreement <- Fourth_Down |>
+  filter(
+    Model_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    ),
+    Actual_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    )
+  ) |>
+  group_by(Model_Decision) |>
+  summarise(
+    Decisions = n(),
+    Followed = sum(Actual_Decision == Model_Decision),
+    Agreement_Percent = 100 * Followed / Decisions,
+    .groups = "drop"
+  ) |>
+  arrange(desc(Agreement_Percent))
+
+# Display results
+Recommendation_Agreement |>
+  knitr::kable(
+    digits = 1,
+    col.names = c(
+      "Model Recommendation",
+      "Total Decisions",
+      "Times Followed",
+      "Agreement (%)"
+    ),
+    caption = "Coach Agreement by Model Recommendation"
+  )
+
+ggplot(
+  Recommendation_Agreement,
+  aes(
+    x = reorder(Model_Decision, Agreement_Percent),
+    y = Agreement_Percent
+  )
+) +
+  geom_col(fill = "steelblue", width = 0.65) +
+  geom_text(
+    aes(label = sprintf("%.1f%%", Agreement_Percent)),
+    hjust = -0.15
+  ) +
+  coord_flip() +
+  scale_y_continuous(
+    limits = c(0, 110),
+    breaks = seq(0, 100, 20)
+  ) +
+  labs(
+    title = "Which Model Recommendation Did Coaches Follow Most Often?",
+    x = "Model Recommendation",
+    y = "Agreement (%)"
+  ) +
+  theme_minimal()
+```
+
+## Summary 
+
+Coaches followed the model’s recommendation most often when it suggested punting, agreeing on 98.3% of decisions (16,077 of 16,359). Agreement was lower for field goal attempts, at 58.5% (1,467 of 2,507), and lowest for going for it, at 31.4% (4,006 of 12,749). These results indicate that coaches were much more likely to follow recommendations to punt than recommendations to attempt a field goal or go for it.

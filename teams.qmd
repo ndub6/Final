@@ -1,0 +1,265 @@
+---
+title: "Team Comparisons"
+format: html
+editor: visual
+embed-resources: true
+---
+
+```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
+
+# Overall Team Agreement
+
+```{r}
+# Overall Agreement by Team
+Team_Overall <- Fourth_Down |>
+  filter(
+    !is.na(posteam),
+    !is.na(Agreement)
+  ) |>
+  group_by(posteam) |>
+  summarise(
+    Evaluated = n(),
+    Agreed = sum(Agreement),
+    Disagreed = sum(!Agreement),
+    Agreement_Percent = 100 * Agreed / Evaluated,
+    Disagreement_Percent = 100 * Disagreed / Evaluated,
+    .groups = "drop"
+  )
+
+# Overall team rankings
+Team_Overall |>
+  arrange(desc(Agreement_Percent)) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated", "Agreed", "Disagreed",
+      "Agreement (%)", "Disagreement (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Overall Fourth-Down Agreement by Team, 2015–2025"
+  )
+
+# Highest agreement, including ties
+Team_Overall |>
+  slice_max(Agreement_Percent, n = 1, with_ties = TRUE) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated", "Agreed", "Disagreed",
+      "Agreement (%)", "Disagreement (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Team with the Highest Overall Agreement"
+  )
+
+# Highest disagreement, including ties
+Team_Overall |>
+  slice_max(Disagreement_Percent, n = 1, with_ties = TRUE) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated", "Agreed", "Disagreed",
+      "Agreement (%)", "Disagreement (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Team with the Highest Overall Disagreement"
+  )
+```
+
+## Summary
+
+The Philadelphia Eagles had the highest overall agreement with model recommendations, agreeing on 732 of 1,007 evaluated decisions (72.7%). The New Orleans Saints had the lowest agreement, agreeing on 597 of 934 decisions (63.9%). The difference was approximately 8.8 percentage points. These rankings were not adjusted for differences in game situations.
+
+# Annual Team Trends
+
+```{r}
+# Agreement by Team
+Team_Agreement <- Fourth_Down |>
+  filter(!is.na(posteam)) |>
+  group_by(posteam, season) |>
+  summarise(
+    Evaluated = sum(!is.na(Agreement)),
+    Agreed = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = if_else(
+      Evaluated > 0,
+      100 * Agreed / Evaluated,
+      NA_real_
+    ),
+    .groups = "drop"
+  )
+
+Team_Agreement |>
+  plotly::plot_ly(
+    x = ~season,
+    y = ~Agreement_Percent,
+    color = ~posteam,
+    type = "scatter",
+    mode = "lines+markers",
+    text = ~paste0(
+      "Team: ", posteam,
+      "<br>Season: ", season,
+      "<br>Evaluated decisions: ", Evaluated,
+      "<br>Agreed: ", Agreed,
+      "<br>Agreement: ", round(Agreement_Percent, 1), "%"
+    ),
+    hoverinfo = "text"
+  ) |>
+  plotly::layout(
+    title = list(
+      text = "Fourth-Down Agreement by Team, 2015–2025"
+    ),
+    xaxis = list(
+      title = "Season",
+      tickmode = "linear",
+      dtick = 1
+    ),
+    yaxis = list(
+      title = "Decisions Agreeing with the Model",
+      range = c(0, 100),
+      ticksuffix = "%"
+    ),
+    legend = list(title = list(text = "Team")),
+    hovermode = "closest"
+  )
+```
+Hover over points for details. Click a team in the legend to hide or show it; double-click to isolate it.
+
+## Summary
+
+Agreement varied across teams and seasons, although the overall pattern shifted upward from 2015 to 2025. Most teams’ agreement percentages clustered around 55–75% in the earlier seasons and 65–80% in the later seasons. Individual teams fluctuated from year to year, showing that improvement was not uniform.
+
+# Which teams changed their agreement the most over time?
+
+```{r}
+# Which teams changed their agreement the most over time?
+Team_Change <- Fourth_Down |>
+  filter(
+    !is.na(posteam),
+    !is.na(Agreement),
+    season %in% c(2015:2017, 2023:2025)
+  ) |>
+  mutate(
+    Period = if_else(season <= 2017, "Early", "Recent")
+  ) |>
+  group_by(posteam, Period) |>
+  summarise(
+    Evaluated = n(),
+    Agreement_Percent = 100 * mean(Agreement),
+    .groups = "drop"
+  ) |>
+  tidyr::pivot_wider(
+    names_from = Period,
+    values_from = c(Evaluated, Agreement_Percent)
+  ) |>
+  mutate(
+    Change_PP = Agreement_Percent_Recent -
+                Agreement_Percent_Early
+  ) |>
+  arrange(desc(Change_PP))
+
+# Five largest increases
+Team_Change |>
+  slice_max(Change_PP, n = 5, with_ties = TRUE) |>
+  select(
+    posteam, Evaluated_Early, Evaluated_Recent,
+    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
+      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
+      "Change (Percentage Points)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1, 1, 1),
+    format.args = list(big.mark = ","),
+    caption = "Teams with the Largest Increases in Agreement"
+  )
+
+# Five largest decreases, or smallest increases if none declined
+Team_Change |>
+  slice_min(Change_PP, n = 5, with_ties = TRUE) |>
+  select(
+    posteam, Evaluated_Early, Evaluated_Recent,
+    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
+      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
+      "Change (Percentage Points)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1, 1, 1),
+    format.args = list(big.mark = ","),
+    caption = "Teams with the Largest Decreases or Smallest Increases in Agreement"
+  )
+
+# Five largest changes in either direction
+Team_Change |>
+  slice_max(abs(Change_PP), n = 5, with_ties = TRUE) |>
+  select(
+    posteam, Evaluated_Early, Evaluated_Recent,
+    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
+      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
+      "Change (Percentage Points)"
+    ),
+    align = "c",
+    digits = c(0, 0, 0, 1, 1, 1),
+    format.args = list(big.mark = ","),
+    caption = "Teams with the Largest Absolute Changes in Agreement"
+  )
+
+Team_Change_Plot <- Team_Change |>
+  filter(!is.na(Change_PP)) |>
+  ggplot(
+    aes(
+      x = reorder(posteam, Change_PP),
+      y = Change_PP,
+      text = paste0(
+        "Team: ", posteam,
+        "<br>2015–2017 agreement: ",
+        round(Agreement_Percent_Early, 1), "%",
+        "<br>Evaluated: ", Evaluated_Early,
+        "<br>2023–2025 agreement: ",
+        round(Agreement_Percent_Recent, 1), "%",
+        "<br>Evaluated: ", Evaluated_Recent,
+        "<br>Change: ", round(Change_PP, 1),
+        " percentage points"
+      )
+    )
+  ) +
+  geom_col(fill = "#013369") +
+  geom_hline(yintercept = 0, color = "gray40") +
+  coord_flip() +
+  labs(
+    title = "Which Teams Changed Their Agreement Most?",
+    subtitle = "2023–2025 compared with 2015–2017",
+    x = "Team",
+    y = "Change in agreement (percentage points)"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Team_Change_Plot, tooltip = "text")
+```
+
+## Summary
+
+Agreement with model recommendations increased for 31 of 32 teams between 2015–2017 and 2023–2025. The New York Giants recorded the largest increase, rising from 56.9% to 74.4%, a gain of 17.5 percentage points, followed by Dallas, which increased from 57.7% to 72.1%. The Rams (LA) were the only team with a decrease, falling from 66.6% to 65.4%. Las Vegas had the smallest increase at 2.2 percentage points. These comparisons pool evaluated decisions within each three-season period and do not adjust for differences in game situations. Team agreement was compared between 2015–2017 and 2023–2025 to assess change from the beginning to the end of the study period. Three-season periods were pooled to reduce year-to-year variability and increase the number of evaluated decisions per team.
