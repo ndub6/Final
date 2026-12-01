@@ -13,9 +13,10 @@ website:
       - href: question1.qmd
         text: "Main Question"
       - href: question2.qmd
-        text: "Follow-Up Question 1"
+        text: "Following Recommendations when Trailing"
       - href: question3.qmd
         text: "Change in Agreement by Team"
+        
 format:
   html:
     theme:
