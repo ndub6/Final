@@ -13,7 +13,7 @@ website:
       - href: question1.qmd
         text: "Main Question"
       - href: question2.qmd
-        text: "Did teams follow go-for-it recommendations more often when trailing late in games?"
+        text: "Follow-Up Question 1"
         
 format:
   html:
