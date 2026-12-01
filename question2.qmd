@@ -15,6 +15,56 @@ library(plotly)
 library(gt)
 library(knitr)
 Fourth_Down <- readRDS("Fourth_Down.rds")
+
+Go_Recommendations <- Fourth_Down |>
+  filter(
+    Model_Decision == "going for it",
+    !is.na(Agreement)
+  ) |>
+  mutate(
+    Declined = Actual_Decision != "going for it",
+
+    Yards_Needed = cut(
+      ydstogo,
+      breaks = c(0, 1, 3, 5, 10, Inf),
+      labels = c("1", "2–3", "4–5", "6–10", "11+"),
+      include.lowest = TRUE
+    ),
+
+    Field_Position = case_when(
+  between(yardline_100, 0, 20) ~ "Opponent 1–20",
+  yardline_100 <= 50 ~ "Opponent 21–50",
+  yardline_100 <= 80 ~ "Own 20–49",
+  yardline_100 <= 99 ~ "Own 1–19",
+  TRUE ~ NA_character_
+),
+
+Field_Position = factor(
+  Field_Position,
+  levels = c(
+    "Opponent 1–20",
+    "Opponent 21–50",
+    "Own 20–49",
+    "Own 1–19"
+  )
+)
+)
+
+Go_Declined_Summary <- Go_Recommendations |>
+  filter(
+    !is.na(Yards_Needed),
+    !is.na(Field_Position)
+  ) |>
+  group_by(Field_Position, Yards_Needed) |>
+  summarise(
+    Recommendations = n(),
+    Went_For_It = sum(Actual_Decision == "going for it"),
+    Field_Goals = sum(Actual_Decision == "field goal attempt"),
+    Punts = sum(Actual_Decision == "punt"),
+    Declined = sum(Declined),
+    Declined_Percent = 100 * Declined / Recommendations,
+    .groups = "drop"
+  )
 ```
 
 ```{r}
