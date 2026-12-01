@@ -178,5 +178,3 @@ Fourth_Down |>
 ```
 
 Fourth-down records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 records, 11,759 were missing only the punt estimate, and 648 were missing all three estimates. These 12,407 records were excluded. An additional 1,946 records had complete estimates but an actual play that could not be classified into the three decision categories. The final analysis included 31,625 eligible decisions. Agreement was defined as selecting an option with the highest estimated win probability, with tied best options counted as agreement.
-
-
