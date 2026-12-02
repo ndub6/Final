@@ -4053,11 +4053,11 @@ vertical-align: -.125em;
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
+<span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./methods.html" aria-current="page"> 
-<span class="menu-text">Methods</span></a>
+<span class="menu-text">About the Data</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./agreement.html"> 
@@ -4111,7 +4111,14 @@ vertical-align: -.125em;
 </header>
 
 
-<p>NFL play-by-play data for the 2015 - 2025 seasons were obtained from the <a href="https://github.com/nflverse">“nflverse” repository</a> using R. The “nfl4th” package provides estimated win probabilities for going for it on fourth down, attempting a field goal, and punting. For each eligible fourth down play, the option with the highest estimated win probability was classified as the model-recommended decision and compared to the teams’ actual choices. The analysis covers 11 completed seasons, excluding the ongoing 2026 season. Per the <a href="https://github.com/nflverse/nfl4th">“nfl4th” repository</a>, the model does not account for kickers, injuries, or short-yardage strength. As of 2020, the model predicts late 4th &amp; 8-10 attempts to convert more often. A blocked field goal returned for a touchdown is treated as the other team takes over at the spot of the kick.</p>
+<p>The analysis used NFL play-by-play data with fourth-down model estimates for the 2015–2025 seasons, accessed through the nflreadr and nfl4th R packages. The nfl4th package has some caveats, as it does not account for team-specific strengths beyond point spread and over/under, predicts late 4th &amp; 8-10 attempts to convert more often as of 2020, and omits blocked field goal return touchdowns.</p>
+<p>Play-by-play records were restricted to fourth-down situations. Both regular-season and postseason games were included. Actual decisions were classified based on the recorded play type. Runs and passes were classified as going for it, field goals as field goal attempts, and punts as punts. All remaining play types were classified as “other.” Records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 fourth-down records, 1,946 records had complete estimates but were classified as “other” and 12,407 had incomplete estimates. Of these records, 11,759 were missing only the punt estimate and 648 were missing all three estimates. The final agreement analysis included 31,625 eligible decisions.</p>
+<p>For each eligible decision, the model recommendation was defined as the option with the highest estimated win probability. Agreement occurred when the actual choice had the highest estimate. Approximately equal estimates were identified using dplyr::near(), and choosing any tied best option counted as agreement. Tied recommendations were excluded from analyses grouped by recommendation type. Agreement percentages were calculated overall, by season, by recommendation type, and by team.</p>
+<p>The field-position and distance analysis examined plays where going for it had a higher model-estimated win probability than the comparison options. Declining meant choosing a punt or field goal attempt instead. Decisions were grouped by yards needed for a first down (1, 2–3, 4–5, 6–10, and 11+ yards) and field position (opponent’s 1–20, opponent’s 21–50, own 20–49, and own 1–19). Decline percentages and counts of alternative choices were summarized for each combination. Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. In other words, the opponent’s 1–20-yard category used a two-option comparison, while the remaining categories used a three-option comparison. This expanded eligibility applied only to the field-position and distance analysis.</p>
+<p>Additional analyses grouped go-for-it recommendations by score status—trailing, tied, or leading—and time remaining: first half, third quarter, fourth quarter with more than five minutes remaining, and the final five minutes. These comparisons excluded overtime and records missing score differential or time remaining. Recommendation strength was measured using go_boost, the model-estimated advantage of going for it over the best kicking option, expressed in percentage points. Positive, finite values were grouped into intervals of 0–0.5, &gt;0.5–1, &gt;1–2, &gt;2–3, &gt;3–5, and &gt;5 percentage points, and the percentage followed was calculated within each interval.</p>
+<p>Team comparisons included overall agreement rankings and annual agreement percentages. Changes over time were also assessed by comparing pooled agreement in 2015–2017 with pooled agreement in 2023–2025. Three-season periods increased the number of evaluated decisions per team and reduced the influence of individual seasons. Change was expressed as the recent-period percentage minus the early-period percentage.</p>
+<p>The mean, median, 90th percentile, and maximum gap were summarized for all eligible decisions and for disagreements only. Seasonal means were calculated for both groups to describe changes in the frequency and size of differences from model recommendations.</p>
+<p>Comparisons were not adjusted for differences in game situations, and the estimated gaps were interpreted as model-based comparisons rather than observed changes in game outcomes.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nfl4th)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nflreadr)</span>
@@ -4498,8 +4505,6 @@ vertical-align: -.125em;
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>All records identified as fourth down were retained. Plays were classified as “going for it” if the recorded play type was a pass or run, as a “field goal attempt,” or as a “punt.” All other records were classified as “other.”</p>
-<p>Agreement was defined as choosing an option with the highest model-estimated win probability. Choices tied for the highest estimate counted as agreement. Records with incomplete model estimates or unclassified actual decisions were excluded from the agreement calculation.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check which estimates are missing</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
@@ -4603,7 +4608,6 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
-<p>Fourth-down records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 records, 11,759 were missing only the punt estimate, and 648 were missing all three estimates. These 12,407 records were excluded. An additional 1,946 records had complete estimates but an actual play that could not be classified into the three decision categories. The final analysis included 31,625 eligible decisions. Agreement was defined as selecting an option with the highest estimated win probability, with tied best options counted as agreement.</p>
 
 
 

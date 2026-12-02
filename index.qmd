@@ -2,8 +2,78 @@
 title: "Should You Go 4 It?"
 ---
 
-It is Super Bowl LVI at SoFi Stadium. The Cincinnati Bengals trail the Los Angeles Rams 23-20. With 43 seconds remaining, the Bengals face **4th & 1** on the Rams' 49-yard line. If they convert, they keep their drive alive. If they fail, the Rams take over and can kneel out the clock. A pass play is called, but Rams defensive lineman Aaron Donald breaks through the offensive line, pressuring Bengals quarterback Joe Burrow to throw an incomplete pass. The Bengals' season is over. The Rams take the field in victory formation.
+# Introduction
 
-Fourth down situations can require teams to choose from attempting a conversion, attempting a field goal, or punting. Some of the factors that go into the decision are field position, yards needed, score, time remaining, and the number of timeouts the team has. A successful attempt can keep a team's drive alive, while an unsuccessful attempt could end a team's season.
+Fourth-down situations require teams to choose from attempting a conversion (“going for it”), attempting a field goal, or punting. These choices depend on game circumstances, field position, yards needed, score, and time remaining. Comparing actual decisions with model recommendations provides a way to examine fourth-down decision making across seasons and teams.
 
-This report uses NFL play-by-play data from 2015 through 2025 to examine how frequently teams' fourth down decisions agreed with model recommendations, how agreement has changed over time, and which situations were associated with teams choosing another option. The recommendations compare the estimated chances of winning after going for it, attempting a field goal, or punting. These recommendations provide a benchmark for evaluating decisions, they do not guarantee a successful outcome.
+This project uses National Football League play-by-play data with fourth-down model estimates, accessed through the nflreadr and nfl4th R packages for the 2015 - 2025 seasons. The data include actual play choices, game situations, and estimated win probabilities for each option. A model-recommended choice is one with the highest estimated win probability. The analysis includes decisions with complete estimates and an actual choice classified as going for it, attempting a field goal, or punting.
+
+The main research question is: How did agreement between NFL teams’ fourth-down decisions and model recommendations change from 2015 to 2025?
+
+Supporting analyses examine differences by recommendation type, game situation, and team, along with the size of model-estimated win-probability gaps between recommended and actual choices. These analyses describe patterns of agreement rather than establish whether following the recommendations would have changed game outcomes.
+
+# Methods
+
+The analysis used NFL play-by-play data with fourth-down model estimates for the 2015–2025 seasons, accessed through the nflreadr and nfl4th R packages. The nfl4th package has some caveats, as it does not account for team-specific strengths beyond point spread and over/under, predicts late 4th & 8-10 attempts to convert more often as of 2020, and omits blocked field goal return touchdowns.
+
+Play-by-play records were restricted to fourth-down situations. Both regular-season and postseason games were included. Actual decisions were classified based on the recorded play type. Runs and passes were classified as going for it, field goals as field goal attempts, and punts as punts. All remaining play types were classified as “other.” Records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 fourth-down records, 1,946 records had complete estimates but were classified as “other” and 12,407 had incomplete estimates. Of these records, 11,759 were missing only the punt estimate and 648 were missing all three estimates. The final agreement analysis included 31,625 eligible decisions.
+
+For each eligible decision, the model recommendation was defined as the option with the highest estimated win probability. Agreement occurred when the actual choice had the highest estimate. Approximately equal estimates were identified using dplyr::near(), and choosing any tied best option counted as agreement. Tied recommendations were excluded from analyses grouped by recommendation type. Agreement percentages were calculated overall, by season, by recommendation type, and by team.
+
+The field-position and distance analysis examined plays where going for it had a higher model-estimated win probability than the comparison options. Declining meant choosing a punt or field goal attempt instead. Decisions were grouped by yards needed for a first down (1, 2–3, 4–5, 6–10, and 11+ yards) and field position (opponent’s 1–20, opponent’s 21–50, own 20–49, and own 1–19). Decline percentages and counts of alternative choices were summarized for each combination. Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. In other words, the opponent’s 1–20-yard category used a two-option comparison, while the remaining categories used a three-option comparison. This expanded eligibility applied only to the field-position and distance analysis.
+
+Additional analyses grouped go-for-it recommendations by score status—trailing, tied, or leading—and time remaining: first half, third quarter, fourth quarter with more than five minutes remaining, and the final five minutes. These comparisons excluded overtime and records missing score differential or time remaining. Recommendation strength was measured using go_boost, the model-estimated advantage of going for it over the best kicking option, expressed in percentage points. Positive, finite values were grouped into intervals of 0–0.5, \>0.5–1, \>1–2, \>2–3, \>3–5, and \>5 percentage points, and the percentage followed was calculated within each interval.
+
+Team comparisons included overall agreement rankings and annual agreement percentages. Changes over time were also assessed by comparing pooled agreement in 2015–2017 with pooled agreement in 2023–2025. Three-season periods increased the number of evaluated decisions per team and reduced the influence of individual seasons. Change was expressed as the recent-period percentage minus the early-period percentage.
+
+The mean, median, 90th percentile, and maximum gap were summarized for all eligible decisions and for disagreements only. Seasonal means were calculated for both groups to describe changes in the frequency and size of differences from model recommendations.
+
+Comparisons were not adjusted for differences in game situations, and the estimated gaps were interpreted as model-based comparisons rather than observed changes in game outcomes.
+
+# Results
+
+## Agreement with Model Recommendations Over Time
+
+Of the 45,978 fourth-down records from 2015–2025, 31,625 met the eligibility criteria for the overall agreement analysis. Coaches selected an option with the highest model-estimated win probability on 21,556 decisions, representing 68.2% agreement.
+
+Agreement generally increased over the study period. The reported annual agreement rate rose from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Agreement when the model recommended going for it also increased, from approximately 25% to 47%. These patterns indicate that fourth-down choices became more aligned with model recommendations over time, although coaches continued to decline many recommendations to go for it.
+
+Insert interactive figure: annual agreement overall and when going for it was recommended, with hover information showing season, eligible decisions, and agreement percentage.
+
+## Agreement by Model Recommendation
+
+Agreement differed substantially across recommendation types. Coaches followed recommendations to punt on 98.3% of evaluated decisions, compared with 58.5% for field goal attempts and 31.4% for going for it (Table 1). Thus, disagreement was concentrated among decisions where the model recommended attempting to gain a first down.
+
+## Game Situations Associated with Declining Recommendations
+
+Among evaluated plays where the model recommended going for it, coaches declined more frequently in their own territory. Even when only one yard was needed, decline rates varied considerably across field positions, ranging from 12.1% to 89.2%. Decline rates generally increased as the distance needed rose through 6–10 yards, although this pattern did not continue consistently for situations requiring 11 or more yards.
+
+The available alternatives differed by field position. Within the opponent’s 20-yard line, going for it was compared with attempting a field goal because punt estimates were unavailable. Elsewhere, both kicking options were included. Consequently, the percentages across these areas represent different sets of available model comparisons. Insert figure: decline percentages by field position and yards needed, with decision counts available in labels or hover text.
+
+Score and time remaining were also associated with coaches’ choices. Among trailing teams, agreement with recommendations to go for it increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, agreement was substantially lower for teams that were tied or leading, at 13.5% and 22.2%, respectively. These results show that following recommendations to go for it was particularly common among teams trailing late in games.
+
+Insert figure: agreement with go-for-it recommendations by score situation and game period.
+
+## Differences Among Teams
+
+The comparison of 2015–2017 with 2023–2025 showed higher agreement in the later period across teams in the reported analysis. Dallas recorded the largest reported increase, rising from 59.2% to 72.7%, a gain of 13.5 percentage points. The team comparisons indicate that the overall increase reflected changes across organizations, while the size of those changes varied.
+
+Insert figure: team agreement in 2015–2017 versus 2023–2025, ordered by percentage-point change.
+
+## Estimated Win Probability Gaps
+
+Across eligible decisions, the average difference between the highest model-estimated win probability and the estimate for the actual choice was 0.41 percentage points. This average declined from 0.48 percentage points in 2015 to 0.33 in 2025. The highest annual average was 0.50 in 2016, and the lowest was 0.32 in 2024. Although the decline was not consistent every year, later seasons generally had smaller estimated gaps.
+
+Among the 10,069 disagreements, the average gap was 1.27 percentage points, and the median was 0.83 percentage points. The 90th percentile was 3.04 percentage points, while the largest observed gap was 16.85 percentage points. Most disagreements therefore involved relatively small estimated differences, with some substantially larger gaps.
+
+Disagreement-only gaps also decreased over time, from 1.36 percentage points in 2015 to 1.17 in 2025. Together with the increase in agreement, this suggests that coaches both disagreed less often and, when they disagreed, selected options closer to the model’s preferred option on average. These gaps describe model-estimated differences between choices, rather than observed changes in game outcomes.
+
+Insert figure: annual average estimated win probability gaps, shown separately for all eligible decisions and disagreements only.
+
+# Conclusion
+
+NFL fourth-down decisions became more aligned with model recommendations from 2015 to 2025. Agreement increased over time, while the average model-estimated win probability gap between the actual choice and the recommended option decreased. Gaps also became smaller among disagreements, suggesting that coaches’ choices moved closer to the model’s preferred options even when they did not match them.
+
+Agreement varied considerably by recommendation and game situation. Coaches almost always followed recommendations to punt but followed recommendations to go for it much less often. Field position, yards needed, score, and time remaining were associated with these choices, with trailing teams particularly likely to follow go-for-it recommendations late in games.
+
+These findings describe alignment with a statistical model rather than proving that individual coaching decisions were correct or incorrect. Model estimates may not capture every factor available to coaches, and missing estimates limited some comparisons. Nevertheless, the results suggest a broader shift toward fourth-down choices that more closely matched the model’s estimated best options.

@@ -21,11 +21,36 @@ Fourth_Down <- readRDS("Fourth_Down.rds")
 
 ```{r}
 # Which situations were associated with teams choosing another option?
-Go_Recommendations <- Fourth_Down |>
+Go_Recommendations_Expanded <- Fourth_Down |>
   filter(
-    Model_Decision == "going for it",
-    !is.na(Agreement)
+    Actual_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    ),
+    !is.na(go_wp),
+    !is.na(fg_wp)
   ) |>
+  mutate(
+    Comparison = case_when(
+      !is.na(punt_wp) ~ "All three options",
+      between(yardline_100, 1, 20) & is.na(punt_wp) ~
+        "Go vs. field goal only",
+      TRUE ~ NA_character_
+    ),
+
+    # Require going for it to exceed the field goal estimate
+    # and, when available, the punt estimate
+    Go_Preferred = case_when(
+      Comparison == "All three options" ~
+        go_wp > fg_wp & !near(go_wp, fg_wp) &
+        go_wp > punt_wp & !near(go_wp, punt_wp),
+
+      Comparison == "Go vs. field goal only" ~
+        go_wp > fg_wp & !near(go_wp, fg_wp),
+
+      TRUE ~ FALSE
+    )
+  ) |>
+  filter(Go_Preferred) |>
   mutate(
     Declined = Actual_Decision != "going for it",
 
@@ -37,25 +62,25 @@ Go_Recommendations <- Fourth_Down |>
     ),
 
     Field_Position = case_when(
-  between(yardline_100, 0, 20) ~ "Opponent 1–20",
-  yardline_100 <= 50 ~ "Opponent 21–50",
-  yardline_100 <= 80 ~ "Own 20–49",
-  yardline_100 <= 99 ~ "Own 1–19",
-  TRUE ~ NA_character_
-),
+      between(yardline_100, 1, 20) ~ "Opponent 1–20",
+      between(yardline_100, 21, 50) ~ "Opponent 21–50",
+      between(yardline_100, 51, 80) ~ "Own 20–49",
+      between(yardline_100, 81, 99) ~ "Own 1–19",
+      TRUE ~ NA_character_
+    ),
 
-Field_Position = factor(
-  Field_Position,
-  levels = c(
-    "Opponent 1–20",
-    "Opponent 21–50",
-    "Own 20–49",
-    "Own 1–19"
+    Field_Position = factor(
+      Field_Position,
+      levels = c(
+        "Opponent 1–20",
+        "Opponent 21–50",
+        "Own 20–49",
+        "Own 1–19"
+      )
+    )
   )
-)
-)
 
-Go_Declined_Summary <- Go_Recommendations |>
+Go_Declined_Summary <- Go_Recommendations_Expanded |>
   filter(
     !is.na(Yards_Needed),
     !is.na(Field_Position)
@@ -87,7 +112,9 @@ Go_Declined_Summary |>
 
 ## Summary
 
-Teams were more likely to decline go-for-it recommendations when backed up in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, the decline rate was 12.1% between the opponent’s 21- and 50-yard lines, compared with 62.5% between their own 20 and 49 and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%, before falling for 11+ yards. All declined recommendations in teams’ own territory resulted in punts. The opponent’s 1–20-yard section is absent because no records in that area met the analysis criteria for an eligible go-for-it recommendation. Missing model estimates may explain this absence, since records without estimates for all three options were excluded.
+Teams were more likely to decline go-for-it recommendations when backed up in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, decline rates were 17.5% in the opponent’s 1–20, 12.1% in the opponent’s 21–50, 62.5% between their own 20 and 49, and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%, before falling for 11+ yards. All declined recommendations in teams’ own territory resulted in punts, while those within the opponent’s 20 resulted in field goal attempts.
+
+Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. Elsewhere, all three options were compared, so the recommendation criteria differ across these areas.
 
 ```{r}
 Declined_Plot <- ggplot(
@@ -129,12 +156,48 @@ plotly::ggplotly(Declined_Plot, tooltip = "text")
 
 ## Summary 
 
-Among evaluated plays where the model recommended going for it, teams declined more frequently in their own territory. With one yard needed, decline rates ranged from 12.1% between the opponent’s 21- and 50-yard lines to 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, declining became more common as yards needed increased through 6–10 yards. This distance pattern was less consistent in teams’ own territory. Across all three field-position groups, decline rates were lower for 11+ yards than for 6–10 yards. These are descriptive patterns and do not account for differences in score or time remaining.
+Teams declined go-for-it recommendations more frequently in their own territory. With one yard needed, decline rates ranged from 12.1% between the opponent’s 21- and 50-yard lines to 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, declining became more common as yards needed increased through 6–10 yards. Within the opponent’s 20, the decline rate peaked at 75.5% for 4–5 yards needed. Across all four field-position groups, decline rates were lower for 11+ yards than for 6–10 yards.
+
+Within the opponent’s 20, going for it was compared only with attempting a field goal because punt estimates were unavailable; elsewhere, all three options were compared. These descriptive patterns do not account for differences in score or time remaining.
 
 # Did teams follow go-for-it recommendations more often when trailing late in games?
 
 ```{r}
 # Did teams follow go-for-it recommendations more often when trailing late in games?
+Go_Recommendations <- Fourth_Down |>
+  filter(
+    Model_Decision == "going for it",
+    !is.na(Agreement)
+  ) |>
+  mutate(
+    Declined = Actual_Decision != "going for it",
+
+    Yards_Needed = cut(
+      ydstogo,
+      breaks = c(0, 1, 3, 5, 10, Inf),
+      labels = c("1", "2–3", "4–5", "6–10", "11+"),
+      include.lowest = TRUE
+    ),
+
+    Field_Position = case_when(
+  between(yardline_100, 0, 20) ~ "Opponent 1–20",
+  yardline_100 <= 50 ~ "Opponent 21–50",
+  yardline_100 <= 80 ~ "Own 20–49",
+  yardline_100 <= 99 ~ "Own 1–19",
+  TRUE ~ NA_character_
+),
+
+Field_Position = factor(
+  Field_Position,
+  levels = c(
+    "Opponent 1–20",
+    "Opponent 21–50",
+    "Own 20–49",
+    "Own 1–19"
+  )
+)
+)
+
 Go_Score_Time <- Go_Recommendations |>
   filter(
     qtr %in% 1:4,

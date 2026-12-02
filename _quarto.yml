@@ -7,9 +7,9 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Home
+        text: "Report"
       - href: methods.qmd
-        text: Methods
+        text: "About the Data"
       - href: agreement.qmd
         text: "Overall Agreement and Trends"
       - href: situations.qmd
