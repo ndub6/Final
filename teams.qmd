@@ -258,6 +258,73 @@ Team_Change_Plot <- Team_Change |>
   theme_minimal()
 
 plotly::ggplotly(Team_Change_Plot, tooltip = "text")
+
+# All teams' agreement in 2015-2027 vs 2023-2025, ordered by percentage
+Team_Agreement <- Fourth_Down |>
+  filter(
+    season %in% c(2015:2017, 2023:2025),
+    !is.na(posteam),
+    !is.na(Best_WP),
+    !is.na(Actual_WP),
+    Actual_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    )
+  ) |>
+  mutate(
+    Team = case_when(
+      posteam %in% c("OAK", "LV") ~ "LV",
+      posteam %in% c("SD", "LAC") ~ "LAC",
+      posteam %in% c("STL", "LA", "LAR") ~ "LA",
+      TRUE ~ posteam
+    ),
+    Period = if_else(season <= 2017, "Early", "Recent"),
+    Agreement = Actual_WP == Best_WP
+  ) |>
+  group_by(Team, Period) |>
+  summarise(
+    Decisions = n(),
+    Agreement_Percent = 100 * mean(Agreement),
+    .groups = "drop"
+  )
+
+Early_Agreement <- Team_Agreement |>
+  filter(Period == "Early") |>
+  select(
+    Team,
+    Decisions_Early = Decisions,
+    Agreement_Early = Agreement_Percent
+  )
+
+Recent_Agreement <- Team_Agreement |>
+  filter(Period == "Recent") |>
+  select(
+    Team,
+    Decisions_Recent = Decisions,
+    Agreement_Recent = Agreement_Percent
+  )
+
+Team_Agreement_Comparison <- Early_Agreement |>
+  left_join(Recent_Agreement, by = "Team") |>
+  mutate(
+    Change_PP = Agreement_Recent - Agreement_Early
+  ) |>
+  arrange(desc(Change_PP), Team)
+
+Team_Agreement_Comparison |>
+  knitr::kable(
+    digits = c(0, 0, 1, 0, 1, 1),
+    format.args = list(big.mark = ","),
+    col.names = c(
+      "Team",
+      "Decisions (2015–2017)",
+      "Agreement (2015–2017, %)",
+      "Decisions (2023–2025)",
+      "Agreement (2023–2025, %)",
+      "Change (Percentage Points)"
+    ),
+    caption = "Team Agreement with Model Recommendations: 2015–2017 versus 2023–2025",
+    row.names = FALSE
+  )
 ```
 
 ## Summary

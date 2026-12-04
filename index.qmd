@@ -1,6 +1,21 @@
 ---
 title: "Should You Go 4 It?"
+format: html
+editor: visual
+embed-resources: true
 ---
+
+```{r}
+#| include: false
+library(nfl4th)
+library(nflreadr)
+library(dplyr)
+library(ggplot2)
+library(plotly)
+library(gt)
+library(knitr)
+Fourth_Down <- readRDS("Fourth_Down.rds")
+```
 
 # Introduction
 
@@ -38,27 +53,393 @@ Of the 45,978 fourth-down records from 2015–2025, 31,625 met the eligibility c
 
 Agreement generally increased over the study period. The reported annual agreement rate rose from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Agreement when the model recommended going for it also increased, from approximately 25% to 47%. These patterns indicate that fourth-down choices became more aligned with model recommendations over time, although coaches continued to decline many recommendations to go for it.
 
-Insert interactive figure: annual agreement overall and when going for it was recommended, with hover information showing season, eligible decisions, and agreement percentage.
+```{r}
+Recommendation_Agreement <- Fourth_Down |>
+  filter(
+    !is.na(Agreement),
+    Model_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    )
+  ) |>
+  group_by(season, Model_Decision) |>
+  summarise(
+    Evaluated = n(),
+    Agreed = sum(Agreement),
+    Agreement_Percent = 100 * Agreed / Evaluated,
+    .groups = "drop"
+  )
+
+Recommendation_Plot <- ggplot(
+  Recommendation_Agreement,
+  aes(
+    x = season,
+    y = Agreement_Percent,
+    color = Model_Decision
+  )
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "Did Teams Follow Fourth-Down Recommendations?",
+    x = "Season",
+    y = "Decisions Agreeing with the Model",
+    color = "Model recommendation"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Recommendation_Plot)
+
+Season_Agreement <- Fourth_Down |>
+  group_by(season) |>
+  summarise(
+    Total_Records = n(),
+    Evaluated = sum(!is.na(Agreement)),
+    Excluded = sum(is.na(Agreement)),
+    Agreed = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = 100 * Agreed / Evaluated,
+    .groups = "drop"
+  )
+
+Agreement_Plot <- ggplot(
+  Season_Agreement,
+  aes(x = season, y = Agreement_Percent)
+) +
+  geom_line(color = "RED", linewidth = 1) +
+  geom_point(color = "RED", size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  scale_y_continuous(
+    limits = c(0, 100),
+    labels = function(x) paste0(x, "%")
+  ) +
+  labs(
+    title = "Overall Agreement with Model Recommendations",
+    x = "Season",
+    y = "Percentage Agreeing with the Model"
+  ) 
+
+plotly::ggplotly(Agreement_Plot)
+```
+
 
 ## Agreement by Model Recommendation
 
 Agreement differed substantially across recommendation types. Coaches followed recommendations to punt on 98.3% of evaluated decisions, compared with 58.5% for field goal attempts and 31.4% for going for it (Table 1). Thus, disagreement was concentrated among decisions where the model recommended attempting to gain a first down.
 
+```{r}
+# Calculate agreement rates by model recommendation
+Recommendation_Agreement <- Fourth_Down |>
+  filter(
+    Model_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    ),
+    Actual_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    )
+  ) |>
+  group_by(Model_Decision) |>
+  summarise(
+    Decisions = n(),
+    Followed = sum(Actual_Decision == Model_Decision),
+    Agreement_Percent = 100 * Followed / Decisions,
+    .groups = "drop"
+  ) |>
+  arrange(desc(Agreement_Percent))
+
+# Display results
+Recommendation_Agreement |>
+  mutate(
+    Model_Decision = recode(
+      Model_Decision,
+      "punt" = "Punt",
+      "field goal attempt" = "Field Goal Attempt",
+      "going for it" = "Going for It"
+    )
+  ) |>
+  knitr::kable(
+    digits = 1,
+    format.args = list(big.mark = ","),
+    col.names = c(
+      "Model Recommendation",
+      "Total Decisions",
+      "Times Followed",
+      "Agreement (%)"
+    ),
+    caption = "Coach Agreement by Model Recommendation"
+  )
+```
+
 ## Game Situations Associated with Declining Recommendations
 
 Among evaluated plays where the model recommended going for it, coaches declined more frequently in their own territory. Even when only one yard was needed, decline rates varied considerably across field positions, ranging from 12.1% to 89.2%. Decline rates generally increased as the distance needed rose through 6–10 yards, although this pattern did not continue consistently for situations requiring 11 or more yards.
 
-The available alternatives differed by field position. Within the opponent’s 20-yard line, going for it was compared with attempting a field goal because punt estimates were unavailable. Elsewhere, both kicking options were included. Consequently, the percentages across these areas represent different sets of available model comparisons. Insert figure: decline percentages by field position and yards needed, with decision counts available in labels or hover text.
+The available alternatives differed by field position. Within the opponent’s 20-yard line, going for it was compared with attempting a field goal because punt estimates were unavailable. Elsewhere, both kicking options were included. Consequently, the percentages across these areas represent different sets of available model comparisons.
+
+```{r}
+Go_Recommendations_Expanded <- Fourth_Down |>
+  filter(
+    Actual_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    ),
+    !is.na(go_wp),
+    !is.na(fg_wp)
+  ) |>
+  mutate(
+    Comparison = case_when(
+      !is.na(punt_wp) ~ "All three options",
+      between(yardline_100, 1, 20) & is.na(punt_wp) ~
+        "Go vs. field goal only",
+      TRUE ~ NA_character_
+    ),
+
+    # Require going for it to exceed the field goal estimate
+    # and, when available, the punt estimate
+    Go_Preferred = case_when(
+      Comparison == "All three options" ~
+        go_wp > fg_wp & !near(go_wp, fg_wp) &
+        go_wp > punt_wp & !near(go_wp, punt_wp),
+
+      Comparison == "Go vs. field goal only" ~
+        go_wp > fg_wp & !near(go_wp, fg_wp),
+
+      TRUE ~ FALSE
+    )
+  ) |>
+  filter(Go_Preferred) |>
+  mutate(
+    Declined = Actual_Decision != "going for it",
+
+    Yards_Needed = cut(
+      ydstogo,
+      breaks = c(0, 1, 3, 5, 10, Inf),
+      labels = c("1", "2–3", "4–5", "6–10", "11+"),
+      include.lowest = TRUE
+    ),
+
+    Field_Position = case_when(
+      between(yardline_100, 1, 20) ~ "Opponent 1–20",
+      between(yardline_100, 21, 50) ~ "Opponent 21–50",
+      between(yardline_100, 51, 80) ~ "Own 20–49",
+      between(yardline_100, 81, 99) ~ "Own 1–19",
+      TRUE ~ NA_character_
+    ),
+
+    Field_Position = factor(
+      Field_Position,
+      levels = c(
+        "Opponent 1–20",
+        "Opponent 21–50",
+        "Own 20–49",
+        "Own 1–19"
+      )
+    )
+  )
+
+Go_Declined_Summary <- Go_Recommendations_Expanded |>
+  filter(
+    !is.na(Yards_Needed),
+    !is.na(Field_Position)
+  ) |>
+  group_by(Field_Position, Yards_Needed) |>
+  summarise(
+    Recommendations = n(),
+    Went_For_It = sum(Actual_Decision == "going for it"),
+    Field_Goals = sum(Actual_Decision == "field goal attempt"),
+    Punts = sum(Actual_Decision == "punt"),
+    Declined = sum(Declined),
+    Declined_Percent = 100 * Declined / Recommendations,
+    .groups = "drop"
+  )
+
+Go_Declined_Summary |>
+  knitr::kable(
+    col.names = c(
+      "Field Position", "Yards Needed", "Recommendations",
+      "Went for It", "Field Goals", "Punts",
+      "Declined", "Declined (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Go-for-It Recommendations Declined by Field Position and Yards Needed"
+  )
+```
+
 
 Score and time remaining were also associated with coaches’ choices. Among trailing teams, agreement with recommendations to go for it increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, agreement was substantially lower for teams that were tied or leading, at 13.5% and 22.2%, respectively. These results show that following recommendations to go for it was particularly common among teams trailing late in games.
 
-Insert figure: agreement with go-for-it recommendations by score situation and game period.
+```{r}
+Go_Recommendations <- Fourth_Down |>
+  filter(
+    Model_Decision == "going for it",
+    !is.na(Agreement)
+  ) |>
+  mutate(
+    Declined = Actual_Decision != "going for it",
+
+    Yards_Needed = cut(
+      ydstogo,
+      breaks = c(0, 1, 3, 5, 10, Inf),
+      labels = c("1", "2–3", "4–5", "6–10", "11+"),
+      include.lowest = TRUE
+    ),
+
+    Field_Position = case_when(
+  between(yardline_100, 0, 20) ~ "Opponent 1–20",
+  yardline_100 <= 50 ~ "Opponent 21–50",
+  yardline_100 <= 80 ~ "Own 20–49",
+  yardline_100 <= 99 ~ "Own 1–19",
+  TRUE ~ NA_character_
+),
+
+Field_Position = factor(
+  Field_Position,
+  levels = c(
+    "Opponent 1–20",
+    "Opponent 21–50",
+    "Own 20–49",
+    "Own 1–19"
+  )
+)
+)
+
+Go_Score_Time <- Go_Recommendations |>
+  filter(
+    qtr %in% 1:4,
+    !is.na(score_differential),
+    !is.na(game_seconds_remaining)
+  ) |>
+  mutate(
+    Score_Status = case_when(
+      score_differential < 0 ~ "Trailing",
+      score_differential == 0 ~ "Tied",
+      score_differential > 0 ~ "Leading"
+    ),
+
+    Score_Status = factor(
+      Score_Status,
+      levels = c("Trailing", "Tied", "Leading")
+    ),
+
+    Time_Remaining = case_when(
+      game_seconds_remaining > 1800 ~ "First half",
+      game_seconds_remaining > 900 ~ "Third quarter",
+      game_seconds_remaining > 300 ~ "Fourth quarter: >5 min",
+      TRUE ~ "Final 5 minutes"
+    ),
+
+    Time_Remaining = factor(
+      Time_Remaining,
+      levels = c(
+        "First half",
+        "Third quarter",
+        "Fourth quarter: >5 min",
+        "Final 5 minutes"
+      )
+    )
+  )
+
+Score_Time_Summary <- Go_Score_Time |>
+  group_by(Score_Status, Time_Remaining) |>
+  summarise(
+    Recommendations = n(),
+    Went_For_It = sum(Actual_Decision == "going for it"),
+    Field_Goals = sum(Actual_Decision == "field goal attempt"),
+    Punts = sum(Actual_Decision == "punt"),
+    Followed_Percent = 100 * Went_For_It / Recommendations,
+    .groups = "drop"
+  )
+
+Score_Time_Summary |>
+  knitr::kable(
+    col.names = c(
+      "Score Status", "Time Remaining", "Recommendations",
+      "Went for It", "Field Goals", "Punts", "Followed (%)"
+    ),
+    align = "c",
+    digits = 1,
+    format.args = list(big.mark = ","),
+    caption = "Following Go-for-It Recommendations by Score Status and Time Remaining"
+  )
+```
+
 
 ## Differences Among Teams
 
 The comparison of 2015–2017 with 2023–2025 showed higher agreement in the later period across teams in the reported analysis. Dallas recorded the largest reported increase, rising from 59.2% to 72.7%, a gain of 13.5 percentage points. The team comparisons indicate that the overall increase reflected changes across organizations, while the size of those changes varied.
 
-Insert figure: team agreement in 2015–2017 versus 2023–2025, ordered by percentage-point change.
+```{r}
+Team_Agreement <- Fourth_Down |>
+  filter(
+    season %in% c(2015:2017, 2023:2025),
+    !is.na(posteam),
+    !is.na(Best_WP),
+    !is.na(Actual_WP),
+    Actual_Decision %in% c(
+      "going for it", "field goal attempt", "punt"
+    )
+  ) |>
+  mutate(
+    Team = case_when(
+      posteam %in% c("OAK", "LV") ~ "LV",
+      posteam %in% c("SD", "LAC") ~ "LAC",
+      posteam %in% c("STL", "LA", "LAR") ~ "LA",
+      TRUE ~ posteam
+    ),
+    Period = if_else(season <= 2017, "Early", "Recent"),
+    Agreement = Actual_WP == Best_WP
+  ) |>
+  group_by(Team, Period) |>
+  summarise(
+    Decisions = n(),
+    Agreement_Percent = 100 * mean(Agreement),
+    .groups = "drop"
+  )
+
+Early_Agreement <- Team_Agreement |>
+  filter(Period == "Early") |>
+  select(
+    Team,
+    Decisions_Early = Decisions,
+    Agreement_Early = Agreement_Percent
+  )
+
+Recent_Agreement <- Team_Agreement |>
+  filter(Period == "Recent") |>
+  select(
+    Team,
+    Decisions_Recent = Decisions,
+    Agreement_Recent = Agreement_Percent
+  )
+
+Team_Agreement_Comparison <- Early_Agreement |>
+  left_join(Recent_Agreement, by = "Team") |>
+  mutate(
+    Change_PP = Agreement_Recent - Agreement_Early
+  ) |>
+  arrange(desc(Change_PP), Team)
+
+Team_Agreement_Comparison |>
+  knitr::kable(
+    digits = c(0, 0, 1, 0, 1, 1),
+    format.args = list(big.mark = ","),
+    col.names = c(
+      "Team",
+      "Decisions (2015–2017)",
+      "Agreement (2015–2017, %)",
+      "Decisions (2023–2025)",
+      "Agreement (2023–2025, %)",
+      "Change (Percentage Points)"
+    ),
+    caption = "Team Agreement with Model Recommendations: 2015–2017 versus 2023–2025",
+    row.names = FALSE
+  )
+```
+
 
 ## Estimated Win Probability Gaps
 
@@ -68,7 +449,80 @@ Among the 10,069 disagreements, the average gap was 1.27 percentage points, and 
 
 Disagreement-only gaps also decreased over time, from 1.36 percentage points in 2015 to 1.17 in 2025. Together with the increase in agreement, this suggests that coaches both disagreed less often and, when they disagreed, selected options closer to the model’s preferred option on average. These gaps describe model-estimated differences between choices, rather than observed changes in game outcomes.
 
-Insert figure: annual average estimated win probability gaps, shown separately for all eligible decisions and disagreements only.
+```{r}
+WP_Gap_By_Season <- WP_Differences |>
+  group_by(season) |>
+  summarise(
+    Evaluated = n(),
+    Disagreements = sum(!Agreement),
+    Mean_Gap_All = mean(WP_Gap),
+    Mean_Gap_Disagreements = if_else(
+      Disagreements > 0,
+      mean(WP_Gap[!Agreement]),
+      NA_real_
+    ),
+    .groups = "drop"
+  )
+
+Gap_Plot <- ggplot(
+  WP_Gap_By_Season,
+  aes(
+    x = season,
+    y = Mean_Gap_All,
+    group = 1,
+    text = paste0(
+      "Season: ", season,
+      "<br>Evaluated decisions: ",
+      format(Evaluated, big.mark = ",", trim = TRUE),
+      "<br>Disagreements: ",
+      format(Disagreements, big.mark = ",", trim = TRUE),
+      "<br>Mean estimated gap: ",
+      round(Mean_Gap_All, 2), " percentage points"
+    )
+  )
+) +
+  geom_line(color = "steelblue", linewidth = 1) +
+  geom_point(color = "steelblue", size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  labs(
+    title = "Model-Estimated Win-Probability Gap by Season",
+    subtitle = "Average across evaluated fourth-down decisions",
+    x = "Season",
+    y = "Mean estimated win-probability gap (percentage points)"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Gap_Plot, tooltip = "text")
+
+Disagreement_Gap_Plot <- ggplot(
+  WP_Gap_By_Season,
+  aes(
+    x = season,
+    y = Mean_Gap_Disagreements,
+    text = paste0(
+      "Season: ", season,
+      "<br>Disagreements: ", Disagreements,
+      "<br>Average gap: ",
+      round(Mean_Gap_Disagreements, 2),
+      " percentage points"
+    )
+  )
+) +
+  geom_line(color = "#013369", linewidth = 1, group = 1) +
+  geom_point(color = "#013369", size = 2) +
+  scale_x_continuous(breaks = 2015:2025) +
+  expand_limits(y = 0) +
+  labs(
+    title = "Did Fourth-Down Disagreements Become Smaller?",
+    subtitle = "Average model-estimated gap among disagreements only",
+    x = "Season",
+    y = "Estimated win-probability gap (percentage points)"
+  ) +
+  theme_minimal()
+
+plotly::ggplotly(Disagreement_Gap_Plot, tooltip = "text")
+```
+
 
 # Conclusion
 

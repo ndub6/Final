@@ -133,11 +133,9 @@ Agreement_Plot <- ggplot(
     labels = function(x) paste0(x, "%")
   ) +
   labs(
-    title = "NFL Fourth-Down Agreement with Model Recommendations",
-    subtitle = "Among Decisions with Evaluable Actual Choices",
+    title = "Overall Agreement with Model Recommendations",
     x = "Season",
-    y = "Decisions Agreeing with the Model",
-    caption = "Source: nflverse and nfl4th"
+    y = "Percentage Agreeing with the Model"
   ) 
 
 plotly::ggplotly(Agreement_Plot)
@@ -171,8 +169,17 @@ Recommendation_Agreement <- Fourth_Down |>
 
 # Display results
 Recommendation_Agreement |>
+  mutate(
+    Model_Decision = recode(
+      Model_Decision,
+      "punt" = "Punt",
+      "field goal attempt" = "Field Goal Attempt",
+      "going for it" = "Going for It"
+    )
+  ) |>
   knitr::kable(
     digits = 1,
+    format.args = list(big.mark = ","),
     col.names = c(
       "Model Recommendation",
       "Total Decisions",
