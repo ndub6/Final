@@ -450,6 +450,12 @@ Among the 10,069 disagreements, the average gap was 1.27 percentage points, and 
 Disagreement-only gaps also decreased over time, from 1.36 percentage points in 2015 to 1.17 in 2025. Together with the increase in agreement, this suggests that coaches both disagreed less often and, when they disagreed, selected options closer to the model’s preferred option on average. These gaps describe model-estimated differences between choices, rather than observed changes in game outcomes.
 
 ```{r}
+WP_Differences <- Fourth_Down |>
+  filter(!is.na(Agreement)) |>
+  mutate(
+    WP_Gap = 100 * (Best_WP - Actual_WP)
+  )
+
 WP_Gap_By_Season <- WP_Differences |>
   group_by(season) |>
   summarise(
