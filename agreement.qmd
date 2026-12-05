@@ -133,7 +133,8 @@ Agreement_Plot <- ggplot(
     title = "Overall Agreement with Model Recommendations",
     x = "Season",
     y = "Percentage Agreeing with the Model"
-  ) 
+  ) +
+  theme_minimal()
 
 plotly::ggplotly(Agreement_Plot)
 ```

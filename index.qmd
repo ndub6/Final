@@ -30,21 +30,13 @@ Supporting analyses examine differences by recommendation type, game situation, 
 
 # Methods
 
-The analysis used NFL play-by-play data with fourth-down model estimates for the 2015–2025 seasons, accessed through the nflreadr and nfl4th R packages. The nfl4th package has some caveats, as it does not account for team-specific strengths beyond point spread and over/under, predicts late 4th & 8-10 attempts to convert more often as of 2020, and omits blocked field goal return touchdowns.
+NFL play-by-play data and fourth-down model estimates for the 2015–2025 regular seasons and postseasons were accessed through the nflreadr and nfl4th R packages. The overall analysis included 31,625 decisions with complete win probability estimates for all three options and an actual choice classified as going for it, attempting a field goal, or punting.
 
-Play-by-play records were restricted to fourth-down situations. Both regular-season and postseason games were included. Actual decisions were classified based on the recorded play type. Runs and passes were classified as going for it, field goals as field goal attempts, and punts as punts. All remaining play types were classified as “other.” Records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 fourth-down records, 1,946 records had complete estimates but were classified as “other” and 12,407 had incomplete estimates. Of these records, 11,759 were missing only the punt estimate and 648 were missing all three estimates. The final agreement analysis included 31,625 eligible decisions.
+The model recommendation was the option with the highest estimated win probability. Agreement occurred when the actual choice matched a best option, including approximately tied options identified using `dplyr::near()`. Tied recommendations were excluded from recommendation-specific analyses.
 
-For each eligible decision, the model recommendation was defined as the option with the highest estimated win probability. Agreement occurred when the actual choice had the highest estimate. Approximately equal estimates were identified using dplyr::near(), and choosing any tied best option counted as agreement. Tied recommendations were excluded from analyses grouped by recommendation type. Agreement percentages were calculated overall, by season, by recommendation type, and by team.
+Agreement percentages were summarized by season, recommendation type, team, and game situation. Team changes were calculated by comparing pooled agreement in 2015–2017 with 2023–2025. Situational analyses examined field position, yards needed, score, and time remaining. Only the field-position and distance analysis included decisions inside the opponent’s 20-yard line with missing punt estimates; those decisions compared going for it with attempting a field goal.
 
-The field-position and distance analysis examined plays where going for it had a higher model-estimated win probability than the comparison options. Declining meant choosing a punt or field goal attempt instead. Decisions were grouped by yards needed for a first down (1, 2–3, 4–5, 6–10, and 11+ yards) and field position (opponent’s 1–20, opponent’s 21–50, own 20–49, and own 1–19). Decline percentages and counts of alternative choices were summarized for each combination. Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. In other words, the opponent’s 1–20-yard category used a two-option comparison, while the remaining categories used a three-option comparison. This expanded eligibility applied only to the field-position and distance analysis.
-
-Additional analyses grouped go-for-it recommendations by score status—trailing, tied, or leading—and time remaining: first half, third quarter, fourth quarter with more than five minutes remaining, and the final five minutes. These comparisons excluded overtime and records missing score differential or time remaining. Recommendation strength was measured using go_boost, the model-estimated advantage of going for it over the best kicking option, expressed in percentage points. Positive, finite values were grouped into intervals of 0–0.5, \>0.5–1, \>1–2, \>2–3, \>3–5, and \>5 percentage points, and the percentage followed was calculated within each interval.
-
-Team comparisons included overall agreement rankings and annual agreement percentages. Changes over time were also assessed by comparing pooled agreement in 2015–2017 with pooled agreement in 2023–2025. Three-season periods increased the number of evaluated decisions per team and reduced the influence of individual seasons. Change was expressed as the recent-period percentage minus the early-period percentage.
-
-The mean, median, 90th percentile, and maximum gap were summarized for all eligible decisions and for disagreements only. Seasonal means were calculated for both groups to describe changes in the frequency and size of differences from model recommendations.
-
-Comparisons were not adjusted for differences in game situations, and the estimated gaps were interpreted as model-based comparisons rather than observed changes in game outcomes.
+Estimated win probability gaps were calculated as 100 times the difference between the highest estimate and the estimate for the actual choice, expressed in percentage points. Gaps were summarized for all eligible decisions and disagreements only. Comparisons were descriptive and unadjusted for differences in game situations; estimated gaps do not represent observed changes in game outcomes. Detailed data preparation and model limitations appear on the [About the Data](methods.qmd) page.
 
 # Results
 
@@ -55,8 +47,6 @@ Of the 45,978 fourth-down records from 2015–2025, 31,625 met the eligibility c
 Agreement generally increased over the study period. The reported annual agreement rate rose from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Agreement when the model recommended going for it also increased, from approximately 22% to 42%. These patterns indicate that fourth-down choices became more aligned with model recommendations over time, although coaches continued to decline many recommendations to go for it.
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show code"
 Recommendation_Agreement <- Fourth_Down |>
   filter(
     !is.na(Agreement),
@@ -123,7 +113,8 @@ Agreement_Plot <- ggplot(
     title = "Overall Agreement with Model Recommendations",
     x = "Season",
     y = "Percentage Agreeing with the Model"
-  ) 
+  ) +
+  theme_minimal()
 
 plotly::ggplotly(Agreement_Plot)
 ```
