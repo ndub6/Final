@@ -103,10 +103,10 @@ if (file.exists("Fourth_Down.rds")) {
 Fourth_Down <- Fourth_Down |>
   mutate(
     Actual_Decision = case_when(
-      play_type %in% c("pass", "run") ~ "going for it",
-      play_type == "field_goal" ~ "field goal attempt",
-      play_type == "punt" ~ "punt",
-      TRUE ~ "other"
+      play_type %in% c("pass", "run") ~ "Going for It",
+      play_type == "field_goal" ~ "Field Goal Attempt",
+      play_type == "punt" ~ "Punt",
+      TRUE ~ "Other"
     ),
 
     Best_WP = pmax(go_wp, fg_wp, punt_wp),
@@ -234,17 +234,6 @@ The histogram shows the distribution of yards needed for a first down across all
 
 ```{r}
 # Actual decisions by play type
-# Classify actual decisions
-Fourth_Down <- Fourth_Down |>
-  mutate(
-    Actual_Decision = case_when(
-      play_type %in% c("pass", "run") ~ "Going for It",
-      play_type == "field_goal" ~ "Field Goal Attempt",
-      play_type == "punt" ~ "Punt",
-      TRUE ~ "Other"
-    )
-  )
-
 Fourth_Down |>
   count(Actual_Decision, play_type, sort = TRUE) |>
   knitr::kable(

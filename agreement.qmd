@@ -119,7 +119,7 @@ plotly::ggplotly(Agreement_Plot)
 
 ## Summary
 
-Among evaluated fourth-down decisions, agreement with model recommendations increased from 64.6% in 2015 to 71.7% in 2025, a increase of 7.1 percentage points. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.
+Among evaluated fourth-down decisions, agreement with model recommendations increased from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.
 
 # Which model recommendation did coaches follow most often?
 

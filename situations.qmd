@@ -109,12 +109,6 @@ Go_Declined_Summary |>
   )
 ```
 
-## Summary
-
-Teams were more likely to decline go-for-it recommendations when backed up in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, decline rates were 17.5% in the opponent’s 1–20, 12.1% in the opponent’s 21–50, 62.5% between their own 20 and 49, and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%, before falling for 11+ yards. All declined recommendations in teams’ own territory resulted in punts, while those within the opponent’s 20 resulted in field goal attempts.
-
-Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. Elsewhere, all three options were compared, so the recommendation criteria differ across these areas.
-
 ```{r}
 Declined_Plot <- ggplot(
   Go_Declined_Summary,
@@ -155,9 +149,9 @@ plotly::ggplotly(Declined_Plot, tooltip = "text")
 
 ## Summary 
 
-Teams declined go-for-it recommendations more frequently in their own territory. With one yard needed, decline rates ranged from 12.1% between the opponent’s 21- and 50-yard lines to 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, declining became more common as yards needed increased through 6–10 yards. Within the opponent’s 20, the decline rate peaked at 75.5% for 4–5 yards needed. Across all four field-position groups, decline rates were lower for 11+ yards than for 6–10 yards.
+Teams declined go-for-it recommendations more frequently in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, decline rates were 17.5% in the opponent’s 1–20, 12.1% in the opponent’s 21–50, 62.5% between their own 20 and 49, and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%. Within the opponent’s 20, the decline rate peaked at 75.5% for 4–5 yards needed. Across all four field-position groups, decline rates were lower for 11+ yards than for 6–10 yards. All declined recommendations in teams’ own territory resulted in punts, while those within the opponent’s 20 resulted in field goal attempts.
 
-Within the opponent’s 20, going for it was compared only with attempting a field goal because punt estimates were unavailable; elsewhere, all three options were compared. These descriptive patterns do not account for differences in score or time remaining.
+Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. Elsewhere, all three options were compared, so the recommendation criteria differ across these areas. These descriptive patterns do not account for differences in score or time remaining.
 
 # Did teams follow go-for-it recommendations more often when trailing late in games?
 
@@ -256,10 +250,6 @@ Score_Time_Summary |>
     caption = "Following Go-for-It Recommendations by Score Status and Time Remaining"
   )
 ```
-
-## Summary 
-
-Teams followed go-for-it recommendations much more frequently when trailing late in games. Among trailing teams, agreement increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. In comparison, tied and leading teams followed recommendations on 13.5% and 22.2% of eligible plays in the final five minutes, respectively. These descriptive results show that following go-for-it recommendations was especially common when teams were trailing with little time remaining.
 
 ```{r}
 Score_Time_Plot <- ggplot(

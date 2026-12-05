@@ -36,7 +36,7 @@ The model recommendation was the option with the highest estimated win probabili
 
 Agreement percentages were summarized by season, recommendation type, team, and game situation. Team changes were calculated by comparing pooled agreement in 2015–2017 with 2023–2025. Situational analyses examined field position, yards needed, score, and time remaining. Only the field-position and distance analysis included decisions inside the opponent’s 20-yard line with missing punt estimates; those decisions compared going for it with attempting a field goal.
 
-Estimated win probability gaps were calculated as 100 times the difference between the highest estimate and the estimate for the actual choice, expressed in percentage points. Gaps were summarized for all eligible decisions and disagreements only. Comparisons were descriptive and unadjusted for differences in game situations; estimated gaps do not represent observed changes in game outcomes. Detailed data preparation and model limitations appear on the [About the Data](methods.qmd) page.
+Estimated win probability gaps were calculated as 100 times the difference between the highest estimate and the estimate for the actual choice, expressed in percentage points. Gaps were summarized for all eligible decisions and disagreements only. Comparisons were descriptive and unadjusted for differences in game situations; estimated gaps do not represent observed changes in game outcomes. Detailed data preparation and model limitations appear on the [About the Data](aboutthedata.qmd) page.
 
 # Results
 
