@@ -4056,7 +4056,7 @@ vertical-align: -.125em;
 <span class="menu-text">Report</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./methods.html" aria-current="page"> 
+    <a class="nav-link active" href="./aboutthedata.html" aria-current="page"> 
 <span class="menu-text">About the Data</span></a>
   </li>  
   <li class="nav-item">
@@ -4086,8 +4086,34 @@ vertical-align: -.125em;
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#data-structure-sources-and-key-variables" id="toc-data-structure-sources-and-key-variables" class="nav-link active" data-scroll-target="#data-structure-sources-and-key-variables">Data Structure, Sources, and Key Variables</a>
+  <ul class="collapse">
+  <li><a href="#key-variables" id="toc-key-variables" class="nav-link" data-scroll-target="#key-variables">Key Variables</a></li>
+  </ul></li>
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation">Data Preparation</a></li>
+  <li><a href="#exploratory-plots-and-tables" id="toc-exploratory-plots-and-tables" class="nav-link" data-scroll-target="#exploratory-plots-and-tables">Exploratory Plots and Tables</a>
+  <ul class="collapse">
+  <li><a href="#available-fourth-down-records-in-each-season-before-exclusion" id="toc-available-fourth-down-records-in-each-season-before-exclusion" class="nav-link" data-scroll-target="#available-fourth-down-records-in-each-season-before-exclusion">Available Fourth-Down Records in Each Season (Before Exclusion)</a>
+  <ul class="collapse">
+  <li><a href="#explanation" id="toc-explanation" class="nav-link" data-scroll-target="#explanation">Explanation</a></li>
+  </ul></li>
+  <li><a href="#yards-needed-for-a-first-down-before-exclusion" id="toc-yards-needed-for-a-first-down-before-exclusion" class="nav-link" data-scroll-target="#yards-needed-for-a-first-down-before-exclusion">Yards Needed for a First-Down (Before Exclusion)</a>
+  <ul class="collapse">
+  <li><a href="#explanation-1" id="toc-explanation-1" class="nav-link" data-scroll-target="#explanation-1">Explanation</a></li>
+  </ul></li>
+  <li><a href="#actual-decisions-of-fourth-down-records-by-play-type" id="toc-actual-decisions-of-fourth-down-records-by-play-type" class="nav-link" data-scroll-target="#actual-decisions-of-fourth-down-records-by-play-type">Actual Decisions of Fourth-Down Records by Play Type</a>
+  <ul class="collapse">
+  <li><a href="#explanation-2" id="toc-explanation-2" class="nav-link" data-scroll-target="#explanation-2">Explanation</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#missing-record-check" id="toc-missing-record-check" class="nav-link" data-scroll-target="#missing-record-check">Missing Record Check</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -4111,6 +4137,138 @@ vertical-align: -.125em;
 </header>
 
 
+<section id="data-structure-sources-and-key-variables" class="level1">
+<h1>Data Structure, Sources, and Key Variables</h1>
+<p>One row represents a recorded fourth-down play from the 2015–2025 NFL seasons, including records later excluded because they had incomplete model estimates or a play type classified as “other.” Both regular-season and postseason games are included. A record in this starting dataset does not necessarily represent an eligible decision in the agreement analysis.</p>
+<p>The underlying play-by-play data come from the [nflve]((https://github.com/nflverse/nflverse-data/releases/tag/pbThe underlying play-by-play data come from the <a href="https://github.com/nflverse/nflverse-data/releases/tag/pbp">nflverse play-by-play releases</a>.p)<a href="https://github.com/nflverse/nflverse-data/releases/tag/pbp">r</a>[se play-by-play releases]((https://github.com/nflverse/nflverse-data/releases/tag/pbp). The analysis uses <a href="https://www.nfl4th.com/reference/load_4th_pbp.html">nfl4th::load_4th_pbp()</a> to load play-by-play records and calculate fourth-down estimates. Variable descriptions are available in the <a href="https://nflreadr.nflverse.com/articles/dictionary_pbp.html">nflreadr play-by-play data dictionary</a>. The <a href="https://www.nfl4th.com/articles/nfl4th.html">nfl4th model overview</a> explains the decision comparisons, and the model output documentation defines the estimated probabilities.</p>
+<section id="key-variables" class="level2">
+<h2 class="anchored" data-anchor-id="key-variables">Key Variables</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>Key_Variables <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">Variable =</span> <span class="fu">c</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;season&quot;</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;season_type&quot;</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;posteam&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;play_type&quot;</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;down&quot;</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;ydstogo&quot;</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;yardline_100&quot;</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;score_differential&quot;</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;qtr&quot;</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;game_seconds_remaining&quot;</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;go_wp&quot;</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;fg_wp&quot;</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;punt_wp&quot;</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;go_boost&quot;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">Definition =</span> <span class="fu">c</span>(</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;NFL season year.&quot;</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Game type: REG = regular season; POST = postseason.&quot;</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Abbreviation for the team possessing the ball.&quot;</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Recorded play category, used to classify the actual decision.&quot;</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Down number; this dataset includes only fourth downs.&quot;</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Yards needed to earn a first down.&quot;</span>,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Yards from the opponent&#39;s end zone: 20 = opponent&#39;s 20-yard line, 50 = midfield, and 80 = own 20-yard line.&quot;</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Possession team&#39;s score minus the opponent&#39;s score before the play: positive = leading, negative = trailing, and zero = tied.&quot;</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Quarter of play; values greater than 4 indicate overtime.&quot;</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Seconds remaining in regulation, used with quarter to classify game periods.&quot;</span>,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Model-estimated win probability if the possession team goes for it.&quot;</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Model-estimated win probability if the possession team attempts a field goal.&quot;</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Model-estimated win probability if the possession team punts.&quot;</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;Estimated advantage of going for it over the better kicking option, in percentage points. Positive values favor going for it.&quot;</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>Key_Variables <span class="sc">|&gt;</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Variable&quot;</span>, <span class="st">&quot;Definition and Interpretation&quot;</span>),</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">&quot;l&quot;</span>, <span class="st">&quot;l&quot;</span>),</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Key Variables Used in the Fourth-Down Analysis&quot;</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">row.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Key Variables Used in the Fourth-Down Analysis</caption>
+<colgroup>
+<col style="width: 15%">
+<col style="width: 84%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Definition and Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">season</td>
+<td style="text-align: left;">NFL season year.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">season_type</td>
+<td style="text-align: left;">Game type: REG = regular season; POST = postseason.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">posteam</td>
+<td style="text-align: left;">Abbreviation for the team possessing the ball.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">play_type</td>
+<td style="text-align: left;">Recorded play category, used to classify the actual decision.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">down</td>
+<td style="text-align: left;">Down number; this dataset includes only fourth downs.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ydstogo</td>
+<td style="text-align: left;">Yards needed to earn a first down.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">yardline_100</td>
+<td style="text-align: left;">Yards from the opponent’s end zone: 20 = opponent’s 20-yard line, 50 = midfield, and 80 = own 20-yard line.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">score_differential</td>
+<td style="text-align: left;">Possession team’s score minus the opponent’s score before the play: positive = leading, negative = trailing, and zero = tied.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">qtr</td>
+<td style="text-align: left;">Quarter of play; values greater than 4 indicate overtime.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">game_seconds_remaining</td>
+<td style="text-align: left;">Seconds remaining in regulation, used with quarter to classify game periods.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">go_wp</td>
+<td style="text-align: left;">Model-estimated win probability if the possession team goes for it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fg_wp</td>
+<td style="text-align: left;">Model-estimated win probability if the possession team attempts a field goal.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">punt_wp</td>
+<td style="text-align: left;">Model-estimated win probability if the possession team punts.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">go_boost</td>
+<td style="text-align: left;">Estimated advantage of going for it over the better kicking option, in percentage points. Positive values favor going for it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>The three option-specific win probabilities use a 0–1 scale. For example, a win probability of 0.60 represents an estimated 60% chance of winning. A difference of 0.01 equals one percentage point. For example, going for it at 0.60 versus a best kicking estimate of 0.58 gives a 2-percentage-point advantage. Missing estimates are recorded as NA.</p>
+<p>The preparation code below creates Actual_Decision, Best_WP, Number_Best, Model_Decision, Actual_WP, and Agreement. Best_WP is the highest of the three option estimates when all are available; Actual_WP is the estimate for the observed choice. Number_Best counts approximately tied best options, and Agreement indicates whether the observed choice is among them. Ineligible records have missing agreement values. Estimated win probability gaps are calculated as 100 * (Best_WP - Actual_WP) and reported in percentage points.</p>
+</section>
+</section>
+<section id="data-preparation" class="level1">
+<h1>Data Preparation</h1>
 <p>The analysis used NFL play-by-play data with fourth-down model estimates for the 2015–2025 seasons, accessed through the nflreadr and nfl4th R packages. The nfl4th package has some caveats, as it does not account for team-specific strengths beyond point spread and over/under, predicts late 4th &amp; 8-10 attempts to convert more often as of 2020, and omits blocked field goal return touchdowns.</p>
 <p>Play-by-play records were restricted to fourth-down situations. Both regular-season and postseason games were included. Actual decisions were classified based on the recorded play type. Runs and passes were classified as going for it, field goals as field goal attempts, and punts as punts. All remaining play types were classified as “other.” Records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. Of the 45,978 fourth-down records, 1,946 records had complete estimates but were classified as “other” and 12,407 had incomplete estimates. Of these records, 11,759 were missing only the punt estimate and 648 were missing all three estimates. The final agreement analysis included 31,625 eligible decisions.</p>
 <p>For each eligible decision, the model recommendation was defined as the option with the highest estimated win probability. Agreement occurred when the actual choice had the highest estimate. Approximately equal estimates were identified using dplyr::near(), and choosing any tied best option counted as agreement. Tied recommendations were excluded from analyses grouped by recommendation type. Agreement percentages were calculated overall, by season, by recommendation type, and by team.</p>
@@ -4122,39 +4280,91 @@ vertical-align: -.125em;
 <div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nfl4th)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nflreadr)</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nfl4th)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nflreadr)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">&quot;Fourth_Down.rds&quot;</span>)) {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Load previously saved fourth-down data</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  Fourth_Down <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;Fourth_Down.rds&quot;</span>)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Download and filter only if the saved file does not exist</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  Fourth_Down <span class="ot">&lt;-</span> <span class="fu">load_4th_pbp</span>(<span class="at">seasons =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(down <span class="sc">==</span> <span class="dv">4</span>)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(Fourth_Down, <span class="st">&quot;Fourth_Down.rds&quot;</span>)</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of fourth-down records by season and game type</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(season, season_type) <span class="sc">|&gt;</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">as.character</span>(season)) <span class="sc">|&gt;</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Season&quot;</span>, <span class="st">&quot;Game Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Fourth-Down Records by Season and Game Type&quot;</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">file.exists</span>(<span class="st">&quot;Fourth_Down.rds&quot;</span>)) {</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Load previously saved fourth-down data</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  Fourth_Down <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">&quot;Fourth_Down.rds&quot;</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>} <span class="cf">else</span> {</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Download and filter only if the saved file does not exist</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  Fourth_Down <span class="ot">&lt;-</span> <span class="fu">load_4th_pbp</span>(<span class="at">seasons =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(down <span class="sc">==</span> <span class="dv">4</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(Fourth_Down, <span class="st">&quot;Fourth_Down.rds&quot;</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">Actual_Decision =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;pass&quot;</span>, <span class="st">&quot;run&quot;</span>) <span class="sc">~</span> <span class="st">&quot;going for it&quot;</span>,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;field_goal&quot;</span> <span class="sc">~</span> <span class="st">&quot;field goal attempt&quot;</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;punt&quot;</span> <span class="sc">~</span> <span class="st">&quot;punt&quot;</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;other&quot;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">Best_WP =</span> <span class="fu">pmax</span>(go_wp, fg_wp, punt_wp),</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">Number_Best =</span> <span class="fu">rowSums</span>(</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>        <span class="fu">near</span>(go_wp, Best_WP),</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        <span class="fu">near</span>(fg_wp, Best_WP),</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        <span class="fu">near</span>(punt_wp, Best_WP)</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>      ),</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>      <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">Model_Decision =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(Best_WP) <span class="sc">~</span> <span class="st">&quot;incomplete estimates&quot;</span>,</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>      Number_Best <span class="sc">&gt;</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">&quot;tie&quot;</span>,</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">near</span>(go_wp, Best_WP) <span class="sc">~</span> <span class="st">&quot;going for it&quot;</span>,</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>      <span class="fu">near</span>(fg_wp, Best_WP) <span class="sc">~</span> <span class="st">&quot;field goal attempt&quot;</span>,</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>      <span class="fu">near</span>(punt_wp, Best_WP) <span class="sc">~</span> <span class="st">&quot;punt&quot;</span>,</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_character_</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">Actual_WP =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;going for it&quot;</span> <span class="sc">~</span> go_wp,</span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;field goal attempt&quot;</span> <span class="sc">~</span> fg_wp,</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;punt&quot;</span> <span class="sc">~</span> punt_wp,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_real_</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreement =</span> <span class="fu">case_when</span>(</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;other&quot;</span> <span class="sc">~</span> <span class="cn">NA</span>,</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(Best_WP) <span class="sc">|</span> <span class="fu">is.na</span>(Actual_WP) <span class="sc">~</span> <span class="cn">NA</span>,</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">near</span>(Actual_WP, Best_WP)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="exploratory-plots-and-tables" class="level1">
+<h1>Exploratory Plots and Tables</h1>
+<section id="available-fourth-down-records-in-each-season-before-exclusion" class="level2">
+<h2 class="anchored" data-anchor-id="available-fourth-down-records-in-each-season-before-exclusion">Available Fourth-Down Records in Each Season (Before Exclusion)</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Number of fourth-down records by season and game type</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(season, season_type) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">season =</span> <span class="fu">as.character</span>(season)) <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Season&quot;</span>, <span class="st">&quot;Game Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Fourth-Down Records by Season and Game Type&quot;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -4282,157 +4492,353 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Types of fourth-down records</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(play_type, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Play Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Fourth-Down Records by Play Type&quot;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Fourth-Down Records by Play Type</caption>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Play Type</th>
-<th style="text-align: center;">Records</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">punt</td>
-<td style="text-align: center;">25,070</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">field_goal</td>
-<td style="text-align: center;">10,742</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">pass</td>
-<td style="text-align: center;">4,787</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">run</td>
-<td style="text-align: center;">2,763</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">no_play</td>
-<td style="text-align: center;">2,581</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">qb_kneel</td>
-<td style="text-align: center;">35</td>
-</tr>
-</tbody>
-</table>
-</div>
-<details class="code-fold">
-<summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Missing model estimates</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Records =</span> <span class="fu">n</span>(),</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Go =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(go_wp)),</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Field_Goal =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(fg_wp)),</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Punt =</span> <span class="fu">sum</span>(<span class="fu">is.na</span>(punt_wp))</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Total Records&quot;</span>, <span class="st">&quot;Missing Go&quot;</span>,</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Missing Field Goal&quot;</span>, <span class="st">&quot;Missing Punt&quot;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Missing Model Estimates&quot;</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<caption>Missing Model Estimates</caption>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Total Records</th>
-<th style="text-align: center;">Missing Go</th>
-<th style="text-align: center;">Missing Field Goal</th>
-<th style="text-align: center;">Missing Punt</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">45,978</td>
-<td style="text-align: center;">648</td>
-<td style="text-align: center;">648</td>
-<td style="text-align: center;">12,407</td>
-</tr>
-</tbody>
-</table>
-</div>
-<details class="code-fold">
-<summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify actual decisions</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Actual_Decision =</span> <span class="fu">case_when</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;pass&quot;</span>, <span class="st">&quot;run&quot;</span>) <span class="sc">~</span> <span class="st">&quot;going for it&quot;</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;field_goal&quot;</span> <span class="sc">~</span> <span class="st">&quot;field goal attempt&quot;</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;punt&quot;</span> <span class="sc">~</span> <span class="st">&quot;punt&quot;</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;other&quot;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Exploratory Plot</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(season, season_type, <span class="at">name =</span> <span class="st">&quot;Records&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Game_Type =</span> <span class="fu">case_when</span>(</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>      season_type <span class="sc">==</span> <span class="st">&quot;REG&quot;</span> <span class="sc">~</span> <span class="st">&quot;Regular season&quot;</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      season_type <span class="sc">==</span> <span class="st">&quot;POST&quot;</span> <span class="sc">~</span> <span class="st">&quot;Postseason&quot;</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">as.character</span>(season_type)</span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Actual decision counts</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Actual_Decision, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Actual Decision&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Fourth-Down Records by Actual Decision&quot;</span></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> season, <span class="at">y =</span> Records)) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">&quot;#246A8D&quot;</span>, <span class="at">width =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Game_Type, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">2015</span><span class="sc">:</span><span class="dv">2025</span>) <span class="sc">+</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">labels =</span> <span class="cf">function</span>(x) <span class="fu">format</span>(x, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.05</span>))</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">&quot;Season&quot;</span>, <span class="at">y =</span> <span class="st">&quot;Fourth-down records&quot;</span>) <span class="sc">+</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="explanation" class="level3">
+<h3 class="anchored" data-anchor-id="explanation">Explanation</h3>
+<p>This plot describes the number of fourth-down records available in each season before the agreement-analysis exclusions. Differences in counts may reflect the number of games, fourth-down opportunities, or data coverage. They do not indicate changes in agreement with the model.</p>
+</section>
+</section>
+<section id="yards-needed-for-a-first-down-before-exclusion" class="level2">
+<h2 class="anchored" data-anchor-id="yards-needed-for-a-first-down-before-exclusion">Yards Needed for a First-Down (Before Exclusion)</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ydstogo)) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(ydstogo, <span class="at">name =</span> <span class="st">&quot;Records&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Percent =</span> <span class="dv">100</span> <span class="sc">*</span> Records <span class="sc">/</span> <span class="fu">sum</span>(Records)) <span class="sc">|&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(ydstogo) <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Yards Needed for a First Down&quot;</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Fourth-Down Records&quot;</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">&quot;Percent (%)&quot;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">digits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="fu">c</span>(<span class="st">&quot;c&quot;</span>, <span class="st">&quot;r&quot;</span>, <span class="st">&quot;r&quot;</span>),</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Distribution of Yards Needed on Fourth Down&quot;</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">row.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Fourth-Down Records by Actual Decision</caption>
+<caption>Distribution of Yards Needed on Fourth Down</caption>
 <thead>
 <tr class="header">
-<th style="text-align: center;">Actual Decision</th>
-<th style="text-align: center;">Records</th>
+<th style="text-align: center;">Yards Needed for a First Down</th>
+<th style="text-align: right;">Fourth-Down Records</th>
+<th style="text-align: right;">Percent (%)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">punt</td>
-<td style="text-align: center;">25,070</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">5,363</td>
+<td style="text-align: right;">11.7</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">field goal attempt</td>
-<td style="text-align: center;">10,742</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: right;">3,543</td>
+<td style="text-align: right;">7.7</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">going for it</td>
-<td style="text-align: center;">7,550</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: right;">3,464</td>
+<td style="text-align: right;">7.5</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">other</td>
-<td style="text-align: center;">2,616</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: right;">3,495</td>
+<td style="text-align: right;">7.6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: right;">3,571</td>
+<td style="text-align: right;">7.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: right;">3,342</td>
+<td style="text-align: right;">7.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: right;">3,148</td>
+<td style="text-align: right;">6.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: right;">2,772</td>
+<td style="text-align: right;">6.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">2,496</td>
+<td style="text-align: right;">5.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: right;">3,229</td>
+<td style="text-align: right;">7.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: right;">1,640</td>
+<td style="text-align: right;">3.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: right;">1,427</td>
+<td style="text-align: right;">3.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">13</td>
+<td style="text-align: right;">1,256</td>
+<td style="text-align: right;">2.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">14</td>
+<td style="text-align: right;">1,140</td>
+<td style="text-align: right;">2.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">15</td>
+<td style="text-align: right;">1,230</td>
+<td style="text-align: right;">2.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">16</td>
+<td style="text-align: right;">891</td>
+<td style="text-align: right;">1.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">17</td>
+<td style="text-align: right;">743</td>
+<td style="text-align: right;">1.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">18</td>
+<td style="text-align: right;">667</td>
+<td style="text-align: right;">1.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">19</td>
+<td style="text-align: right;">539</td>
+<td style="text-align: right;">1.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: right;">519</td>
+<td style="text-align: right;">1.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">21</td>
+<td style="text-align: right;">327</td>
+<td style="text-align: right;">0.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">22</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">23</td>
+<td style="text-align: right;">199</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">24</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">25</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">26</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">27</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">28</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">29</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">30</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">31</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">32</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">33</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">34</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">35</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">36</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">37</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">38</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">39</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">40</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">41</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">42</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">43</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">46</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.0</td>
 </tr>
 </tbody>
 </table>
 </div>
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Actual decisions by play type</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Actual_Decision, play_type, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Actual Decision&quot;</span>, <span class="st">&quot;Play Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Actual Decisions by Play Type&quot;</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(ydstogo)) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> ydstogo)) <span class="sc">+</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">binwidth =</span> <span class="dv">1</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">boundary =</span> <span class="fl">0.5</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;#246A8D&quot;</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;white&quot;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Yards Needed for a First Down&quot;</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Number of Fourth-Down Records&quot;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="explanation-1" class="level3">
+<h3 class="anchored" data-anchor-id="explanation-1">Explanation</h3>
+<p>The histogram shows the distribution of yards needed for a first down across all fourth-down records before exclusion. It provides context for the distances teams faced when making fourth-down decisions.</p>
+</section>
+</section>
+<section id="actual-decisions-of-fourth-down-records-by-play-type" class="level2">
+<h2 class="anchored" data-anchor-id="actual-decisions-of-fourth-down-records-by-play-type">Actual Decisions of Fourth-Down Records by Play Type</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Actual decisions by play type</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Classify actual decisions</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Actual_Decision =</span> <span class="fu">case_when</span>(</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;pass&quot;</span>, <span class="st">&quot;run&quot;</span>) <span class="sc">~</span> <span class="st">&quot;Going for It&quot;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;field_goal&quot;</span> <span class="sc">~</span> <span class="st">&quot;Field Goal Attempt&quot;</span>,</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;punt&quot;</span> <span class="sc">~</span> <span class="st">&quot;Punt&quot;</span>,</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;Other&quot;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Actual_Decision, play_type, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Actual Decision&quot;</span>, <span class="st">&quot;Play Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Actual Decisions by Play Type&quot;</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -4446,107 +4852,99 @@ vertical-align: -.125em;
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">punt</td>
+<td style="text-align: center;">Punt</td>
 <td style="text-align: center;">punt</td>
 <td style="text-align: center;">25,070</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">field goal attempt</td>
+<td style="text-align: center;">Field Goal Attempt</td>
 <td style="text-align: center;">field_goal</td>
 <td style="text-align: center;">10,742</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">going for it</td>
+<td style="text-align: center;">Going for It</td>
 <td style="text-align: center;">pass</td>
 <td style="text-align: center;">4,787</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">going for it</td>
+<td style="text-align: center;">Going for It</td>
 <td style="text-align: center;">run</td>
 <td style="text-align: center;">2,763</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">other</td>
+<td style="text-align: center;">Other</td>
 <td style="text-align: center;">no_play</td>
 <td style="text-align: center;">2,581</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">other</td>
+<td style="text-align: center;">Other</td>
 <td style="text-align: center;">qb_kneel</td>
 <td style="text-align: center;">35</td>
 </tr>
 </tbody>
 </table>
 </div>
-</div>
-<div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="ot">&lt;-</span> Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Actual_Decision =</span> <span class="fu">case_when</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;pass&quot;</span>, <span class="st">&quot;run&quot;</span>) <span class="sc">~</span> <span class="st">&quot;going for it&quot;</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;field_goal&quot;</span> <span class="sc">~</span> <span class="st">&quot;field goal attempt&quot;</span>,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      play_type <span class="sc">==</span> <span class="st">&quot;punt&quot;</span> <span class="sc">~</span> <span class="st">&quot;punt&quot;</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">&quot;other&quot;</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">Best_WP =</span> <span class="fu">pmax</span>(go_wp, fg_wp, punt_wp),</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">Number_Best =</span> <span class="fu">rowSums</span>(</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">cbind</span>(</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="fu">near</span>(go_wp, Best_WP),</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="fu">near</span>(fg_wp, Best_WP),</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        <span class="fu">near</span>(punt_wp, Best_WP)</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>      ),</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">na.rm =</span> <span class="cn">TRUE</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">Model_Decision =</span> <span class="fu">case_when</span>(</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(Best_WP) <span class="sc">~</span> <span class="st">&quot;incomplete estimates&quot;</span>,</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>      Number_Best <span class="sc">&gt;</span> <span class="dv">1</span> <span class="sc">~</span> <span class="st">&quot;tie&quot;</span>,</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>      <span class="fu">near</span>(go_wp, Best_WP) <span class="sc">~</span> <span class="st">&quot;going for it&quot;</span>,</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>      <span class="fu">near</span>(fg_wp, Best_WP) <span class="sc">~</span> <span class="st">&quot;field goal attempt&quot;</span>,</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>      <span class="fu">near</span>(punt_wp, Best_WP) <span class="sc">~</span> <span class="st">&quot;punt&quot;</span>,</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_character_</span></span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">Actual_WP =</span> <span class="fu">case_when</span>(</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;going for it&quot;</span> <span class="sc">~</span> go_wp,</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;field goal attempt&quot;</span> <span class="sc">~</span> fg_wp,</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;punt&quot;</span> <span class="sc">~</span> punt_wp,</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="cn">NA_real_</span></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">Agreement =</span> <span class="fu">case_when</span>(</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>      Actual_Decision <span class="sc">==</span> <span class="st">&quot;other&quot;</span> <span class="sc">~</span> <span class="cn">NA</span>,</span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>      <span class="fu">is.na</span>(Best_WP) <span class="sc">|</span> <span class="fu">is.na</span>(Actual_WP) <span class="sc">~</span> <span class="cn">NA</span>,</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="fu">near</span>(Actual_WP, Best_WP)</span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">Play_Type =</span> <span class="fu">if_else</span>(<span class="fu">is.na</span>(play_type), <span class="st">&quot;Missing&quot;</span>, play_type)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Actual_Decision, Play_Type, <span class="at">name =</span> <span class="st">&quot;Records&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> Records,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">reorder</span>(Play_Type, Records)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">&quot;#246A8D&quot;</span>) <span class="sc">+</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">~</span> Actual_Decision,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">ncol =</span> <span class="dv">1</span>,</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_comma</span>()) <span class="sc">+</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Number of Fourth-Down Records&quot;</span>,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Recorded Play Type&quot;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
+</div>
+</div>
+<section id="explanation-2" class="level3">
+<h3 class="anchored" data-anchor-id="explanation-2">Explanation</h3>
+<p>Punts were the most common recorded fourth-down decision (25,070), followed by field goal attempts (10,742). Among go-for-it decisions, passes (4,787) occurred more frequently than runs (2,763). Records classified as “other” consisted of no-play records (2,581) and quarterback kneels (35).</p>
+</section>
+</section>
+</section>
+<section id="missing-record-check" class="level1">
+<h1>Missing Record Check</h1>
 <div class="cell">
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check which estimates are missing</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Go =</span> <span class="fu">is.na</span>(go_wp),</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Field_Goal =</span> <span class="fu">is.na</span>(fg_wp),</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Punt =</span> <span class="fu">is.na</span>(punt_wp),</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sort =</span> <span class="cn">TRUE</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Missing Go&quot;</span>, <span class="st">&quot;Missing Field Goal&quot;</span>, <span class="st">&quot;Missing Punt&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Missing Model Estimates&quot;</span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check which estimates are missing</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Go =</span> <span class="fu">is.na</span>(go_wp),</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Field_Goal =</span> <span class="fu">is.na</span>(fg_wp),</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">Missing_Punt =</span> <span class="fu">is.na</span>(punt_wp),</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">sort =</span> <span class="cn">TRUE</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Missing Go&quot;</span>, <span class="st">&quot;Missing Field Goal&quot;</span>, <span class="st">&quot;Missing Punt&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Patterns of Missing Model Estimates&quot;</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
-<caption>Missing Model Estimates</caption>
+<caption>Patterns of Missing Model Estimates</caption>
 <thead>
 <tr class="header">
 <th style="text-align: center;">Missing Go</th>
@@ -4579,16 +4977,16 @@ vertical-align: -.125em;
 </div>
 <details class="code-fold">
 <summary>Show Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Check missing play types</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Model_Decision <span class="sc">==</span> <span class="st">&quot;incomplete estimates&quot;</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Actual_Decision, play_type, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Actual Decision&quot;</span>, <span class="st">&quot;Play Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Fourth-Down Records with Incomplete Model Estimates&quot;</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fourth-Down Records with Incomplete Estimates</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>Fourth_Down <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Model_Decision <span class="sc">==</span> <span class="st">&quot;incomplete estimates&quot;</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(Actual_Decision, play_type, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;Actual Decision&quot;</span>, <span class="st">&quot;Play Type&quot;</span>, <span class="st">&quot;Records&quot;</span>),</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">align =</span> <span class="st">&quot;c&quot;</span>,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">format.args =</span> <span class="fu">list</span>(<span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>),</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">&quot;Fourth-Down Records with Incomplete Model Estimates&quot;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -4602,32 +5000,32 @@ vertical-align: -.125em;
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: center;">field goal attempt</td>
+<td style="text-align: center;">Field Goal Attempt</td>
 <td style="text-align: center;">field_goal</td>
 <td style="text-align: center;">8,661</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">going for it</td>
+<td style="text-align: center;">Going for It</td>
 <td style="text-align: center;">pass</td>
 <td style="text-align: center;">1,727</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">going for it</td>
+<td style="text-align: center;">Going for It</td>
 <td style="text-align: center;">run</td>
 <td style="text-align: center;">1,155</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">other</td>
+<td style="text-align: center;">Other</td>
 <td style="text-align: center;">no_play</td>
 <td style="text-align: center;">646</td>
 </tr>
 <tr class="odd">
-<td style="text-align: center;">punt</td>
+<td style="text-align: center;">Punt</td>
 <td style="text-align: center;">punt</td>
 <td style="text-align: center;">194</td>
 </tr>
 <tr class="even">
-<td style="text-align: center;">other</td>
+<td style="text-align: center;">Other</td>
 <td style="text-align: center;">qb_kneel</td>
 <td style="text-align: center;">24</td>
 </tr>
@@ -4635,8 +5033,10 @@ vertical-align: -.125em;
 </table>
 </div>
 </div>
+<p>Note: TRUE indicates a missing estimate; FALSE indicates an available estimate.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

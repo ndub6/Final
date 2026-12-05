@@ -98,8 +98,6 @@ if (file.exists("Fourth_Down.rds")) {
   # Download and filter only if the saved file does not exist
   Fourth_Down <- load_4th_pbp(seasons = 2015:2025) |>
     filter(down == 4)
-
-  saveRDS(Fourth_Down, "Fourth_Down.rds")
 }
 
 Fourth_Down <- Fourth_Down |>
@@ -144,6 +142,8 @@ Fourth_Down <- Fourth_Down |>
       TRUE ~ near(Actual_WP, Best_WP)
     )
   )
+
+saveRDS(Fourth_Down, "Fourth_Down.rds")
 ```
 
 # Exploratory Plots and Tables
