@@ -52,7 +52,7 @@ Comparisons were not adjusted for differences in game situations, and the estima
 
 Of the 45,978 fourth-down records from 2015–2025, 31,625 met the eligibility criteria for the overall agreement analysis. Coaches selected an option with the highest model-estimated win probability on 21,556 decisions, representing 68.2% agreement.
 
-Agreement generally increased over the study period. The reported annual agreement rate rose from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Agreement when the model recommended going for it also increased, from approximately 25% to 47%. These patterns indicate that fourth-down choices became more aligned with model recommendations over time, although coaches continued to decline many recommendations to go for it.
+Agreement generally increased over the study period. The reported annual agreement rate rose from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Agreement when the model recommended going for it also increased, from approximately 22% to 42%. These patterns indicate that fourth-down choices became more aligned with model recommendations over time, although coaches continued to decline many recommendations to go for it.
 
 ```{r}
 #| code-fold: true
