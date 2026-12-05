@@ -218,8 +218,8 @@ Go_Recommendations_Expanded <- Fourth_Down |>
     ),
 
     Field_Position = case_when(
-      between(yardline_100, 1, 20) ~ "Opponent 1–20",
-      between(yardline_100, 21, 50) ~ "Opponent 21–50",
+      between(yardline_100, 1, 20) ~ "Opp. 1–20",
+      between(yardline_100, 21, 50) ~ "Opp. 21–50",
       between(yardline_100, 51, 80) ~ "Own 20–49",
       between(yardline_100, 81, 99) ~ "Own 1–19",
       TRUE ~ NA_character_
@@ -228,8 +228,8 @@ Go_Recommendations_Expanded <- Fourth_Down |>
     Field_Position = factor(
       Field_Position,
       levels = c(
-        "Opponent 1–20",
-        "Opponent 21–50",
+        "Opp. 1–20",
+        "Opp. 21–50",
         "Own 20–49",
         "Own 1–19"
       )

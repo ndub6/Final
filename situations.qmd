@@ -61,8 +61,8 @@ Go_Recommendations_Expanded <- Fourth_Down |>
     ),
 
     Field_Position = case_when(
-      between(yardline_100, 1, 20) ~ "Opponent 1–20",
-      between(yardline_100, 21, 50) ~ "Opponent 21–50",
+      between(yardline_100, 1, 20) ~ "Opp. 1–20",
+      between(yardline_100, 21, 50) ~ "Opp. 21–50",
       between(yardline_100, 51, 80) ~ "Own 20–49",
       between(yardline_100, 81, 99) ~ "Own 1–19",
       TRUE ~ NA_character_
@@ -71,8 +71,8 @@ Go_Recommendations_Expanded <- Fourth_Down |>
     Field_Position = factor(
       Field_Position,
       levels = c(
-        "Opponent 1–20",
-        "Opponent 21–50",
+        "Opp. 1–20",
+        "Opp. 21–50",
         "Own 20–49",
         "Own 1–19"
       )
@@ -457,4 +457,4 @@ plotly::ggplotly(Strength_Plot, tooltip = "text")
 
 ## Summary 
 
-Teams were generally more likely to follow go-for-it recommendations when the model estimated a larger advantage over kicking. Recommendations with an advantage greater than five percentage points were followed on 75.9% of evaluated plays, compared with 28.5% for advantages of 0–0.5 percentage points. The relationship was not strictly increasing: agreement fell to 20.0% for advantages greater than 0.5–1 percentage point before rising across the remaining categories. These results suggest an association between recommendation strength and teams’ choices, although differences in game situations may contribute to the pattern.
+Teams were generally more likely to follow go-for-it recommendations when the model estimated a larger advantage over kicking. Recommendations with an advantage greater than five percentage points were followed on 75.9% of evaluated plays, compared with 28.5% for advantages of 0–0.5 percentage points. The relationship was not strictly increasing: agreement fell to 20.0% for advantages greater than 0.5 and up to 1 percentage point before rising across the remaining categories. These results suggest an association between recommendation strength and teams’ choices, although differences in game situations may contribute to the pattern.

@@ -207,25 +207,6 @@ Team_Change |>
     caption = "Teams with the Largest Decreases or Smallest Increases in Agreement"
   )
 
-# Five largest changes in either direction
-Team_Change |>
-  slice_max(abs(Change_PP), n = 5, with_ties = TRUE) |>
-  select(
-    posteam, Evaluated_Early, Evaluated_Recent,
-    Agreement_Percent_Early, Agreement_Percent_Recent, Change_PP
-  ) |>
-  knitr::kable(
-    col.names = c(
-      "Team", "Evaluated 2015–2017", "Evaluated 2023–2025",
-      "Agreement 2015–2017 (%)", "Agreement 2023–2025 (%)",
-      "Change (Percentage Points)"
-    ),
-    align = "c",
-    digits = c(0, 0, 0, 1, 1, 1),
-    format.args = list(big.mark = ","),
-    caption = "Teams with the Largest Absolute Changes in Agreement"
-  )
-
 Team_Change_Plot <- Team_Change |>
   filter(!is.na(Change_PP)) |>
   ggplot(

@@ -69,7 +69,7 @@ WP_Gap_Overall |>
 
 ## Summary
 
-Across all 31,625 evaluated decisions, the mean model-estimated gap was 0.41 percentage points, with a median of zero because most decisions agreed with the model. Among the 10,069 disagreements, the mean gap was 1.27 percentage points and the median was 0.83. The 90th percentile was 3.04 percentage points, while the largest gap was 16.85.
+Across all 31,625 evaluated decisions, the mean model-estimated gap was 0.41 percentage points, with a median of zero because most decisions agreed with the model. Among the 10,069 disagreements, the mean gap was 1.27 percentage points and the median was 0.83. Among disagreements, the 90th-percentile gap was 3.04 percentage points, and the maximum was 16.85 percentage points.
 
 # Did average gaps decrease over time?
 

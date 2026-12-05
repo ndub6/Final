@@ -47,7 +47,10 @@ Across the 2015–2025 seasons, teams agreed with a model-recommended option on 
 
 Of the 45,978 total fourth-down records, 14,353 were excluded because they had incomplete model estimates or an unclassified actual decision.
 
+# How did agreement vary by recommendation type over time?
+
 ```{r}
+# How did agreement vary by recommendation type over time?
 Recommendation_Agreement <- Fourth_Down |>
   filter(
     !is.na(Agreement),
@@ -144,7 +147,7 @@ plotly::ggplotly(Agreement_Plot)
 
 ## Summary
 
-Among evaluated fourth-down decisions, agreement with model recommendations increased from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.
+Among evaluated fourth-down decisions, agreement with model recommendations increased from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. It peaked at 72.4% in 2023 before declining slightly in 2024 and 2025. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.
 
 # Which model recommendation did coaches follow most often?
 
@@ -214,6 +217,7 @@ ggplot(
   ) +
   theme_minimal()
 ```
+Tied model recommendations were excluded from this comparison.
 
 ## Summary 
 
