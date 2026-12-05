@@ -6,7 +6,8 @@ embed-resources: true
 ---
 
 ```{r}
-#| include: false
+#| code-fold: true
+#| code-summary: "Show Code"
 library(nfl4th)
 library(nflreadr)
 library(dplyr)
@@ -54,6 +55,8 @@ Of the 45,978 fourth-down records from 2015–2025, 31,625 met the eligibility c
 Agreement generally increased over the study period. The reported annual agreement rate rose from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. Agreement when the model recommended going for it also increased, from approximately 25% to 47%. These patterns indicate that fourth-down choices became more aligned with model recommendations over time, although coaches continued to decline many recommendations to go for it.
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
 Recommendation_Agreement <- Fourth_Down |>
   filter(
     !is.na(Agreement),
@@ -125,12 +128,13 @@ Agreement_Plot <- ggplot(
 plotly::ggplotly(Agreement_Plot)
 ```
 
-
 ## Agreement by Model Recommendation
 
 Agreement differed substantially across recommendation types. Coaches followed recommendations to punt on 98.3% of evaluated decisions, compared with 58.5% for field goal attempts and 31.4% for going for it (Table 1). Thus, disagreement was concentrated among decisions where the model recommended attempting to gain a first down.
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
 # Calculate agreement rates by model recommendation
 Recommendation_Agreement <- Fourth_Down |>
   filter(
@@ -180,6 +184,8 @@ Among evaluated plays where the model recommended going for it, coaches declined
 The available alternatives differed by field position. Within the opponent’s 20-yard line, going for it was compared with attempting a field goal because punt estimates were unavailable. Elsewhere, both kicking options were included. Consequently, the percentages across these areas represent different sets of available model comparisons.
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
 Go_Recommendations_Expanded <- Fourth_Down |>
   filter(
     Actual_Decision %in% c(
@@ -269,10 +275,11 @@ Go_Declined_Summary |>
   )
 ```
 
-
 Score and time remaining were also associated with coaches’ choices. Among trailing teams, agreement with recommendations to go for it increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, agreement was substantially lower for teams that were tied or leading, at 13.5% and 22.2%, respectively. These results show that following recommendations to go for it was particularly common among teams trailing late in games.
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
 Go_Recommendations <- Fourth_Down |>
   filter(
     Model_Decision == "going for it",
@@ -367,12 +374,13 @@ Score_Time_Summary |>
   )
 ```
 
-
 ## Differences Among Teams
 
 The comparison of 2015–2017 with 2023–2025 showed higher agreement in the later period across teams in the reported analysis. Dallas recorded the largest reported increase, rising from 59.2% to 72.7%, a gain of 13.5 percentage points. The team comparisons indicate that the overall increase reflected changes across organizations, while the size of those changes varied.
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
 Team_Agreement <- Fourth_Down |>
   filter(
     season %in% c(2015:2017, 2023:2025),
@@ -440,7 +448,6 @@ Team_Agreement_Comparison |>
   )
 ```
 
-
 ## Estimated Win Probability Gaps
 
 Across eligible decisions, the average difference between the highest model-estimated win probability and the estimate for the actual choice was 0.41 percentage points. This average declined from 0.48 percentage points in 2015 to 0.33 in 2025. The highest annual average was 0.50 in 2016, and the lowest was 0.32 in 2024. Although the decline was not consistent every year, later seasons generally had smaller estimated gaps.
@@ -450,6 +457,8 @@ Among the 10,069 disagreements, the average gap was 1.27 percentage points, and 
 Disagreement-only gaps also decreased over time, from 1.36 percentage points in 2015 to 1.17 in 2025. Together with the increase in agreement, this suggests that coaches both disagreed less often and, when they disagreed, selected options closer to the model’s preferred option on average. These gaps describe model-estimated differences between choices, rather than observed changes in game outcomes.
 
 ```{r}
+#| code-fold: true
+#| code-summary: "Show code"
 WP_Differences <- Fourth_Down |>
   filter(!is.na(Agreement)) |>
   mutate(
@@ -528,7 +537,6 @@ Disagreement_Gap_Plot <- ggplot(
 
 plotly::ggplotly(Disagreement_Gap_Plot, tooltip = "text")
 ```
-
 
 # Conclusion
 

@@ -21,6 +21,8 @@ website:
 
 format:
   html:
+    code-fold: true
+    code-summary: "Show Code"
     theme:
       - simplex
       - brand

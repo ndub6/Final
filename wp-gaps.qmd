@@ -6,7 +6,6 @@ embed-resources: true
 ---
 
 ```{r}
-#| include: false
 library(nfl4th)
 library(nflreadr)
 library(dplyr)
