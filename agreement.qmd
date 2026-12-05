@@ -16,6 +16,31 @@ library(knitr)
 Fourth_Down <- readRDS("Fourth_Down.rds")
 ```
 
+# How frequently do teams’ fourth-down decisions agree with model recommendations?
+
+```{r}
+# How frequently do teams’ fourth-down decisions agree with model recommendations?
+Fourth_Down |>
+  summarise(
+    Total_Records = n(),
+    Eligible_Decisions = sum(!is.na(Agreement)),
+    Agreements = sum(Agreement, na.rm = TRUE),
+    Agreement_Percent = 100 * mean(Agreement, na.rm = TRUE)
+  ) |>
+  knitr::kable(
+    col.names = c(
+      "Total Records",
+      "Eligible Decisions",
+      "Agreements",
+      "Agreement (%)"
+    ),
+    digits = c(0, 0, 0, 1),
+    format.args = list(big.mark = ","),
+    align = "c",
+    caption = "Overall Fourth-Down Agreement with Model Recommendations (2015–2025)"
+  )
+```
+
 ## Summary
 
 Across the 2015–2025 seasons, teams agreed with a model-recommended option on 21,556 of 31,625 eligible fourth-down decisions (68.2%). They chose another option on 31.8% of eligible decisions.
