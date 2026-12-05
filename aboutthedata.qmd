@@ -9,7 +9,7 @@ embed-resources: true
 
 One row represents a recorded fourth-down play from the 2015–2025 NFL seasons, including records later excluded because they had incomplete model estimates or a play type classified as “other.” Both regular-season and postseason games are included. A record in this starting dataset does not necessarily represent an eligible decision in the agreement analysis.
 
-The underlying play-by-play data come from the nflverse play-by-play releases. The analysis uses nfl4th::load_4th_pbp() to load play-by-play records and calculate fourth-down estimates. Variable descriptions are available in the nflreadr play-by-play data dictionary. The nfl4th model overview explains the decision comparisons, and the model output documentation defines the estimated probabilities.
+The underlying play-by-play data come from the \[nflve\]((https://github.com/nflverse/nflverse-data/releases/tag/pbp)[r](https://github.com/nflverse/nflverse-data/releases/tag/pbp)\[se play-by-play releases\]((https://github.com/nflverse/nflverse-data/releases/tag/pbp). The analysis uses [nfl4th::load_4th_pbp()](https://www.nfl4th.com/reference/load_4th_pbp.html) to load play-by-play records and calculate fourth-down estimates. Variable descriptions are available in the [nflreadr play-by-play data dictionary](https://nflreadr.nflverse.com/articles/dictionary_pbp.html). The [nfl4th model overview](https://www.nfl4th.com/articles/nfl4th.html) explains the decision comparisons, and the model output documentation defines the estimated probabilities.
 
 ## Key Variables
 
@@ -60,7 +60,7 @@ Key_Variables |>
 
 The three option-specific win probabilities use a 0–1 scale. For example, a win probability of 0.60 represents an estimated 60% chance of winning. A difference of 0.01 equals one percentage point. For example, going for it at 0.60 versus a best kicking estimate of 0.58 gives a 2-percentage-point advantage. Missing estimates are recorded as NA.
 
-The preparation code below creates Actual_Decision, Best_WP, Number_Best, Model_Decision, Actual_WP, and Agreement. Best_WP is the highest of the three option estimates when all are available; Actual_WP is the estimate for the observed choice. Number_Best counts approximately tied best options, and Agreement indicates whether the observed choice is among them. Ineligible records have missing agreement values. Estimated win probability gaps are calculated as 100 * (Best_WP - Actual_WP) and reported in percentage points.
+The preparation code below creates Actual_Decision, Best_WP, Number_Best, Model_Decision, Actual_WP, and Agreement. Best_WP is the highest of the three option estimates when all are available; Actual_WP is the estimate for the observed choice. Number_Best counts approximately tied best options, and Agreement indicates whether the observed choice is among them. Ineligible records have missing agreement values. Estimated win probability gaps are calculated as 100 \* (Best_WP - Actual_WP) and reported in percentage points.
 
 # Data Preparation
 
@@ -72,14 +72,13 @@ For each eligible decision, the model recommendation was defined as the option w
 
 The field-position and distance analysis examined plays where going for it had a higher model-estimated win probability than the comparison options. Declining meant choosing a punt or field goal attempt instead. Decisions were grouped by yards needed for a first down (1, 2–3, 4–5, 6–10, and 11+ yards) and field position (opponent’s 1–20, opponent’s 21–50, own 20–49, and own 1–19). Decline percentages and counts of alternative choices were summarized for each combination. Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. In other words, the opponent’s 1–20-yard category used a two-option comparison, while the remaining categories used a three-option comparison. This expanded eligibility applied only to the field-position and distance analysis.
 
-Additional analyses grouped go-for-it recommendations by score status—trailing, tied, or leading—and time remaining: first half, third quarter, fourth quarter with more than five minutes remaining, and the final five minutes. These comparisons excluded overtime and records missing score differential or time remaining. Recommendation strength was measured using go_boost, the model-estimated advantage of going for it over the best kicking option, expressed in percentage points. Positive, finite values were grouped into intervals of 0–0.5, >0.5–1, >1–2, >2–3, >3–5, and >5 percentage points, and the percentage followed was calculated within each interval.
+Additional analyses grouped go-for-it recommendations by score status—trailing, tied, or leading—and time remaining: first half, third quarter, fourth quarter with more than five minutes remaining, and the final five minutes. These comparisons excluded overtime and records missing score differential or time remaining. Recommendation strength was measured using go_boost, the model-estimated advantage of going for it over the best kicking option, expressed in percentage points. Positive, finite values were grouped into intervals of 0–0.5, \>0.5–1, \>1–2, \>2–3, \>3–5, and \>5 percentage points, and the percentage followed was calculated within each interval.
 
 Team comparisons included overall agreement rankings and annual agreement percentages. Changes over time were also assessed by comparing pooled agreement in 2015–2017 with pooled agreement in 2023–2025. Three-season periods increased the number of evaluated decisions per team and reduced the influence of individual seasons. Change was expressed as the recent-period percentage minus the early-period percentage.
 
 The mean, median, 90th percentile, and maximum gap were summarized for all eligible decisions and for disagreements only. Seasonal means were calculated for both groups to describe changes in the frequency and size of differences from model recommendations.
 
 Comparisons were not adjusted for differences in game situations, and the estimated gaps were interpreted as model-based comparisons rather than observed changes in game outcomes.
-
 
 ```{r}
 library(nfl4th)
@@ -147,7 +146,6 @@ Fourth_Down <- Fourth_Down |>
   )
 ```
 
-
 # Exploratory Plots and Tables
 
 ## Available Fourth-Down Records in Each Season (Before Exclusion)
@@ -187,6 +185,7 @@ Fourth_Down |>
 ```
 
 ### Explanation
+
 This plot describes the number of fourth-down records available in each season before the agreement-analysis exclusions. Differences in counts may reflect the number of games, fourth-down opportunities, or data coverage. They do not indicate changes in agreement with the model.
 
 ## Yards Needed for a First-Down (Before Exclusion)
@@ -229,7 +228,7 @@ Fourth_Down |>
 
 ### Explanation
 
-The histogram shows the distribution of yards needed for a first down across all fourth-down records before exclusion.  It provides context for the distances teams faced when making fourth-down decisions.
+The histogram shows the distribution of yards needed for a first down across all fourth-down records before exclusion. It provides context for the distances teams faced when making fourth-down decisions.
 
 ## Actual Decisions of Fourth-Down Records by Play Type
 
@@ -297,10 +296,10 @@ Fourth_Down |>
     col.names = c("Missing Go", "Missing Field Goal", "Missing Punt", "Records"),
     align = "c",
     format.args = list(big.mark = ","),
-    caption = "Missing Model Estimates"
+    caption = "Patterns of Missing Model Estimates"
   )
 
-# Check missing play types
+# Fourth-Down Records with Incomplete Estimates
 Fourth_Down |>
   filter(Model_Decision == "incomplete estimates") |>
   count(Actual_Decision, play_type, sort = TRUE) |>
@@ -310,22 +309,6 @@ Fourth_Down |>
     format.args = list(big.mark = ","),
     caption = "Fourth-Down Records with Incomplete Model Estimates"
   )
-
-# Missing model estimates
-Fourth_Down |>
-  summarise(
-    Records = n(),
-    Missing_Go = sum(is.na(go_wp)),
-    Missing_Field_Goal = sum(is.na(fg_wp)),
-    Missing_Punt = sum(is.na(punt_wp))
-  ) |>
-  knitr::kable(
-    col.names = c(
-      "Total Records", "Missing Go",
-      "Missing Field Goal", "Missing Punt"
-    ),
-    align = "c",
-    format.args = list(big.mark = ","),
-    caption = "Missing Model Estimates"
-  )
 ```
+
+Note: TRUE indicates a missing estimate; FALSE indicates an available estimate.
