@@ -88,9 +88,7 @@ plotly::ggplotly(Recommendation_Plot)
 
 ## Summary
 
-Agreement differed substantially by the model-recommended option. Teams almost always punted when the model recommended punting and usually attempted a field goal when it recommended one. In contrast, teams went for it on approximately 25% of evaluated plays where the model recommended doing so in 2015, increasing to approximately 47% in 2025. Despite this increase, teams still chose another option on more than half of such plays in 2025.
-
-Agreement differed substantially by the model-recommended option. Teams followed punt recommendations approximately 97–99% of the time and field goal recommendations approximately 78–87% of the time. Agreement with go-for-it recommendations increased from approximately 25% in 2015 to 47% in 2025, a rise of about 22 percentage points. Despite this increase, teams still chose another option on more than half of evaluated go-for-it recommendations in 2025.
+Agreement differed substantially by the model-recommended option. Teams followed punt recommendations approximately 97–99% of the time and field goal recommendations approximately 46–66% of the time. Agreement with go-for-it recommendations increased from approximately 22% in 2015 to 42% in 2025, a rise of about 20 percentage points. Despite this increase, teams still chose another option on more than half of evaluated go-for-it recommendations in 2025.
 
 # How has agreement changed over time?
 

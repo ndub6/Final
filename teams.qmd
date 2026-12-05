@@ -265,6 +265,7 @@ Team_Agreement <- Fourth_Down |>
     !is.na(posteam),
     !is.na(Best_WP),
     !is.na(Actual_WP),
+    !is.na(Agreement),
     Actual_Decision %in% c(
       "going for it", "field goal attempt", "punt"
     )
@@ -276,8 +277,7 @@ Team_Agreement <- Fourth_Down |>
       posteam %in% c("STL", "LA", "LAR") ~ "LA",
       TRUE ~ posteam
     ),
-    Period = if_else(season <= 2017, "Early", "Recent"),
-    Agreement = Actual_WP == Best_WP
+    Period = if_else(season <= 2017, "Early", "Recent")
   ) |>
   group_by(Team, Period) |>
   summarise(

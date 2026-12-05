@@ -376,7 +376,7 @@ Score_Time_Summary |>
 
 ## Differences Among Teams
 
-The comparison of 2015–2017 with 2023–2025 showed higher agreement in the later period across teams in the reported analysis. Dallas recorded the largest reported increase, rising from 59.2% to 72.7%, a gain of 13.5 percentage points. The team comparisons indicate that the overall increase reflected changes across organizations, while the size of those changes varied.
+Agreement increased for 31 of 32 teams between 2015–2017 and 2023–2025. The New York Giants recorded the largest increase, rising from 56.9% to 74.4%, a gain of 17.5 percentage points. Dallas followed, increasing from 57.7% to 72.1%. The Rams were the only team with a decrease, falling from 66.6% to 65.4%. These comparisons were not adjusted for differences in game situations.
 
 ```{r}
 #| code-fold: true
@@ -387,6 +387,7 @@ Team_Agreement <- Fourth_Down |>
     !is.na(posteam),
     !is.na(Best_WP),
     !is.na(Actual_WP),
+    !is.na(Agreement),
     Actual_Decision %in% c(
       "going for it", "field goal attempt", "punt"
     )
@@ -398,8 +399,7 @@ Team_Agreement <- Fourth_Down |>
       posteam %in% c("STL", "LA", "LAR") ~ "LA",
       TRUE ~ posteam
     ),
-    Period = if_else(season <= 2017, "Early", "Recent"),
-    Agreement = Actual_WP == Best_WP
+    Period = if_else(season <= 2017, "Early", "Recent")
   ) |>
   group_by(Team, Period) |>
   summarise(

@@ -8,7 +8,7 @@ website:
     left:
       - href: index.qmd
         text: "Report"
-      - href: methods.qmd
+      - href: aboutthedata.qmd
         text: "About the Data"
       - href: agreement.qmd
         text: "Overall Agreement and Trends"
