@@ -217,14 +217,14 @@ Team_Change_Plot <- Team_Change |>
       y = Change_PP,
       text = paste0(
         "Team: ", posteam,
-        "<br>2015–2017 agreement: ",
+        "<br>2015–2017 Agreement: ",
         round(Agreement_Percent_Early, 1), "%",
         "<br>Evaluated: ", Evaluated_Early,
-        "<br>2023–2025 agreement: ",
+        "<br>2023–2025 Agreement: ",
         round(Agreement_Percent_Recent, 1), "%",
         "<br>Evaluated: ", Evaluated_Recent,
         "<br>Change: ", round(Change_PP, 1),
-        " percentage points"
+        " Percentage Points"
       )
     )
   ) +
@@ -234,7 +234,7 @@ Team_Change_Plot <- Team_Change |>
   labs(
     title = "Which Teams Changed Their Agreement Most?",
     x = "Team",
-    y = "Change in agreement (percentage points)"
+    y = "Change in Agreement (Percentage Points)"
   ) +
   theme_minimal()
 

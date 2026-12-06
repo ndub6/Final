@@ -35,7 +35,7 @@ WP_Gap_Overall <- bind_rows(
       Percentile_90 = quantile(WP_Gap, 0.90),
       Maximum_Gap = max(WP_Gap)
     ) |>
-    mutate(Group = "All evaluated decisions", .before = 1),
+    mutate(Group = "All Evaluated Decisions", .before = 1),
   
   WP_Differences |>
     filter(!Agreement) |>
@@ -46,7 +46,7 @@ WP_Gap_Overall <- bind_rows(
       Percentile_90 = quantile(WP_Gap, 0.90),
       Maximum_Gap = max(WP_Gap)
     ) |>
-    mutate(Group = "Disagreements only", .before = 1)
+    mutate(Group = "Disagreements Only", .before = 1)
 )
 
 # Formatted table for the report
@@ -112,12 +112,12 @@ Gap_Plot <- ggplot(
     group = 1,
     text = paste0(
       "Season: ", season,
-      "<br>Evaluated decisions: ",
+      "<br>Evaluated Decisions: ",
       format(Evaluated, big.mark = ",", trim = TRUE),
       "<br>Disagreements: ",
       format(Disagreements, big.mark = ",", trim = TRUE),
-      "<br>Mean estimated gap: ",
-      round(Mean_Gap_All, 2), " percentage points"
+      "<br>Mean Estimated Gap: ",
+      round(Mean_Gap_All, 2), " Percentage Points"
     )
   )
 ) +
@@ -127,7 +127,7 @@ Gap_Plot <- ggplot(
   labs(
     title = "Model-Estimated Win-Probability Gap by Season",
     x = "Season",
-    y = "Mean estimated win-probability gap (percentage points)"
+    y = "Mean Estimated Win-Probability Gap (Percentage Points)"
   ) +
   theme_minimal()
 
@@ -165,9 +165,9 @@ Disagreement_Gap_Plot <- ggplot(
     text = paste0(
       "Season: ", season,
       "<br>Disagreements: ", Disagreements,
-      "<br>Average gap: ",
+      "<br>Average Gap: ",
       round(Mean_Gap_Disagreements, 2),
-      " percentage points"
+      " Percentage Points"
     )
   )
 ) +
@@ -178,7 +178,7 @@ Disagreement_Gap_Plot <- ggplot(
   labs(
     title = "Did Fourth-Down Disagreements Become Smaller?",
     x = "Season",
-    y = "Estimated win-probability gap (percentage points)"
+    y = "Estimated Win-Probability Gap (Percentage Points)"
   ) +
   theme_minimal()
 

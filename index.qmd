@@ -103,8 +103,8 @@ Agreement_Plot <- ggplot(
   Season_Agreement,
   aes(x = season, y = Agreement_Percent)
 ) +
-  geom_line(color = "RED", linewidth = 1) +
-  geom_point(color = "RED", size = 2) +
+  geom_line(color = "red", linewidth = 1) +
+  geom_point(color = "red", size = 2) +
   scale_x_continuous(breaks = 2015:2025) +
   scale_y_continuous(
     limits = c(0, 100),
@@ -472,12 +472,12 @@ Gap_Plot <- ggplot(
     group = 1,
     text = paste0(
       "Season: ", season,
-      "<br>Evaluated decisions: ",
+      "<br>Evaluated Decisions: ",
       format(Evaluated, big.mark = ",", trim = TRUE),
       "<br>Disagreements: ",
       format(Disagreements, big.mark = ",", trim = TRUE),
-      "<br>Mean estimated gap: ",
-      round(Mean_Gap_All, 2), " percentage points"
+      "<br>Mean Estimated Gap: ",
+      round(Mean_Gap_All, 2), " Percentage Points"
     )
   )
 ) +
@@ -501,9 +501,9 @@ Disagreement_Gap_Plot <- ggplot(
     text = paste0(
       "Season: ", season,
       "<br>Disagreements: ", Disagreements,
-      "<br>Average gap: ",
+      "<br>Average Gap: ",
       round(Mean_Gap_Disagreements, 2),
-      " percentage points"
+      " Percentage Points"
     )
   )
 ) +
