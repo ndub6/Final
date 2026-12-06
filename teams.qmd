@@ -187,7 +187,7 @@ Team_Change |>
     align = "c",
     digits = c(0, 0, 0, 1, 1, 1),
     format.args = list(big.mark = ","),
-    caption = "Teams with the Largest Increases in Agreement"
+    caption = "Top 5 Teams with the Largest Increases in Agreement"
   )
 
 # Five largest decreases, or smallest increases if none declined
@@ -206,7 +206,7 @@ Team_Change |>
     align = "c",
     digits = c(0, 0, 0, 1, 1, 1),
     format.args = list(big.mark = ","),
-    caption = "Teams with the Largest Decreases or Smallest Increases in Agreement"
+    caption = "Top 5 Teams with the Largest Decreases or Smallest Increases in Agreement"
   )
 
 Team_Change_Plot <- Team_Change |>
@@ -228,12 +228,11 @@ Team_Change_Plot <- Team_Change |>
       )
     )
   ) +
-  geom_col(fill = "#013369") +
-  geom_hline(yintercept = 0, color = "gray40") +
+  geom_col(fill = "red") +
+  geom_hline(yintercept = 0, color = "black") +
   coord_flip() +
   labs(
     title = "Which Teams Changed Their Agreement Most?",
-    subtitle = "2023–2025 compared with 2015–2017",
     x = "Team",
     y = "Change in agreement (percentage points)"
   ) +

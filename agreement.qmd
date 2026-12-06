@@ -83,7 +83,7 @@ Recommendation_Plot <- ggplot(
     title = "Did Teams Follow Fourth-Down Recommendations?",
     x = "Season",
     y = "Decisions Agreeing with the Model",
-    color = "Model recommendation"
+    color = "Model Recommendation"
   ) +
   theme_minimal()
 
@@ -198,7 +198,7 @@ ggplot(
     y = Agreement_Percent
   )
 ) +
-  geom_col(fill = "steelblue", width = 0.65) +
+  geom_col(fill = "red", width = 0.65) +
   geom_text(
     aes(label = sprintf("%.1f%%", Agreement_Percent)),
     hjust = -0.15

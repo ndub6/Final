@@ -130,8 +130,8 @@ Declined_Plot <- ggplot(
 ) +
   geom_tile(color = "white") +
   scale_fill_gradient(
-    low = "#fff5f0",
-    high = "#99000d",
+    low = "lightpink",
+    high = "darkred",
     limits = c(0, 100),
     name = "Declined (%)"
   ) +
@@ -276,9 +276,9 @@ Score_Time_Plot <- ggplot(
   ) +
   scale_fill_manual(
     values = c(
-      "Trailing" = "#D55E00",
-      "Tied" = "#777777",
-      "Leading" = "#0072B2"
+      "Trailing" = "red",
+      "Tied" = "darkgrey",
+      "Leading" = "steelblue"
     )
   ) +
   labs(
@@ -352,8 +352,8 @@ Alternative_Plot <- ggplot(
   geom_col() +
   scale_fill_manual(
     values = c(
-      "field goal attempt" = "#D55E00",
-      "punt" = "#0072B2"
+      "field goal attempt" = "red3",
+      "punt" = "steelblue"
     )
   ) +
   scale_y_continuous(
@@ -439,7 +439,7 @@ Strength_Plot <- ggplot(
     )
   )
 ) +
-  geom_col(fill = "#013369") +
+  geom_col(fill = "red") +
   scale_y_continuous(
     limits = c(0, 100),
     labels = function(x) paste0(x, "%")

@@ -121,12 +121,11 @@ Gap_Plot <- ggplot(
     )
   )
 ) +
-  geom_line(color = "steelblue", linewidth = 1) +
-  geom_point(color = "steelblue", size = 2) +
+  geom_line(color = "red", linewidth = 1) +
+  geom_point(color = "red", size = 2) +
   scale_x_continuous(breaks = 2015:2025) +
   labs(
     title = "Model-Estimated Win-Probability Gap by Season",
-    subtitle = "Average across evaluated fourth-down decisions",
     x = "Season",
     y = "Mean estimated win-probability gap (percentage points)"
   ) +
@@ -172,13 +171,12 @@ Disagreement_Gap_Plot <- ggplot(
     )
   )
 ) +
-  geom_line(color = "#013369", linewidth = 1, group = 1) +
-  geom_point(color = "#013369", size = 2) +
+  geom_line(color = "red", linewidth = 1, group = 1) +
+  geom_point(color = "red", size = 2) +
   scale_x_continuous(breaks = 2015:2025) +
   expand_limits(y = 0) +
   labs(
     title = "Did Fourth-Down Disagreements Become Smaller?",
-    subtitle = "Average model-estimated gap among disagreements only",
     x = "Season",
     y = "Estimated win-probability gap (percentage points)"
   ) +

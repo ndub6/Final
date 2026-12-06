@@ -11,6 +11,8 @@ One row represents a recorded fourth-down play from the 2015–2025 NFL seasons,
 
 The play-by-play data come from the [nflverse play-by-play data](https://github.com/nflverse/nflverse-data/releases/tag/pbp). The analysis uses [nfl4th::load_4th_pbp()](https://www.nfl4th.com/reference/load_4th_pbp.html) to load play-by-play records and calculate fourth-down estimates. Variable descriptions are available in the [nflreadr play-by-play data dictionary](https://nflreadr.nflverse.com/articles/dictionary_pbp.html). The [nfl4th model overview](https://www.nfl4th.com/articles/nfl4th.html) explains the decision comparisons and the model output documentation defines the estimated probabilities.
 
+The dataset was saved as Fourth_Down.rds on December 5, 2026, and loaded across the website’s analysis pages to use a consistent dataset without downloading the data again.
+
 ## Key Variables
 
 ```{r}
@@ -66,7 +68,7 @@ The preparation code below creates Actual_Decision, Best_WP, Number_Best, Model_
 
 The analysis used NFL play-by-play data with fourth-down model estimates for the 2015–2025 seasons, accessed through the nflreadr and nfl4th R packages. The nfl4th package has some caveats, as it does not account for team-specific strengths beyond point spread and over/under, predicts late 4th & 8-10 attempts to convert more often as of 2020, and omits blocked field goal return touchdowns.
 
-Play-by-play records were restricted to fourth-down situations. Both regular-season and postseason games were included. Actual decisions were classified based on the recorded play type. Runs and passes were classified as going for it, field goals as field goal attempts, and punts as punts. All remaining play types were classified as “other.” Records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting. 
+Play-by-play records were restricted to fourth-down situations. Both regular-season and postseason games were included. Actual decisions were classified based on the recorded play type. Runs and passes were classified as going for it, field goals as field goal attempts, and punts as punts. All remaining play types were classified as “other.” Records were checked for missing model-estimated win probabilities for going for it, attempting a field goal, and punting.
 
 Of the 45,978 fourth-down records, 1,946 records had complete estimates but were classified as “other” and 12,407 had incomplete estimates. Of these records, 11,759 were missing only the punt estimate and 648 were missing all three estimates. The final agreement analysis included 31,625 eligible decisions.
 
@@ -78,7 +80,7 @@ Additional analyses grouped go-for-it recommendations by score status (trailing,
 
 Team comparisons included overall agreement rankings and annual agreement percentages. Changes over time were also assessed by comparing pooled agreement in 2015–2017 with pooled agreement in 2023–2025. Three-season periods increased the number of evaluated decisions per team and reduced the influence of individual seasons. Change was expressed as the recent-period percentage minus the early-period percentage.
 
-The estimated win probability gap was calculated as 100 times the difference between the highest model estimate and the estimate for the actual choice, yielding percentage points. The mean, median, 90th percentile, and maximum were summarized for all eligible decisions and for disagreements only. Seasonal means were calculated for all eligible decisions and disagreements only to describe changes in average estimated gaps over time. 
+The estimated win probability gap was calculated as 100 times the difference between the highest model estimate and the estimate for the actual choice, yielding percentage points. The mean, median, 90th percentile, and maximum were summarized for all eligible decisions and for disagreements only. Seasonal means were calculated for all eligible decisions and disagreements only to describe changes in average estimated gaps over time.
 
 Comparisons were not adjusted for differences in game situations, and the estimated gaps were interpreted as model-based comparisons rather than observed changes in game outcomes.
 
@@ -175,7 +177,7 @@ Fourth_Down |>
     )
   ) |>
   ggplot(aes(x = season, y = Records)) +
-  geom_col(fill = "#246A8D", width = 0.75) +
+  geom_col(fill = "red", width = 0.75) +
   facet_wrap(~ Game_Type, ncol = 1, scales = "free_y") +
   scale_x_continuous(breaks = 2015:2025) +
   scale_y_continuous(
@@ -217,7 +219,7 @@ Fourth_Down |>
   geom_histogram(
     binwidth = 1,
     boundary = 0.5,
-    fill = "#246A8D",
+    fill = "red",
     color = "white"
   ) +
   scale_y_continuous(labels = scales::label_comma()) +
@@ -256,14 +258,21 @@ Fourth_Down |>
 
 Fourth_Down |>
   mutate(
-    Play_Type = if_else(is.na(play_type), "Missing", play_type)
+    Play_Type = if_else(is.na(play_type), "Missing", play_type),
+    Actual_Decision = recode(
+      Actual_Decision,
+      "going for it" = "Going for It",
+      "field goal attempt" = "Field Goal Attempt",
+      "punt" = "Punt",
+      "other" = "Other"
+    )
   ) |>
   count(Actual_Decision, Play_Type, name = "Records") |>
   ggplot(aes(
     x = Records,
     y = reorder(Play_Type, Records)
   )) +
-  geom_col(fill = "#246A8D") +
+  geom_col(fill = "red") +
   facet_wrap(
     ~ Actual_Decision,
     ncol = 1,

@@ -82,7 +82,7 @@ Recommendation_Plot <- ggplot(
     title = "Did Teams Follow Fourth-Down Recommendations?",
     x = "Season",
     y = "Decisions Agreeing with the Model",
-    color = "Model recommendation"
+    color = "Model Recommendation"
   ) +
   theme_minimal()
 
@@ -125,8 +125,6 @@ plotly::ggplotly(Agreement_Plot)
 Agreement differed substantially across recommendation types. Teams followed recommendations to punt on 98.3% of evaluated recommendations, compared with 58.5% for field goal recommendations and 31.4% for go-for-it recommendations. Disagreement was concentrated among decisions where the model recommended going for it. 
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show code"
 # Calculate agreement rates by model recommendation
 Recommendation_Agreement <- Fourth_Down |>
   filter(
@@ -165,7 +163,7 @@ Recommendation_Agreement |>
       "Times Followed",
       "Agreement (%)"
     ),
-    caption = "Coach Agreement by Model Recommendation"
+    caption = "Team Agreement by Model Recommendation"
   )
 ```
 
@@ -176,8 +174,6 @@ Among evaluated plays where the model recommended going for it, teams declined m
 Within the opponent’s 20-yard line, going for it was compared with attempting a field goal because punt estimates were unavailable. Otherwise, both kicking options were included. Due to this, the percentages across these areas represent different comparison criteria.
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show code"
 Go_Recommendations_Expanded <- Fourth_Down |>
   filter(
     Actual_Decision %in% c(
@@ -267,7 +263,7 @@ Go_Declined_Summary |>
   )
 ```
 
-Score and time remaining were also associated with coaches’ choices. Among trailing teams, agreement with recommendations to go for it increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, agreement was substantially lower for teams that were tied or leading, at 13.5% and 22.2%, respectively. These results show that following recommendations to go for it was particularly common among teams trailing late in games.
+Score and time remaining were also associated with teams’ choices. Among trailing teams, agreement with recommendations to go for it increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, agreement was substantially lower for teams that were tied or leading, at 13.5% and 22.2%, respectively. These results show that following recommendations to go for it was particularly common among teams trailing late in games.
 
 ```{r}
 #| code-fold: true
@@ -371,8 +367,6 @@ Score_Time_Summary |>
 Agreement increased for 31 of 32 teams between 2015–2017 and 2023–2025. The New York Giants recorded the largest increase, rising from 56.9% to 74.4%, a gain of 17.5 percentage points. Dallas followed, increasing from 57.7% to 72.1%. The Rams were the only team with a decrease, falling from 66.6% to 65.4%. These comparisons were not adjusted for differences in game situations.
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show code"
 Team_Agreement <- Fourth_Down |>
   filter(
     season %in% c(2015:2017, 2023:2025),
@@ -450,8 +444,6 @@ Among the 10,069 disagreements, the average gap was 1.27 percentage points, and 
 Disagreement-only gaps also decreased over time, from 1.36 percentage points in 2015 to 1.17 in 2025. Together with the increase in agreement, this suggests that teams both disagreed less often and, when they disagreed, selected options closer to the model’s highest estimate on average. These gaps describe model-estimated differences between choices, rather than observed changes in game outcomes.
 
 ```{r}
-#| code-fold: true
-#| code-summary: "Show code"
 WP_Differences <- Fourth_Down |>
   filter(!is.na(Agreement)) |>
   mutate(
@@ -489,14 +481,13 @@ Gap_Plot <- ggplot(
     )
   )
 ) +
-  geom_line(color = "steelblue", linewidth = 1) +
-  geom_point(color = "steelblue", size = 2) +
+  geom_line(color = "red", linewidth = 1) +
+  geom_point(color = "red", size = 2) +
   scale_x_continuous(breaks = 2015:2025) +
   labs(
     title = "Model-Estimated Win-Probability Gap by Season",
-    subtitle = "Average across evaluated fourth-down decisions",
     x = "Season",
-    y = "Mean estimated win-probability gap (percentage points)"
+    y = "Mean Estimated Win-Probability Gap (Percentage Points)"
   ) +
   theme_minimal()
 
@@ -516,15 +507,14 @@ Disagreement_Gap_Plot <- ggplot(
     )
   )
 ) +
-  geom_line(color = "#013369", linewidth = 1, group = 1) +
-  geom_point(color = "#013369", size = 2) +
+  geom_line(color = "red", linewidth = 1, group = 1) +
+  geom_point(color = "red", size = 2) +
   scale_x_continuous(breaks = 2015:2025) +
   expand_limits(y = 0) +
   labs(
     title = "Did Fourth-Down Disagreements Become Smaller?",
-    subtitle = "Average model-estimated gap among disagreements only",
     x = "Season",
-    y = "Estimated win-probability gap (percentage points)"
+    y = "Estimated Win-Probability Gap (Percentage Points)"
   ) +
   theme_minimal()
 
