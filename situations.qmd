@@ -147,11 +147,11 @@ Declined_Plot <- ggplot(
 plotly::ggplotly(Declined_Plot, tooltip = "text")
 ```
 
-## Summary 
+## Explanation 
 
 Teams declined go-for-it recommendations more frequently in their own territory. Inside their own 20-yard line, teams declined approximately 89–93% of recommendations when needing 1–10 yards. With one yard needed, decline rates were 17.5% in the opponent’s 1–20, 12.1% in the opponent’s 21–50, 62.5% between their own 20 and 49, and 89.2% inside their own 20. Between the opponent’s 21- and 50-yard lines, decline rates increased with distance through 6–10 yards, reaching 76.3%. Within the opponent’s 20, the decline rate peaked at 75.5% for 4–5 yards needed. Across all four field-position groups, decline rates were lower for 11+ yards than for 6–10 yards. All declined recommendations in teams’ own territory resulted in punts, while those within the opponent’s 20 resulted in field goal attempts.
 
-Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. Elsewhere, all three options were compared, so the recommendation criteria differ across these areas. These descriptive patterns do not account for differences in score or time remaining.
+Within the opponent’s 20-yard line, going for it was compared only with attempting a field goal because punt estimates were unavailable. Otherwise, all three options were compared, so the recommendation criteria differed across these areas. These descriptive patterns do not account for differences in score or time remaining.
 
 # Did teams follow go-for-it recommendations more often when trailing late in games?
 
@@ -293,9 +293,9 @@ Score_Time_Plot <- ggplot(
 plotly::ggplotly(Score_Time_Plot, tooltip = "text")
 ```
 
-## Summary
+## Explanation
 
-Teams followed go-for-it recommendations more often when trailing late in games. Among trailing teams, agreement increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, tied and leading teams followed recommendations only 13.5% and 22.2% of the time, respectively. This pattern suggests that score status and time remaining were jointly associated with following go-for-it recommendations among eligible plays.
+Teams followed go-for-it recommendations more often when trailing late in games. Among trailing teams, agreement increased from 22.7% in the first half to 40.0% earlier in the fourth quarter and 85.0% in the final five minutes. During the final five minutes, tied and leading teams followed recommendations only 13.5% and 22.2% of the time, respectively. This pattern suggests that score status and time remaining were associated with following go-for-it recommendations among eligible plays.
 
 # When teams declined a go-for-it recommendation, did they punt or attempt a field goal?
 
@@ -372,7 +372,7 @@ Alternative_Plot <- ggplot(
 plotly::ggplotly(Alternative_Plot, tooltip = "text")
 ```
 
-## Summary
+## Explanation
 
 When teams declined a model recommendation to go for it, they punted on 8,197 of 8,743 evaluated plays (93.8%) and attempted a field goal on 546 plays (6.2%). Punting was the more common alternative in every season from 2015 through 2025, accounting for approximately 91%–95% of declined recommendations annually. The distribution varied modestly from year to year without a clear sustained trend. These results apply to eligible plays with complete model estimates.
 
@@ -455,6 +455,6 @@ Strength_Plot <- ggplot(
 plotly::ggplotly(Strength_Plot, tooltip = "text")
 ```
 
-## Summary 
+## Explanation 
 
-Teams were generally more likely to follow go-for-it recommendations when the model estimated a larger advantage over kicking. Recommendations with an advantage greater than five percentage points were followed on 75.9% of evaluated plays, compared with 28.5% for advantages of 0–0.5 percentage points. The relationship was not strictly increasing: agreement fell to 20.0% for advantages greater than 0.5 and up to 1 percentage point before rising across the remaining categories. These results suggest an association between recommendation strength and teams’ choices, although differences in game situations may contribute to the pattern.
+Teams were generally more likely to follow go-for-it recommendations when the model estimated a larger advantage over kicking. Recommendations with an advantage greater than five percentage points were followed on 75.9% of evaluated plays, compared with 28.5% for advantages of 0–0.5 percentage points. The relationship was not strictly increasing, as agreement fell to 20.0% for advantages greater than 0.5 and up to 1 percentage point before rising across the remaining categories. These results suggest an association between recommendation strength and teams’ choices, although differences in game situations may contribute to the pattern.

@@ -77,8 +77,9 @@ Team_Overall |>
     caption = "Team with the Highest Overall Disagreement"
   )
 ```
+NOTE: “LAC” refers to the Los Angeles Chargers, and “LA” refers to the Los Angeles Rams.
 
-## Summary
+## Explanation
 
 The Philadelphia Eagles had the highest overall agreement with model recommendations, agreeing on 732 of 1,007 evaluated decisions (72.7%). The New Orleans Saints had the lowest agreement, agreeing on 597 of 934 decisions (63.9%). The difference was approximately 8.8 percentage points. These rankings were not adjusted for differences in game situations.
 
@@ -134,9 +135,10 @@ Team_Agreement |>
     hovermode = "closest"
   )
 ```
-Hover over points for details. Click a team in the legend to hide or show it; double-click to isolate it.
+NOTE: “LAC” refers to the Los Angeles Chargers, and “LA” refers to the Los Angeles Rams.
+INSTRUCTIONS: Hover over points for details. Click a team in the legend to hide or show it; double-click to isolate it.
 
-## Summary
+## Explanation
 
 Agreement varied across teams and seasons, although the overall pattern shifted upward from 2015 to 2025. Most teams’ agreement percentages clustered around 55–75% in the earlier seasons and 65–80% in the later seasons. Individual teams fluctuated from year to year, showing that improvement was not uniform.
 
@@ -306,7 +308,8 @@ Team_Agreement_Comparison |>
     row.names = FALSE
   )
 ```
+NOTE: “LAC” refers to the Los Angeles Chargers, and “LA” refers to the Los Angeles Rams.
 
-## Summary
+## Explanation
 
-Agreement with model recommendations increased for 31 of 32 teams between 2015–2017 and 2023–2025. The New York Giants recorded the largest increase, rising from 56.9% to 74.4%, a gain of 17.5 percentage points, followed by Dallas, which increased from 57.7% to 72.1%. The Rams (LA) were the only team with a decrease, falling from 66.6% to 65.4%. Las Vegas had the smallest increase at 2.2 percentage points. These comparisons pool evaluated decisions within each three-season period and do not adjust for differences in game situations. Team agreement was compared between 2015–2017 and 2023–2025 to assess change from the beginning to the end of the study period. Three-season periods were pooled to reduce year-to-year variability and increase the number of evaluated decisions per team.
+Agreement with model recommendations increased for 31 of 32 teams between 2015–2017 and 2023–2025. The New York Giants recorded the largest increase, rising from 56.9% to 74.4%, a gain of 17.5 percentage points. The Los Angeles Rams (LA) were the only team with a decrease, falling from 66.6% to 65.4%. The Las Vegas Raiders had the smallest increase at 2.2 percentage points. These comparisons pool evaluated decisions within each three-season period and do not adjust for differences in game situations. Team agreement was compared between 2015–2017 and 2023–2025 to assess change from the beginning to the end of the study period. Three-season periods were pooled to reduce year-to-year variability and increase the number of evaluated decisions per team.

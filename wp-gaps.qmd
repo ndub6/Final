@@ -67,7 +67,7 @@ WP_Gap_Overall |>
   )
 ```
 
-## Summary
+## Explanation
 
 Across all 31,625 evaluated decisions, the mean model-estimated gap was 0.41 percentage points, with a median of zero because most decisions agreed with the model. Among the 10,069 disagreements, the mean gap was 1.27 percentage points and the median was 0.83. Among disagreements, the 90th-percentile gap was 3.04 percentage points, and the maximum was 16.85 percentage points.
 
@@ -135,7 +135,7 @@ Gap_Plot <- ggplot(
 plotly::ggplotly(Gap_Plot, tooltip = "text")
 ```
 
-## Summary
+## Explanation
 
 The average model-estimated win-probability gap generally declined from 0.48 percentage points in 2015 to 0.33 in 2025. It peaked at 0.50 in 2016 and reached its lowest level of 0.32 in 2024. Although the gap fluctuated, including increases in 2020 and 2022, actual choices were closer to model recommendations on average in later seasons among evaluated decisions.
 
@@ -187,6 +187,6 @@ Disagreement_Gap_Plot <- ggplot(
 plotly::ggplotly(Disagreement_Gap_Plot, tooltip = "text")
 ```
 
-## Summary
+## Explanation
 
 Among evaluated decisions that disagreed with the model, the average estimated win-probability gap declined from 1.36 percentage points in 2015 to 1.17 in 2025. The decline was uneven: the gap peaked at 1.44 in 2016, rose again to 1.34 in 2022, and reached its lowest level of 1.16 in 2024. Thus, disagreements involved smaller model-estimated gaps on average in later seasons, although these comparisons do not account for differences in game situations.

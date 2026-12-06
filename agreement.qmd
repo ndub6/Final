@@ -41,11 +41,9 @@ Fourth_Down |>
   )
 ```
 
-## Summary
+## Explanation
 
-Across the 2015–2025 seasons, teams agreed with a model-recommended option on 21,556 of 31,625 eligible fourth-down decisions (68.2%). They chose another option on 31.8% of eligible decisions.
-
-Of the 45,978 total fourth-down records, 14,353 were excluded because they had incomplete model estimates or an unclassified actual decision.
+Across the 2015–2025 seasons, teams agreed with a model-recommended option on 21,556 of 31,625 eligible fourth-down decisions (68.2%). They chose another option on the other 10,069 eligible decisions (31.8%).
 
 # How did agreement vary by recommendation type over time?
 
@@ -92,7 +90,7 @@ Recommendation_Plot <- ggplot(
 plotly::ggplotly(Recommendation_Plot)
 ```
 
-## Summary
+## Explanation
 
 Agreement differed substantially by the model-recommended option. Teams followed punt recommendations approximately 97–99% of the time and field goal recommendations approximately 46–66% of the time. Agreement with go-for-it recommendations increased from approximately 22% in 2015 to 42% in 2025, a rise of about 20 percentage points. Despite this increase, teams still chose another option on more than half of evaluated go-for-it recommendations in 2025.
 
@@ -145,11 +143,11 @@ Agreement_Plot <- ggplot(
 plotly::ggplotly(Agreement_Plot)
 ```
 
-## Summary
+## Explanation
 
-Among evaluated fourth-down decisions, agreement with model recommendations increased from 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. It peaked at 72.4% in 2023 before declining slightly in 2024 and 2025. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. These percentages reflect comparisons among available model estimates and exclude records whose actual choices could not be evaluated.
+Among evaluated fourth-down decisions, agreement with model recommendations increased from approximately 64.6% in 2015 to 71.7% in 2025, an increase of 7.1 percentage points. It peaked at 72.4% in 2023 before declining slightly in 2024 and 2025. Although agreement generally increased over the study period, the pattern included several year-to-year declines, notably in 2018, 2020, and 2024. 
 
-# Which model recommendation did coaches follow most often?
+# Which model recommendation did teams follow most often?
 
 ```{r}
 # Calculate agreement rates by model recommendation
@@ -190,7 +188,7 @@ Recommendation_Agreement |>
       "Times Followed",
       "Agreement (%)"
     ),
-    caption = "Coach Agreement by Model Recommendation"
+    caption = "Team Agreement by Model Recommendation"
   )
 
 ggplot(
@@ -211,7 +209,7 @@ ggplot(
     breaks = seq(0, 100, 20)
   ) +
   labs(
-    title = "Which Model Recommendation Did Coaches Follow Most Often?",
+    title = "Which Model Recommendation Did Teams Follow Most Often?",
     x = "Model Recommendation",
     y = "Agreement (%)"
   ) +
@@ -219,6 +217,6 @@ ggplot(
 ```
 Tied model recommendations were excluded from this comparison.
 
-## Summary 
+## Explanation 
 
-Coaches followed the model’s recommendation most often when it suggested punting, agreeing on 98.3% of decisions (16,077 of 16,359). Agreement was lower for field goal attempts, at 58.5% (1,467 of 2,507), and lowest for going for it, at 31.4% (4,006 of 12,749). These results indicate that coaches were much more likely to follow recommendations to punt than recommendations to attempt a field goal or go for it.
+Teams followed the model’s recommendation most often when it suggested punting, agreeing on 98.3% of decisions (16,077 of 16,359). Agreement was lower for field goal attempts, at 58.5% (1,467 of 2,507), and lowest for going for it, at 31.4% (4,006 of 12,749). These results indicate that teams were much more likely to follow recommendations to punt than recommendations to attempt a field goal or go for it.
