@@ -111,7 +111,7 @@ Team_Agreement |>
     text = ~paste0(
       "Team: ", posteam,
       "<br>Season: ", season,
-      "<br>Evaluated decisions: ", Evaluated,
+      "<br>Evaluated Decisions: ", Evaluated,
       "<br>Agreed: ", Agreed,
       "<br>Agreement: ", round(Agreement_Percent, 1), "%"
     ),
